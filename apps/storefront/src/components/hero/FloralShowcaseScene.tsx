@@ -46,23 +46,43 @@ function lerp(start: number, end: number, t: number) {
   return start + (end - start) * Math.max(0, Math.min(1, t))
 }
 
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)))
+  return t * t * (3 - 2 * t)
 }
 
-function easeOutQuad(t: number): number {
-  return 1 - (1 - t) * (1 - t)
+function easeInOutSine(t: number): number {
+  const clamped = Math.max(0, Math.min(1, t))
+  return -(Math.cos(Math.PI * clamped) - 1) / 2
 }
 
 function easeInQuad(t: number): number {
-  return t * t
+  const clamped = Math.max(0, Math.min(1, t))
+  return clamped * clamped
+}
+
+/**
+ * Maps scroll progress cleanly to carousel camera index [0..2]
+ * with natural focus plateaus so each arrangement locks crisply in center
+ * before gliding to the next, both scrolling down and up.
+ */
+function computeCarouselCamera(progress: number): number {
+  if (progress <= 0.065) return 0
+  if (progress < 0.155) {
+    return easeInOutSine((progress - 0.065) / 0.09)
+  }
+  if (progress <= 0.185) return 1
+  if (progress < 0.275) {
+    return 1 + easeInOutSine((progress - 0.185) / 0.09)
+  }
+  return 2
 }
 
 export default function FloralShowcaseScene({ progress }: FloralShowcaseSceneProps) {
   const [isTouchDevice, setIsTouchDevice] = useState(false)
   const [windowWidth, setWindowWidth] = useState(1200)
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })
-  const [, setParallaxTick] = useState(0)
+  const tiltRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const isTouch =
@@ -74,26 +94,46 @@ export default function FloralShowcaseScene({ progress }: FloralShowcaseScenePro
     const handleResize = () => setWindowWidth(window.innerWidth || 1200)
     window.addEventListener('resize', handleResize)
 
+    if (isTouch) {
+      return () => window.removeEventListener('resize', handleResize)
+    }
+
+    let rafId: number | null = null
+
+    const stepTilt = () => {
+      const m = mouseRef.current
+      const dx = m.targetX - m.x
+      const dy = m.targetY - m.y
+      m.x += dx * 0.08
+      m.y += dy * 0.08
+
+      if (tiltRef.current) {
+        const tiltX = m.y * -3.5
+        const tiltY = m.x * 5
+        tiltRef.current.style.transform = `rotateX(${tiltX.toFixed(3)}deg) rotateY(${tiltY.toFixed(3)}deg)`
+      }
+
+      if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) {
+        rafId = requestAnimationFrame(stepTilt)
+      } else {
+        rafId = null
+      }
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
       mouseRef.current.targetX = (e.clientX / window.innerWidth) * 2 - 1
       mouseRef.current.targetY = (e.clientY / window.innerHeight) * 2 - 1
+      if (rafId === null) {
+        rafId = requestAnimationFrame(stepTilt)
+      }
     }
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
 
-    let rafId: number
-    const animate = () => {
-      mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.06
-      mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.06
-      setParallaxTick((t) => (t + 1) % 1000)
-      rafId = requestAnimationFrame(animate)
-    }
-    rafId = requestAnimationFrame(animate)
-
     return () => {
       window.removeEventListener('resize', handleResize)
       window.removeEventListener('mousemove', handleMouseMove)
-      cancelAnimationFrame(rafId)
+      if (rafId !== null) cancelAnimationFrame(rafId)
     }
   }, [])
 
@@ -104,48 +144,42 @@ export default function FloralShowcaseScene({ progress }: FloralShowcaseScenePro
 
   // =========================================================================
   // CHOREOGRAPHY PROGRESS TIMELINE:
-  // Phase 1 (0.00 -> 0.07):
-  //   - FOCUS is on the invitation text ("برای مرور ویترین گل ها اسکرول کنید")
-  //   - The showcase is deeply in the background: scale: 0.75, blur: 14px, opacity: 0.45
-  // Phase 2 (0.05 -> 0.10):
-  //   - The invitation text dissolves and glides upward
-  //   - The showcase glides FORWARD from depth into razor-sharp focus (blur -> 0, scale -> 1.0)
-  // Phase 3 (0.08 -> 0.28):
-  //   - Active 3D carousel traversal: smooth depth-of-field between Item 0, 1, 2
-  // Phase 4 (0.28 -> 0.36):
+  // Phase 1 (0.00 -> 0.055):
+  //   - FOCUS is on the invitation text ("برای مرور ویترین گل‌ها، اسکرول کنید")
+  //   - The showcase sits deeply in the background: scale 0.76, blur 14px, opacity 0.42
+  // Phase 2 (0.005 -> 0.06):
+  //   - Invitation text dissolves and glides upward
+  //   - Showcase glides FORWARD from depth into razor-sharp focus before carousel moves
+  // Phase 3 (0.065 -> 0.285):
+  //   - Active 3D carousel traversal with smooth focus plateaus and progressive optical bokeh
+  // Phase 4 (0.29 -> 0.36):
   //   - Smooth upward ascension of showcase as the narrative continues
   // =========================================================================
 
-  // Entrance of showcase from depth into foreground
-  const introTransition = Math.min(Math.max((progress - 0.01) / 0.07, 0), 1)
-  const introEase = easeInOutCubic(introTransition)
+  // Entrance of showcase from depth into foreground (finishes cleanly at 0.06)
+  const introEase = smoothstep(0.005, 0.06, progress)
 
   // Initial text prompt opacity & motion (full focus at start, dissolves smoothly on scroll)
-  const promptOpacity = Math.max(0, 1 - progress / 0.055)
-  const promptTranslateY = -easeInQuad(Math.min(progress / 0.055, 1)) * 40
-  const promptScale = 1 - Math.min(progress / 0.055, 1) * 0.08
+  const promptT = Math.min(progress / 0.048, 1)
+  const promptOpacity = Math.max(0, 1 - promptT)
+  const promptTranslateY = -easeInQuad(promptT) * 36
+  const promptScale = 1 - promptT * 0.07
 
   // Showcase depth entrance values
-  const showcaseScale = lerp(0.74, 1.0, introEase)
+  const showcaseScale = lerp(0.76, 1.0, introEase)
   const showcaseBlur = lerp(14, 0, introEase)
   const showcaseOpacity = lerp(0.42, 1.0, introEase)
-  const showcaseTranslateY = lerp(50, 0, introEase)
+  const showcaseTranslateY = lerp(42, 0, introEase)
 
-  // Carousel Virtual Camera Position (from 0.0 to 2.0)
-  // Between progress 0.08 and 0.28
-  const carouselNormalized = Math.min(Math.max((progress - 0.07) / 0.20, 0), 1)
-  const carouselCamera = carouselNormalized * (SHOWCASE_ITEMS.length - 1)
+  // Carousel Virtual Camera Position (0.0 -> 2.0) with natural focus dwell
+  const carouselCamera = computeCarouselCamera(progress)
 
   // Exit ascension
-  const liftT = progress > 0.28 ? easeInOutCubic((progress - 0.28) / 0.08) : 0
+  const liftT = progress > 0.29 ? smoothstep(0.29, 0.365, progress) : 0
   const exitLiftY = -liftT * 115
 
   const isMobile = windowWidth < 768
   const itemSpacing = isMobile ? 300 : 440
-
-  // Parallax subtle 3D tilt
-  const tiltX = mouseRef.current.y * -4
-  const tiltY = mouseRef.current.x * 6
 
   const activeIndex = Math.min(
     Math.max(Math.round(carouselCamera), 0),
@@ -157,8 +191,8 @@ export default function FloralShowcaseScene({ progress }: FloralShowcaseScenePro
       aria-hidden="true"
       className="absolute inset-0 z-20 pointer-events-none select-none overflow-hidden"
       style={{
-        transform: `translateY(${exitLiftY}vh)`,
-        opacity: Math.max(0, 1 - liftT * 1.5),
+        transform: `translate3d(0, ${exitLiftY}vh, 0)`,
+        opacity: Math.max(0, 1 - liftT * 1.45),
         willChange: 'transform, opacity',
       }}
     >
@@ -167,10 +201,11 @@ export default function FloralShowcaseScene({ progress }: FloralShowcaseScenePro
           ========================================================================= */}
       {promptOpacity > 0.01 && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 z-50 pointer-events-auto transition-opacity duration-300"
+          className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 z-50 pointer-events-auto"
           style={{
             opacity: promptOpacity,
-            transform: `translateY(${promptTranslateY}px) scale(${promptScale})`,
+            transform: `translate3d(0, ${promptTranslateY}px, 0) scale(${promptScale})`,
+            willChange: 'transform, opacity',
           }}
         >
           <div className="max-w-lg px-8 py-6 rounded-3xl bg-black/65 backdrop-blur-2xl border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.9)] flex flex-col items-center">
@@ -203,16 +238,16 @@ export default function FloralShowcaseScene({ progress }: FloralShowcaseScenePro
           2. SLENDER GLASS PAGINATION INDICATOR (Visible once showcase enters)
           ========================================================================= */}
       <div
-        className="absolute top-20 sm:top-24 inset-x-0 flex items-center justify-center pointer-events-none z-30 transition-opacity duration-500"
+        className="absolute top-20 sm:top-24 inset-x-0 flex items-center justify-center pointer-events-none z-30"
         style={{
-          opacity: lerp(0, 1, introEase),
+          opacity: introEase,
         }}
       >
         <div className="flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-xl border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
           {SHOWCASE_ITEMS.map((item, idx) => (
             <div
               key={item.id}
-              className={`h-1.5 rounded-full transition-all duration-500 ${
+              className={`h-1.5 rounded-full transition-all duration-300 ${
                 idx === activeIndex
                   ? 'w-7 bg-amber-300 shadow-[0_0_12px_rgba(252,211,77,0.9)]'
                   : 'w-2 bg-white/30'
@@ -223,52 +258,56 @@ export default function FloralShowcaseScene({ progress }: FloralShowcaseScenePro
       </div>
 
       {/* =========================================================================
-          3. 3D SHOWCASE CAROUSEL (Enters from depth, silky smooth focus/blur)
+          3. 3D SHOWCASE CAROUSEL (No CSS transitions fighting rAF; per-item blur)
           ========================================================================= */}
       <div
-        className="relative w-full h-full flex items-center justify-center transition-all duration-300"
+        className="relative w-full h-full flex items-center justify-center"
         style={{
-          transform: `scale(${showcaseScale}) translateY(${showcaseTranslateY}px)`,
-          filter: `blur(${showcaseBlur}px)`,
+          transform: `translate3d(0, ${showcaseTranslateY}px, 0) scale(${showcaseScale})`,
           opacity: showcaseOpacity,
           perspective: '1400px',
-          willChange: 'transform, filter, opacity',
+          willChange: 'transform, opacity',
         }}
       >
         <div
-          className="relative w-full h-full flex items-center justify-center transition-transform duration-100 will-change-transform"
+          ref={tiltRef}
+          className="relative w-full h-full flex items-center justify-center will-change-transform"
           style={{
-            transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`,
             transformStyle: 'preserve-3d',
           }}
         >
           {SHOWCASE_ITEMS.map((item, index) => {
-            // Distance from current camera position
+            // Continuous distance from current camera position
             const distance = index - carouselCamera
             const absDistance = Math.abs(distance)
 
-            // Silky smooth physical interpolation
+            // Smooth bell curve [0..1] for center focus (1 when centered, 0 when >= 0.85 away)
+            const focusEase = 1 - smoothstep(0, 0.85, absDistance)
+
             const translateX = distance * itemSpacing
-            const translateZ = -Math.pow(absDistance, 1.4) * (isMobile ? 180 : 260)
-            const itemScale = Math.max(0.72, 1.05 - easeOutQuad(Math.min(absDistance, 1)) * 0.32)
-            
-            // Ultra-smooth progressive bokeh blur & depth dimming
-            const itemBlur = easeInQuad(Math.min(absDistance, 1.2)) * 12
-            const itemBrightness = Math.max(0.4, 1.0 - absDistance * 0.45)
-            const itemOpacity = Math.max(0.25, 1.0 - absDistance * 0.6)
+            const translateZ = -Math.pow(absDistance, 1.35) * (isMobile ? 170 : 250)
+            const itemScale = lerp(0.75, 1.05, focusEase)
+
+            // Progressive optical bokeh: razor-sharp (0px) when centered, smooth ramp outward
+            const itemBlur = absDistance <= 0.05 ? 0 : smoothstep(0.05, 1.0, absDistance) * 11
+            const totalBlur = showcaseBlur + itemBlur
+
+            const itemBrightness = lerp(0.45, 1.0, focusEase)
+            const itemOpacity = lerp(0.3, 1.0, focusEase)
             const zIndex = Math.round(30 - absDistance * 10)
-            const isFocused = absDistance < 0.4
+            const imgScale = lerp(0.95, 1.04, focusEase)
 
             return (
               <div
                 key={item.id}
                 className="absolute flex flex-col items-center justify-center will-change-transform"
                 style={{
-                  transform: `translateX(${translateX}px) translateZ(${translateZ}px) scale(${itemScale})`,
-                  filter: `blur(${itemBlur}px) brightness(${itemBrightness})`,
+                  transform: `translate3d(${translateX}px, 0, ${translateZ}px) scale(${itemScale})`,
+                  filter: totalBlur > 0.05
+                    ? `blur(${totalBlur.toFixed(2)}px) brightness(${itemBrightness.toFixed(3)})`
+                    : `brightness(${itemBrightness.toFixed(3)})`,
                   opacity: itemOpacity,
                   zIndex,
-                  transition: 'transform 0.15s ease-out, filter 0.15s ease-out, opacity 0.15s ease-out',
                 }}
               >
                 {/* -------------------------------------------------------------
@@ -276,27 +315,28 @@ export default function FloralShowcaseScene({ progress }: FloralShowcaseScenePro
                     ------------------------------------------------------------- */}
                 <div className="relative w-[290px] sm:w-[350px] md:w-[400px] flex flex-col items-center">
 
-                  {/* Ambient Radiant Glow behind the focused centerpiece */}
-                  {isFocused && (
-                    <div
-                      className="absolute -top-12 w-80 h-80 rounded-full pointer-events-none -z-10 animate-pulse"
-                      style={{
-                        background: 'radial-gradient(circle, rgba(251,191,36,0.22) 0%, rgba(244,114,182,0.12) 40%, transparent 75%)',
-                      }}
-                    />
-                  )}
+                  {/* Ambient Radiant Glow behind the focused centerpiece (continuous opacity) */}
+                  <div
+                    className="absolute -top-12 w-80 h-80 rounded-full pointer-events-none -z-10"
+                    style={{
+                      opacity: focusEase,
+                      transform: `scale(${lerp(0.85, 1.05, focusEase)})`,
+                      background: 'radial-gradient(circle, rgba(251,191,36,0.22) 0%, rgba(244,114,182,0.12) 40%, transparent 75%)',
+                    }}
+                  />
 
                   {/* Flower Product Image Container */}
                   <div className="relative w-64 h-80 sm:w-72 sm:h-96 md:w-80 md:h-[400px] flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       alt={item.title}
-                      className="max-w-full max-h-full object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.9)] transition-transform duration-500"
+                      className="max-w-full max-h-full object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.9)]"
                       fetchPriority={index === 0 ? 'high' : 'auto'}
                       loading="eager"
                       src={item.image}
                       style={{
-                        transform: isFocused ? 'scale(1.05)' : 'scale(0.96)',
+                        transform: `scale(${imgScale})`,
+                        willChange: 'transform',
                       }}
                     />
 
@@ -310,13 +350,18 @@ export default function FloralShowcaseScene({ progress }: FloralShowcaseScenePro
                     />
                   </div>
 
-                  {/* Glass Pedestal Plaque (Title & Details) */}
+                  {/* Glass Pedestal Plaque (continuous opacity/border, no abrupt CSS snap) */}
                   <div
-                    className={`mt-4 w-full px-5 py-3.5 rounded-2xl transition-all duration-300 text-center ${
-                      isFocused
-                        ? 'bg-black/65 backdrop-blur-2xl border border-white/25 shadow-[0_16px_45px_rgba(0,0,0,0.85)]'
-                        : 'bg-black/30 backdrop-blur-md border border-white/10'
-                    }`}
+                    className="mt-4 w-full px-5 py-3.5 rounded-2xl text-center backdrop-blur-xl"
+                    style={{
+                      backgroundColor: `rgba(0, 0, 0, ${lerp(0.3, 0.65, focusEase).toFixed(2)})`,
+                      borderWidth: '1px',
+                      borderStyle: 'solid',
+                      borderColor: `rgba(255, 255, 255, ${lerp(0.1, 0.25, focusEase).toFixed(2)})`,
+                      boxShadow: focusEase > 0.2
+                        ? `0 16px 45px rgba(0, 0, 0, ${(0.85 * focusEase).toFixed(2)})`
+                        : 'none',
+                    }}
                     dir="rtl"
                   >
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 mb-1.5">

@@ -72,12 +72,20 @@ export function FloralScrollyHero({ pageTitle }: FloralScrollyHeroProps) {
       targetProgressRef.current = Math.min(Math.max(rawProgress, 0), 1)
     }
 
-    // Continuous 120fps physics loop for buttery-smooth damping
-    const updatePhysics = () => {
-      // 0.065 provides an ultra-silky, liquid deceleration (like Lenis/GSAP smooth scroll)
+    let lastTime = performance.now()
+
+    // Continuous frame-rate-independent physics loop for buttery-smooth damping
+    const updatePhysics = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05)
+      lastTime = now
+
       const diff = targetProgressRef.current - currentProgressRef.current
-      if (Math.abs(diff) > 0.0001) {
-        currentProgressRef.current += diff * 0.065
+      if (Math.abs(diff) > 0.00005) {
+        const factor = 1 - Math.exp(-11 * dt)
+        currentProgressRef.current += diff * factor
+        setSmoothProgress(currentProgressRef.current)
+      } else if (currentProgressRef.current !== targetProgressRef.current) {
+        currentProgressRef.current = targetProgressRef.current
         setSmoothProgress(currentProgressRef.current)
       }
 
