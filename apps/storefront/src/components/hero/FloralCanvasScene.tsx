@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react'
 import { STORYBOARD_MOODS, type EmotionalMoodId } from './storyboardConfig'
 
 interface FloralCanvasSceneProps {
-  progress: number
+  progress?: number
+  progressRef?: React.RefObject<number>
   mood: EmotionalMoodId
   onBudInteract?: () => void
 }
@@ -30,18 +31,19 @@ interface BokehOrb {
 }
 
 export default function FloralCanvasScene({
-  progress,
+  progress = 0,
+  progressRef: externalProgressRef,
   mood,
   onBudInteract,
 }: FloralCanvasSceneProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const animFrameIdRef = useRef<number | null>(null)
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })
-  const progressRef = useRef(progress)
+  const internalProgressRef = useRef(progress)
   const moodRef = useRef(mood)
 
   useEffect(() => {
-    progressRef.current = progress
+    internalProgressRef.current = progress
   }, [progress])
 
   useEffect(() => {
@@ -60,12 +62,13 @@ export default function FloralCanvasScene({
 
     const handleResize = () => {
       if (!canvas) return
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // Cap DPR at 1.25 for ambient background canvas: cuts pixel fill by ~60% with identical visual quality
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
       width = window.innerWidth
       height = window.innerHeight
-      canvas.width = width * dpr
-      canvas.height = height * dpr
-      ctx.scale(dpr, dpr)
+      canvas.width = Math.round(width * dpr)
+      canvas.height = Math.round(height * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
     handleResize()
@@ -87,14 +90,14 @@ export default function FloralCanvasScene({
 
     const TOTAL_DEPTH = 3600
 
-    // 100 Crystalline Glass Petals arranged along a descending logarithmic double-helix
-    const petals: VortexPetal[] = Array.from({ length: 110 }).map((_, i) => {
-      const angle = (i * 0.28) + (i % 2 === 0 ? 0 : Math.PI)
+    // 60 Crystalline Glass Petals arranged along a descending logarithmic double-helix
+    const petals: VortexPetal[] = Array.from({ length: 60 }).map((_, i) => {
+      const angle = (i * 0.38) + (i % 2 === 0 ? 0 : Math.PI)
       const radius = 180 + Math.sin(i * 0.4) * 120 + Math.random() * 80
       return {
         angle,
         radius,
-        y: (i / 110) * TOTAL_DEPTH + (Math.random() - 0.5) * 60,
+        y: (i / 60) * TOTAL_DEPTH + (Math.random() - 0.5) * 60,
         z: Math.random() * 450 + 80,
         scale: Math.random() * 0.6 + 0.7,
         tilt: Math.random() * Math.PI,
@@ -104,8 +107,8 @@ export default function FloralCanvasScene({
       }
     })
 
-    // 25 Large Cinematic Foreground Bokeh Orbs (Out-of-focus soft chromatic orbs)
-    const bokehOrbs: BokehOrb[] = Array.from({ length: 25 }).map(() => ({
+    // 12 Large Cinematic Foreground Bokeh Orbs (Out-of-focus soft chromatic orbs)
+    const bokehOrbs: BokehOrb[] = Array.from({ length: 12 }).map(() => ({
       x: (Math.random() - 0.5) * width * 1.4,
       y: Math.random() * TOTAL_DEPTH,
       radius: Math.random() * 55 + 35,
@@ -114,20 +117,26 @@ export default function FloralCanvasScene({
     }))
 
     let time = 0
-    let smoothProgress = progressRef.current
+    let smoothProgress = externalProgressRef ? externalProgressRef.current : internalProgressRef.current
     let curR = 224
     let curG = 83
     let curB = 108
 
     const render = () => {
+      if (document.hidden) {
+        animFrameIdRef.current = requestAnimationFrame(render)
+        return
+      }
+
       time += 0.016
 
       // Smooth mouse lerp
       mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.05
       mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.05
 
-      // Smooth progress with inertia
-      smoothProgress += (progressRef.current - smoothProgress) * 0.09
+      // Read latest progress directly without waiting for React re-render
+      const targetP = externalProgressRef ? externalProgressRef.current : internalProgressRef.current
+      smoothProgress += (targetP - smoothProgress) * 0.15
 
       // Target mood colors
       let targetR = 224
@@ -284,15 +293,12 @@ export default function FloralCanvasScene({
         )
 
         ctx.fillStyle = pGrad
-        ctx.shadowColor = `rgba(${Math.round(curR)}, ${Math.round(curG)}, ${Math.round(curB)}, 0.4)`
-        ctx.shadowBlur = 10 * scale
         ctx.fill()
 
         // Edge chromatic highlight
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)'
-        ctx.lineWidth = 1.3
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'
+        ctx.lineWidth = 1.1
         ctx.stroke()
-        ctx.shadowBlur = 0
 
         ctx.restore()
       }
@@ -309,23 +315,20 @@ export default function FloralCanvasScene({
         ctx.translate(coreScreenX, coreScreenY)
         ctx.rotate(time * 0.1)
 
-        const coreRadius = 60 * coreScale
+        const coreRadius = 75 * coreScale
         const cGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, coreRadius)
         const centerAlpha = smoothProgress < 0.25 ? 0.3 * coreAlpha : coreAlpha
         cGrad.addColorStop(0, `rgba(255, 255, 255, ${centerAlpha})`)
         cGrad.addColorStop(
           0.35,
-          `rgba(${Math.round(curR)}, ${Math.round(curG)}, ${Math.round(curB)}, ${0.7 * coreAlpha})`,
+          `rgba(${Math.round(curR)}, ${Math.round(curG)}, ${Math.round(curB)}, ${0.65 * coreAlpha})`,
         )
         cGrad.addColorStop(1, 'rgba(255, 255, 255, 0)')
 
         ctx.beginPath()
         ctx.arc(0, 0, coreRadius, 0, Math.PI * 2)
         ctx.fillStyle = cGrad
-        ctx.shadowColor = `rgba(${Math.round(curR)}, ${Math.round(curG)}, ${Math.round(curB)}, ${coreAlpha})`
-        ctx.shadowBlur = 40
         ctx.fill()
-        ctx.shadowBlur = 0
 
         ctx.restore()
       }

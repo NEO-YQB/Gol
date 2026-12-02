@@ -73,6 +73,7 @@ export function FloralScrollyHero({ pageTitle }: FloralScrollyHeroProps) {
     }
 
     let lastTime = performance.now()
+    let lastOverlayProgress = -1
 
     // Continuous frame-rate-independent physics loop for buttery-smooth damping
     const updatePhysics = (now: number) => {
@@ -83,10 +84,19 @@ export function FloralScrollyHero({ pageTitle }: FloralScrollyHeroProps) {
       if (Math.abs(diff) > 0.00005) {
         const factor = 1 - Math.exp(-11 * dt)
         currentProgressRef.current += diff * factor
-        setSmoothProgress(currentProgressRef.current)
       } else if (currentProgressRef.current !== targetProgressRef.current) {
         currentProgressRef.current = targetProgressRef.current
-        setSmoothProgress(currentProgressRef.current)
+      }
+
+      // Showcase & Canvas read currentProgressRef directly without React re-renders.
+      // Only update React state for FloralAtmosphereOverlay when needed (1% steps during showcase, smooth >= 0.28).
+      const cur = currentProgressRef.current
+      const threshold = cur >= 0.28 ? 0.001 : 0.01
+      if (Math.abs(cur - lastOverlayProgress) >= threshold || cur === 0 || cur === 1) {
+        if (cur !== lastOverlayProgress) {
+          lastOverlayProgress = cur
+          setSmoothProgress(cur)
+        }
       }
 
       rafId = requestAnimationFrame(updatePhysics)
@@ -147,7 +157,7 @@ export function FloralScrollyHero({ pageTitle }: FloralScrollyHeroProps) {
         {/* Dynamic 3D WebGL Canvas Scene */}
         {!reducedMotion && (
           <FloralCanvasScene
-            progress={smoothProgress}
+            progressRef={currentProgressRef}
             mood={selectedMood}
             onBudInteract={() => {
               setSelectedMood((prev) =>
@@ -165,7 +175,7 @@ export function FloralScrollyHero({ pageTitle }: FloralScrollyHeroProps) {
 
         {/* Stage 1: 3D Glass Showcase Carousel Scene */}
         {!reducedMotion && (
-          <FloralShowcaseScene progress={smoothProgress} />
+          <FloralShowcaseScene progressRef={currentProgressRef} />
         )}
 
         {/* Interactive HUD & Kinetic Typography */}
