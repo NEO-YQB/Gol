@@ -812,7 +812,7 @@ const getProducts = cache(async (_queryKey: string, query: ProductQuery): Promis
   if (typeof query.userLat === 'number') params.set('userLat', String(query.userLat))
   if (typeof query.userLng === 'number') params.set('userLng', String(query.userLng))
 
-  const payload = await requestNoStore<{ data?: ProductSummary[] } | ProductSummary[]>(`/products?${params.toString()}`)
+  const payload = await requestCached<{ data?: ProductSummary[] } | ProductSummary[]>(`/products?${params.toString()}`)
   const products = filterEligibleProducts(toArray<ProductSummary>(payload))
 
   const ids = query.ids ?? []
@@ -1388,12 +1388,19 @@ async function enrichBlockSafely(
   }
 }
 
-export async function getEnrichedStorefrontPage(
+export const getEnrichedStorefrontPage = cache(async (
   slugSegments?: string[],
-): Promise<EnrichedStorefrontPage | null> {
-  const page = await getStorefrontPageNoStore(toPageSlug(slugSegments))
+): Promise<EnrichedStorefrontPage | null> => {
+  const slug = toPageSlug(slugSegments)
+  let page = await getStorefrontPage(slug)
   if (!page) return null
   const cacheEnabled = page.cacheEnabled !== false
+  if (!cacheEnabled) {
+    const freshPage = await getStorefrontPageNoStore(slug)
+    if (freshPage) {
+      page = freshPage
+    }
+  }
 
   const blocks = await Promise.all((page.blocks ?? []).map((block) => enrichBlockSafely(block, cacheEnabled)))
 
@@ -1401,7 +1408,7 @@ export async function getEnrichedStorefrontPage(
     ...page,
     blocks,
   }
-}
+})
 
 export async function getStorefrontMetadata(slugSegments?: string[]): Promise<Metadata> {
   const page = await getEnrichedStorefrontPage(slugSegments)
