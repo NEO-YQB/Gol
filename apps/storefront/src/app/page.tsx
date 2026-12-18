@@ -3,6 +3,7 @@ import { JsonLd } from '../components/JsonLd'
 import { StorefrontPageView } from '../components/StorefrontPageView'
 import { buildOrganizationJsonLd, buildWebSiteJsonLd, getEnrichedStorefrontPage, getStorefrontMetadata } from '../lib/storefront'
 
+export const dynamic = 'force-static'
 export const revalidate = 60
 
 export async function generateMetadata() {
