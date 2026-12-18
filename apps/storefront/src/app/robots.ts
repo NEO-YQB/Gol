@@ -48,14 +48,42 @@ function parseRobotsTxt(text: string): ParsedRobotsTxt {
   }
 }
 
+const BLOCKED_BOT_AGENTS = [
+  'ClaudeBot',
+  'Claude-Web',
+  'anthropic-ai',
+  'GPTBot',
+  'ChatGPT-User',
+  'OAI-SearchBot',
+  'Bytespider',
+  'CCBot',
+  'Amazonbot',
+  'Meta-ExternalAgent',
+  'FacebookBot',
+  'PerplexityBot',
+  'MJ12bot',
+  'AhrefsBot',
+  'SemrushBot',
+  'DotBot',
+  'PetalBot',
+]
+
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const seo = await getStorefrontSeoSettings()
   const siteUrl = seo?.siteUrl || 'https://golino.shop'
   const rulesText = seo?.robotsTxt?.trim()
   const parsed = rulesText ? parseRobotsTxt(rulesText) : { rules: { userAgent: '*', allow: '/' } }
+  const baseRules = (Array.isArray(parsed.rules) ? parsed.rules : [parsed.rules]).map((rule) => ({
+    ...rule,
+    userAgent: rule.userAgent ?? '*',
+  }))
+  const botDisallowRules = BLOCKED_BOT_AGENTS.map((userAgent) => ({
+    userAgent,
+    disallow: '/',
+  }))
 
   return {
-    rules: parsed.rules,
+    rules: [...baseRules, ...botDisallowRules],
     sitemap: `${siteUrl}/sitemap.xml`,
     ...(parsed.host ? { host: parsed.host } : {}),
   }
