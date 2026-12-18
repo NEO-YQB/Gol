@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import type { CategorySummary, EnrichedStorefrontPage, ProductTypeSummary } from '../lib/storefront'
 import { resolveAssetUrl } from '../lib/storefront'
@@ -12,7 +12,15 @@ import { storefrontStyles } from './storefrontStyles'
 import { buildHeaderThemeVars, resolveHeaderTheme } from './storefrontTheme'
 import { STOREFRONT_AUTH_REQUIRED_EVENT } from './storefrontToast'
 
-export function StorefrontHeader({ page, heroTouchesTop }: { page: EnrichedStorefrontPage; heroTouchesTop: boolean }) {
+export function StorefrontHeader(props: { page: EnrichedStorefrontPage; heroTouchesTop: boolean }) {
+  return (
+    <Suspense fallback={<div className="h-20" />}>
+      <StorefrontHeaderInner {...props} />
+    </Suspense>
+  )
+}
+
+function StorefrontHeaderInner({ page, heroTouchesTop }: { page: EnrichedStorefrontPage; heroTouchesTop: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
