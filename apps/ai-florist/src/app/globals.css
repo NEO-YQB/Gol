@@ -1,0 +1,12 @@
+/* ایمپورت فونت وزیرمتن از گوگل */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Vazirmatn', sans-serif; /* اعمال فونت فارسی */
+  background-color: #F0EBE0; /* رنگ نود */
+  color: #5C5446;
+}

@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>گلینو — اپلیکیشن فروشندگان</title>
+  <style>
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/YekanBakhFaNum-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/YekanBakhFaNum-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/YekanBakhFaNum-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/YekanBakhFaNum-ExtraBold.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'YekanBakh';
+      src: url('assets/fonts/YekanBakhFaNum-Black.woff2') format('woff2');
+      font-weight: 900;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --bg-dark: #173126;
+      --bg-deep: #0e2018;
+      --canvas: #f6f1e8;
+      --canvas-deep: #efe4d4;
+      --surface: #fffcf6;
+      --primary: #1f6a52;
+      --primary-dark: #184d3d;
+      --primary-soft: #3a8a6b;
+      --gold: #c79b52;
+      --gold-soft: #e7c991;
+      --lotus: #f4f1b0;
+      --rose: #d96f5d;
+      --text-dark: #1f352b;
+      --text-muted: #586960;
+      --border: #e0d4c2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg-dark);
+      font-family: 'YekanBakh', sans-serif;
+      color: var(--surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg-dark);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .petal {
+      position: absolute;
+      border-radius: 100% 0 100% 0;
+      background: rgba(244, 241, 176, 0.14);
+      filter: blur(0.5px);
+      pointer-events: none;
+    }
+
+    .frame-hairline {
+      position: absolute;
+      inset: 44px;
+      border: 1px solid rgba(231, 201, 145, 0.18);
+      border-radius: 40px;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Progress bar across full 31.2s */
+    .reel-progress {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 60;
+    }
+    .reel-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e7c991, #c79b52, #f4f1b0);
+      transform-origin: right center;
+      animation: progressFill 31.2s linear forwards;
+    }
+    @keyframes progressFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* Top Brand Badge (Scenes 2-4: 3.60s -> 22.05s) */
+    .top-brand-pill {
+      position: absolute;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(15, 34, 26, 0.78);
+      border: 1px solid rgba(231, 201, 145, 0.38);
+      color: #fffcf6;
+      font-size: 28px;
+      font-weight: 700;
+      z-index: 45;
+      opacity: 0;
+      animation: topPillLife 31.2s linear forwards;
+    }
+    .top-brand-pill img { width: 38px; height: 38px; object-fit: contain; }
+    @keyframes topPillLife {
+      0%, 11.2% { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+      12.8%, 69.5% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      71.0%, 100% { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+    }
+
+    /* ============================================================
+       SCENE 1: HOOK (0.00s -> 3.60s)
+       ============================================================ */
+    #scene-1 {
+      background: radial-gradient(circle at 50% 42%, #245340 0%, #173126 52%, #0d1e17 100%);
+      z-index: 10;
+      animation: s1Visibility 3.60s ease-in-out forwards;
+    }
+    @keyframes s1Visibility {
+      0% { opacity: 1; transform: scale(1); }
+      89% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.06); visibility: hidden; }
+    }
+
+    .s1-aura {
+      position: absolute;
+      width: 780px;
+      height: 780px;
+      left: 50%;
+      top: 41%;
+      transform: translate(-50%, -50%) scale(0.7);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 241, 176, 0.28) 0%, rgba(199, 155, 82, 0.12) 45%, rgba(23, 49, 38, 0) 72%);
+      animation: auraPulse 3.6s ease-out forwards;
+    }
+    @keyframes auraPulse {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+      35% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+      70% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.98); }
+      100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    .s1-ring {
+      position: absolute;
+      left: 50%;
+      top: 41%;
+      border-radius: 50%;
+      border: 2px solid rgba(231, 201, 145, 0.34);
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+    }
+    .s1-ring-1 {
+      width: 440px;
+      height: 440px;
+      animation: ringExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+    }
+    .s1-ring-2 {
+      width: 620px;
+      height: 620px;
+      border-style: dashed;
+      border-color: rgba(244, 241, 176, 0.22);
+      animation: ringExpandRotate 3.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+    @keyframes ringExpand {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+      40% { opacity: 0.9; }
+      100% { opacity: 0.45; transform: translate(-50%, -50%) scale(1.08); }
+    }
+    @keyframes ringExpandRotate {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.65) rotate(0deg); }
+      35% { opacity: 0.7; }
+      100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1.06) rotate(40deg); }
+    }
+
+    .s1-logo-wrap {
+      position: absolute;
+      left: 50%;
+      top: 41%;
+      width: 260px;
+      height: 260px;
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: logoBloom 1.05s cubic-bezier(0.18, 1.25, 0.32, 1) 0.08s forwards;
+    }
+    .s1-logo-wrap img {
+      width: 235px;
+      height: 235px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.38));
+    }
+    @keyframes logoBloom {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45) translateY(36px); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) translateY(0); }
+    }
+
+    .s1-copy {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 56%;
+      text-align: center;
+    }
+    .s1-kicker {
+      display: inline-block;
+      padding: 10px 30px;
+      border-radius: 999px;
+      background: rgba(199, 155, 82, 0.18);
+      border: 1px solid rgba(231, 201, 145, 0.5);
+      color: #f4f1b0;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 26px;
+      opacity: 0;
+      animation: riseIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+    .s1-title {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #fffcf6;
+      letter-spacing: -1px;
+      opacity: 0;
+      animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+    }
+    .s1-title-accent {
+      display: block;
+      font-size: 92px;
+      color: #f4f1b0;
+      margin-top: 8px;
+      opacity: 0;
+      animation: riseIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+    }
+
+    @keyframes riseIn {
+      0% { opacity: 0; transform: translateY(42px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ============================================================
+       SCENE 2 & 3 SHARED: CREAM LUXURY + PHONE MOCKUP (3.60s -> 15.25s)
+       ============================================================ */
+    #scene-app {
+      background: linear-gradient(180deg, #173126 0%, #173126 24%, #f6f1e8 24.1%, #efe4d4 100%);
+      z-index: 9;
+      opacity: 0;
+      animation: appSceneLife 11.65s ease-in-out 3.60s forwards;
+    }
+    @keyframes appSceneLife {
+      0% { opacity: 0; transform: translateY(35px); }
+      3.5% { opacity: 1; transform: translateY(0); }
+      96% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-25px); visibility: hidden; }
+    }
+
+    .app-arc {
+      position: absolute;
+      top: 390px;
+      left: -120px;
+      right: -120px;
+      height: 220px;
+      background: #f6f1e8;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .app-headline-2 {
+      position: absolute;
+      top: 170px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      opacity: 0;
+      animation: headline2Life 5.30s ease-in-out 3.68s forwards;
+    }
+    .app-headline-3 {
+      position: absolute;
+      top: 170px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      opacity: 0;
+      animation: headline3Life 6.20s ease-in-out 9.00s forwards;
+    }
+    .app-h-title { font-size: 62px; font-weight: 900; color: #fffcf6; line-height: 1.28; }
+    .app-h-sub { font-size: 33px; font-weight: 600; color: #f4f1b0; margin-top: 10px; }
+
+    @keyframes headline2Life {
+      0% { opacity: 0; transform: translateY(28px); }
+      10% { opacity: 1; transform: translateY(0); }
+      89% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-24px); }
+    }
+    @keyframes headline3Life {
+      0% { opacity: 0; transform: translateY(28px); }
+      9% { opacity: 1; transform: translateY(0); }
+      91% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-24px); }
+    }
+
+    /* Sleek Smartphone Mockup */
+    .phone-wrap {
+      position: absolute;
+      left: 50%;
+      top: 392px;
+      width: 660px;
+      height: 1170px;
+      transform: translateX(-50%) translateY(120px) scale(0.92);
+      opacity: 0;
+      animation: phoneMotion 11.45s cubic-bezier(0.16, 1, 0.3, 1) 3.70s forwards;
+      z-index: 15;
+    }
+    @keyframes phoneMotion {
+      0% { opacity: 0; transform: translateX(-50%) translateY(130px) scale(0.9); }
+      8% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+      45% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) translateY(-16px) scale(1.03); }
+      96% { opacity: 1; transform: translateX(-50%) translateY(-16px) scale(1.03); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(40px) scale(0.96); }
+    }
+
+    .phone-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 66px;
+      background: #10241b;
+      padding: 18px;
+      box-shadow:
+        0 45px 95px rgba(23, 49, 38, 0.32),
+        0 12px 28px rgba(23, 49, 38, 0.18),
+        inset 0 0 0 2px rgba(231, 201, 145, 0.35);
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50px;
+      background: #f6f1e8;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 36px;
+      background: #10241b;
+      border-radius: 999px;
+      z-index: 25;
+    }
+
+    /* Dashboard Header inside Phone */
+    .p-header {
+      background-color: #184d3d;
+      background-image: linear-gradient(135deg, #184d3d 0%, #1f6a52 100%);
+      padding: 72px 32px 34px;
+      color: #fffcf6;
+      border-radius: 0 0 36px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: headerDimForPush 0.35s ease-out 10.95s forwards;
+    }
+    @keyframes headerDimForPush { to { opacity: 0.12; } }
+
+    .p-store-title { font-size: 32px; font-weight: 800; }
+    .p-store-sub { font-size: 22px; color: #f4f1b0; margin-top: 2px; }
+    .p-status-badge {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(244, 241, 176, 0.2);
+      border: 1px solid rgba(244, 241, 176, 0.55);
+      color: #f4f1b0;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .p-body { padding: 26px 26px 24px; flex: 1; position: relative; }
+
+    .p-balance-card {
+      background: #fffcf6;
+      border: 1.5px solid #e0d4c2;
+      border-radius: 28px;
+      padding: 24px 26px;
+      box-shadow: 0 10px 26px rgba(31, 53, 43, 0.06);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .p-balance-card::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: linear-gradient(180deg, #1f6a52, #c79b52);
+    }
+    .p-bal-label { font-size: 22px; font-weight: 600; color: #586960; }
+    .p-bal-value {
+      font-size: 46px;
+      font-weight: 900;
+      color: #1f352b;
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .p-bal-unit { font-size: 24px; font-weight: 700; color: #1f6a52; }
+
+    .p-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+    .p-kpi {
+      background: #fffcf6;
+      border: 1.5px solid #e0d4c2;
+      border-radius: 24px;
+      padding: 20px 18px;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .p-kpi-1 { animation: kpiPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) 4.45s forwards; }
+    .p-kpi-2 { animation: kpiPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) 4.70s forwards; }
+    .p-kpi-3 { animation: kpiPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) 4.95s forwards; }
+    .p-kpi-4 { animation: kpiPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) 5.20s forwards; }
+    @keyframes kpiPop { to { opacity: 1; transform: translateY(0); } }
+    .p-kpi-label { font-size: 19px; font-weight: 600; color: #586960; }
+    .p-kpi-num { font-size: 38px; font-weight: 900; color: #184d3d; margin-top: 6px; }
+    .p-kpi-num.gold { color: #9c722c; }
+
+    .p-mini-row {
+      background: #f1e7d8;
+      border: 1.5px solid #d5c4af;
+      border-radius: 22px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: kpiPop 0.5s ease-out 5.60s forwards;
+    }
+    .p-mini-title { font-size: 22px; font-weight: 800; color: #1f352b; }
+    .p-mini-sub { font-size: 18px; color: #586960; margin-top: 2px; }
+    .p-mini-tag {
+      background: #1f6a52;
+      color: #fffcf6;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    /* Scene 3 Order Confirmation Overlay inside Phone (starts right at 9.10s!) */
+    .p-order-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(246, 241, 232, 0.98);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: orderOverlayIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 9.10s forwards;
+      z-index: 10;
+    }
+    @keyframes orderOverlayIn { to { opacity: 1; transform: translateY(0); } }
+
+    .p-order-card {
+      background: #fffcf6;
+      border: 2px solid #c79b52;
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: 0 20px 44px rgba(23, 49, 38, 0.12);
+      margin-top: 12px;
+    }
+    .p-oc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed #e0d4c2;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+    }
+    .p-oc-num { font-size: 30px; font-weight: 900; color: #1f352b; }
+    .p-oc-time {
+      background: #fdf3dc;
+      color: #8a611e;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .p-oc-item { font-size: 32px; font-weight: 800; color: #184d3d; }
+    .p-oc-meta { font-size: 23px; font-weight: 600; color: #586960; margin-top: 10px; line-height: 1.6; }
+    .p-oc-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1.5px solid #f1e7d8;
+    }
+    .p-oc-price-lbl { font-size: 22px; color: #586960; font-weight: 600; }
+    .p-oc-price { font-size: 36px; font-weight: 900; color: #1f352b; }
+
+    /* Confirm Button synced to tap at 13.35s ("و با یک لمس تاییدش می‌کنی") */
+    .p-confirm-btn {
+      position: relative;
+      margin-top: 26px;
+      height: 86px;
+      border-radius: 26px;
+      background-color: #1f6a52;
+      color: #fffcf6;
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(31, 106, 82, 0.28);
+      animation: btnTap 6.1s ease-in-out 9.10s forwards;
+    }
+    @keyframes btnTap {
+      0%, 68% { transform: scale(1); background-color: #1f6a52; }
+      71% { transform: scale(0.93); background-color: #184d3d; }
+      76%, 100% { transform: scale(1); background-color: #217853; }
+    }
+    .btn-label-before { position: absolute; animation: lblBefore 6.1s linear 9.10s forwards; }
+    .btn-label-after { position: absolute; opacity: 0; color: #f4f1b0; animation: lblAfter 6.1s ease-out 9.10s forwards; }
+    @keyframes lblBefore {
+      0%, 70% { opacity: 1; transform: translateY(0); }
+      74%, 100% { opacity: 0; transform: translateY(-22px); }
+    }
+    @keyframes lblAfter {
+      0%, 71% { opacity: 0; transform: translateY(22px) scale(0.9); }
+      77%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Touch ripple lands precisely at 13.35s */
+    .tap-ripple {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(244, 241, 176, 0.45);
+      border: 4px solid #f4f1b0;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      animation: rippleBurst 0.85s ease-out 13.30s forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25); }
+      25% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+    }
+
+    .p-confirmed-chip {
+      margin-top: 22px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background: #e6f2ec;
+      border: 1.5px solid #2f7d57;
+      color: #173126;
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: kpiPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) 13.70s forwards;
+    }
+
+    /* Push Notification drops precisely at 11.05s ("همون لحظه اعلان می‌گیری") */
+    .push-banner {
+      position: absolute;
+      top: 66px;
+      left: 22px;
+      right: 22px;
+      background-color: #173126;
+      border: 2px solid #c79b52;
+      border-radius: 26px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #fffcf6;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(-140px);
+      animation: pushDrop 0.58s cubic-bezier(0.18, 1.25, 0.32, 1) 11.05s forwards;
+    }
+    @keyframes pushDrop { to { opacity: 1; transform: translateY(0); } }
+    .push-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: rgba(244, 241, 176, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .push-icon img { width: 38px; height: 38px; }
+    .push-title { font-size: 23px; font-weight: 800; color: #f4f1b0; }
+    .push-body { font-size: 20px; color: #fffcf6; margin-top: 2px; }
+
+    .p-bottom-nav {
+      height: 102px;
+      background: #fffcf6;
+      border-top: 1.5px solid #e0d4c2;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 14px 12px;
+    }
+    .p-nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 20px; font-weight: 700; color: #586960; }
+    .p-nav-item.active { color: #1f6a52; }
+    .p-nav-dot { width: 10px; height: 10px; border-radius: 50%; background: #1f6a52; }
+
+    /* ============================================================
+       SCENE 4: SERVICES SHOWCASE (15.25s -> 22.05s)
+       ============================================================ */
+    #scene-4 {
+      background: linear-gradient(165deg, #f6f1e8 0%, #efe4d4 58%, #e4d5bf 100%);
+      z-index: 11;
+      opacity: 0;
+      animation: s4Life 6.80s ease-in-out 15.25s forwards;
+    }
+    @keyframes s4Life {
+      0% { opacity: 0; transform: translateX(-45px); }
+      6% { opacity: 1; transform: translateX(0); }
+      93% { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(45px); visibility: hidden; }
+    }
+
+    .s4-header { position: absolute; top: 180px; left: 72px; right: 72px; text-align: center; }
+    .s4-eyebrow {
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #173126;
+      color: #f4f1b0;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: riseIn 0.5s ease-out 15.32s forwards;
+    }
+    .s4-title {
+      font-size: 64px;
+      font-weight: 900;
+      color: #173126;
+      line-height: 1.3;
+      opacity: 0;
+      animation: riseIn 0.55s ease-out 15.42s forwards;
+    }
+
+    .s4-cards { position: absolute; top: 445px; left: 74px; right: 74px; display: flex; flex-direction: column; gap: 34px; }
+    .svc-card {
+      background: #fffcf6;
+      border: 2px solid #dfd0b9;
+      border-radius: 38px;
+      padding: 40px 38px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      box-shadow: 0 22px 48px rgba(23, 49, 38, 0.1);
+      opacity: 0;
+      transform: translateY(45px) scale(0.95);
+    }
+    /* Synced precisely to narration pauses: 15.45s, 16.87s, 19.54s */
+    .svc-1 { animation: cardSlideIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) 15.45s forwards; }
+    .svc-2 { animation: cardSlideIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) 16.87s forwards; }
+    .svc-3 { animation: cardSlideIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) 19.54s forwards; }
+    @keyframes cardSlideIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .svc-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fffcf6;
+    }
+    .svc-icon.emerald { background: linear-gradient(135deg, #1f6a52, #173126); }
+    .svc-icon.gold { background: linear-gradient(135deg, #c79b52, #9a702c); }
+    .svc-icon.rose { background: linear-gradient(135deg, #d96f5d, #b04b3b); }
+    .svc-icon svg { width: 54px; height: 54px; }
+
+    .svc-title { font-size: 40px; font-weight: 900; color: #173126; line-height: 1.3; }
+    .svc-desc { font-size: 28px; font-weight: 600; color: #243b30; margin-top: 8px; line-height: 1.45; }
+
+    .s4-bonus-pill {
+      position: absolute;
+      top: 1320px;
+      left: 50%;
+      transform: translateX(-50%) translateY(25px);
+      background: #173126;
+      border: 2px solid #c79b52;
+      color: #fffcf6;
+      padding: 20px 44px;
+      border-radius: 999px;
+      font-size: 30px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      box-shadow: 0 18px 36px rgba(23, 49, 38, 0.22);
+      animation: bonusIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 20.10s forwards;
+    }
+    @keyframes bonusIn { to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+    /* ============================================================
+       SCENE 5: OUTRO & CTA (22.05s -> 31.20s)
+       ============================================================ */
+    #scene-5 {
+      background: radial-gradient(circle at 50% 42%, #245340 0%, #173126 52%, #0c1b15 100%);
+      z-index: 12;
+      opacity: 0;
+      animation: s5Life 9.15s ease-out 22.05s forwards;
+    }
+    @keyframes s5Life {
+      0% { opacity: 0; }
+      6% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    .s5-ring {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      left: 50%;
+      top: 38%;
+      transform: translate(-50%, -50%) scale(0.7);
+      border-radius: 50%;
+      border: 2px solid rgba(244, 241, 176, 0.34);
+      opacity: 0;
+      animation: finaleRing 8.2s ease-out 22.15s forwards;
+    }
+    @keyframes finaleRing {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+      16% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1.12); }
+    }
+
+    .s5-logo {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      width: 240px;
+      height: 240px;
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+      animation: logoBloom 0.9s cubic-bezier(0.18, 1.25, 0.32, 1) 22.18s forwards;
+    }
+    .s5-logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.42)); }
+
+    .s5-copy { position: absolute; top: 52%; left: 72px; right: 72px; text-align: center; }
+    .s5-brand {
+      font-size: 112px;
+      font-weight: 900;
+      color: #f4f1b0;
+      line-height: 1.15;
+      opacity: 0;
+      animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 22.25s forwards;
+    }
+    .s5-tagline {
+      font-size: 40px;
+      font-weight: 700;
+      color: #fffcf6;
+      margin-top: 14px;
+      opacity: 0;
+      animation: riseIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 23.25s forwards;
+    }
+
+    .s5-cta-wrap {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      animation: riseIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) 26.80s forwards;
+    }
+    .s5-cta-btn {
+      position: relative;
+      padding: 28px 66px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f4f1b0 0%, #e7c991 55%, #c79b52 100%);
+      color: #173126;
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      box-shadow: 0 22px 55px rgba(199, 155, 82, 0.38);
+      overflow: hidden;
+    }
+    .s5-cta-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
+      transform: translateX(-120%);
+      animation: shimmer 2.2s ease-in-out 27.6s infinite;
+    }
+    @keyframes shimmer { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(130%); } }
+    .s5-cta-sub { font-size: 32px; font-weight: 700; color: #e7c991; }
+
+    /* ============================================================
+       SYNCED PERSIAN SUBTITLES (Instagram Reels Safe Zone)
+       Exact timing matched to D:\Projects\Golino\Video\RUSH\Voice\naration v1.mp3
+       ============================================================ */
+    .subtitle-stage {
+      position: absolute;
+      bottom: 245px;
+      left: 64px;
+      right: 64px;
+      display: flex;
+      justify-content: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+    .sub-pill {
+      position: absolute;
+      bottom: 0;
+      max-width: 930px;
+      padding: 20px 42px;
+      border-radius: 28px;
+      background: rgba(14, 32, 24, 0.90);
+      border: 1.5px solid rgba(231, 201, 145, 0.45);
+      color: #fffcf6;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .sub-accent { color: #f4f1b0; }
+
+    .sub-1a { animation: subWindow 1.65s ease-out 0.05s forwards; }
+    .sub-1b { animation: subWindow 1.75s ease-out 1.70s forwards; }
+
+    .sub-2a { animation: subWindow 2.52s ease-out 3.78s forwards; }
+    .sub-2b { animation: subWindow 2.50s ease-out 6.30s forwards; }
+
+    .sub-3a { animation: subWindow 1.85s ease-out 9.11s forwards; }
+    .sub-3b { animation: subWindow 1.68s ease-out 11.08s forwards; }
+    .sub-3c { animation: subWindow 2.22s ease-out 12.90s forwards; }
+
+    .sub-4a { animation: subWindow 1.35s ease-out 15.44s forwards; }
+    .sub-4b { animation: subWindow 2.52s ease-out 16.87s forwards; }
+    .sub-4c { animation: subWindow 2.40s ease-out 19.54s forwards; }
+
+    .sub-5a { animation: subWindow 0.92s ease-out 22.21s forwards; }
+    .sub-5b { animation: subWindow 3.45s ease-out 23.25s forwards; }
+    .sub-5c { animation: subWindow 3.25s ease-out 26.93s forwards; }
+
+    @keyframes subWindow {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      10% { opacity: 1; transform: translateY(0) scale(1); }
+      90% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-8px) scale(0.98); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="golino-seller-reel" data-no-timeline data-width="1080" data-height="1920" data-start="0" data-duration="31.2">
+
+    <div class="reel-progress"><div class="reel-progress-fill"></div></div>
+    <div class="frame-hairline"></div>
+
+    <div class="top-brand-pill">
+      <img src="assets/img/golino-lotus.png" alt="گلینو" />
+      <span>اپ فروشنده گلینو</span>
+    </div>
+
+    <!-- SCENE 1: HOOK -->
+    <div id="scene-1" class="scene">
+      <div class="s1-aura"></div>
+      <div class="s1-ring s1-ring-1"></div>
+      <div class="s1-ring s1-ring-2"></div>
+      <div class="petal" style="width:36px;height:36px;top:24%;right:18%;"></div>
+      <div class="petal" style="width:26px;height:26px;top:31%;left:15%;transform:rotate(45deg);"></div>
+      <div class="petal" style="width:44px;height:44px;bottom:32%;right:14%;transform:rotate(110deg);"></div>
+      <div class="s1-logo-wrap">
+        <img src="assets/img/golino-lotus.png" alt="لوگوی گلینو" />
+      </div>
+      <div class="s1-copy">
+        <div class="s1-kicker">پلتفرم تخصصی فروشندگان گل و گیاه</div>
+        <h1 class="s1-title">
+          گلفروشی داری؟
+          <span class="s1-title-accent">فروشت رو هوشمند کن</span>
+        </h1>
+      </div>
+    </div>
+
+    <!-- SCENE 2 & 3: APP DASHBOARD + LIVE ORDER CONFIRM -->
+    <div id="scene-app" class="scene">
+      <div class="app-arc"></div>
+
+      <div class="app-headline-2">
+        <div class="app-h-title">همه مغازه‌ت توی جیبته</div>
+        <div class="app-h-sub">اپلیکیشن اختصاصی فروشندگان گلینو</div>
+      </div>
+
+      <div class="app-headline-3">
+        <div class="app-h-title">اعلان لحظه‌ای و تایید سریع</div>
+        <div class="app-h-sub">هیچ سفارشی رو از دست نده</div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-shell">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+
+            <!-- Push Notification drops at 11.05s -->
+            <div class="push-banner" data-layout-allow-overlap>
+              <div class="push-icon">
+                <img src="assets/img/golino-lotus.png" alt="اعلان گلینو" />
+              </div>
+              <div>
+                <div class="push-title">سفارش جدید #۱۴۰۸ ثبت شد!</div>
+                <div class="push-body">باکس رز هلندی ۲۵ شاخه • تحویل امروز</div>
+              </div>
+            </div>
+
+            <!-- App Header -->
+            <div class="p-header" data-layout-allow-overlap>
+              <div>
+                <div class="p-store-title">فروشگاه گل رز</div>
+                <div class="p-store-sub">داشبورد فروشنده گلینو</div>
+              </div>
+              <div class="p-status-badge">فعال</div>
+            </div>
+
+            <!-- App Body -->
+            <div class="p-body">
+              <div class="p-balance-card">
+                <div class="p-bal-label">موجودی قابل برداشت</div>
+                <div class="p-bal-value">
+                  <span>۱۲,۴۵۰,۰۰۰</span>
+                  <span class="p-bal-unit">تومان</span>
+                </div>
+              </div>
+
+              <div class="p-kpi-grid">
+                <div class="p-kpi p-kpi-1">
+                  <div class="p-kpi-label">امتیاز سلامت</div>
+                  <div class="p-kpi-num">۹۸٪</div>
+                </div>
+                <div class="p-kpi p-kpi-2">
+                  <div class="p-kpi-label">سفارش‌های امروز</div>
+                  <div class="p-kpi-num">۱۴</div>
+                </div>
+                <div class="p-kpi p-kpi-3">
+                  <div class="p-kpi-label">تسویه‌های در جریان</div>
+                  <div class="p-kpi-num gold">۲</div>
+                </div>
+                <div class="p-kpi p-kpi-4">
+                  <div class="p-kpi-label">تیکت‌های باز</div>
+                  <div class="p-kpi-num">۰</div>
+                </div>
+              </div>
+
+              <div class="p-mini-row">
+                <div>
+                  <div class="p-mini-title">سفارش #۱۴۰۷ • دسته گل لاله</div>
+                  <div class="p-mini-sub">ارسال ویژه • آماده تحویل</div>
+                </div>
+                <div class="p-mini-tag">تایید شده</div>
+              </div>
+
+              <!-- Scene 3 Order Detail Overlay -->
+              <div class="p-order-overlay" data-layout-allow-overlap>
+                <div class="p-order-card">
+                  <div class="p-oc-top">
+                    <div class="p-oc-num">سفارش #۱۴۰۸</div>
+                    <div class="p-oc-time">تحویل امروز ۱۷ تا ۲۰</div>
+                  </div>
+                  <div class="p-oc-item">باکس رز هلندی ۲۵ شاخه</div>
+                  <div class="p-oc-meta">
+                    بسته‌بندی لوکس با کارت تبریک اختصاصی<br />
+                    ارسال با پیک ویژه در بازه انتخابی مشتری
+                  </div>
+                  <div class="p-oc-price-row">
+                    <div class="p-oc-price-lbl">مبلغ سفارش</div>
+                    <div class="p-oc-price">۳,۸۵۰,۰۰۰ تومان</div>
+                  </div>
+
+                  <div class="p-confirm-btn">
+                    <span class="btn-label-before">تایید سفارش</span>
+                    <span class="btn-label-after">تایید شد ✓</span>
+                    <div class="tap-ripple"></div>
+                  </div>
+                </div>
+
+                <div class="p-confirmed-chip">
+                  ✓ وضعیت سفارش به «در حال آماده‌سازی» تغییر کرد
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="p-bottom-nav">
+              <div class="p-nav-item active">
+                <div class="p-nav-dot"></div>
+                <span>داشبورد</span>
+              </div>
+              <div class="p-nav-item"><span>سفارش‌ها</span></div>
+              <div class="p-nav-item"><span>اعلان‌ها</span></div>
+              <div class="p-nav-item"><span>پروفایل</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 4: COMPLETE SERVICES -->
+    <div id="scene-4" class="scene">
+      <div class="s4-header">
+        <div class="s4-eyebrow">خدمات کامل فروشندگان</div>
+        <h2 class="s4-title">همه ابزارهای یک گلفروشی حرفه‌ای</h2>
+      </div>
+
+      <div class="s4-cards">
+        <div class="svc-card svc-1">
+          <div class="svc-icon emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="svc-title">مدیریت محصولات و تخفیف‌ها</div>
+            <div class="svc-desc">ثبت سریع محصول، موجودی و ساخت کد تخفیف</div>
+          </div>
+        </div>
+
+        <div class="svc-card svc-2">
+          <div class="svc-icon gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="svc-title">زمان‌بندی دقیق تحویل</div>
+            <div class="svc-desc">تنظیم بازه ارسال ویژه، فوری یا عادی فروشگاه</div>
+          </div>
+        </div>
+
+        <div class="svc-card svc-3">
+          <div class="svc-icon rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="svc-title">کیف پول و تسویه شفاف</div>
+            <div class="svc-desc">موجودی آزاد، بلوکه‌شده و پیگیری دقیق واریزی‌ها</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4-bonus-pill">پشتیبانی و تیکت آنلاین • پروفایل اختصاصی فروشگاه</div>
+    </div>
+
+    <!-- SCENE 5: OUTRO & CTA -->
+    <div id="scene-5" class="scene">
+      <div class="s5-ring"></div>
+      <div class="petal" style="width:42px;height:42px;top:22%;left:18%;"></div>
+      <div class="petal" style="width:30px;height:30px;top:30%;right:16%;transform:rotate(55deg);"></div>
+      <div class="s5-logo">
+        <img src="assets/img/golino-lotus.png" alt="گلینو" />
+      </div>
+      <div class="s5-copy">
+        <div class="s5-brand">گلینو</div>
+        <div class="s5-tagline">اولین مرجع تخصصی فروش گل و گیاه</div>
+        <div class="s5-cta-wrap">
+          <div class="s5-cta-btn">golino.shop</div>
+          <div class="s5-cta-sub">همین حالا به جمع فروشنده‌های ما بپیوند</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYNCED PERSIAN SUBTITLES -->
+    <div class="subtitle-stage" data-track-kind="captions">
+      <div class="sub-pill sub-1a">گلفروشی داری و می‌خوای</div>
+      <div class="sub-pill sub-1b">فروشت رو <span class="sub-accent">چند برابر</span> کنی؟</div>
+
+      <div class="sub-pill sub-2a">با اپلیکیشن فروشندگان <span class="sub-accent">گلینو</span>،</div>
+      <div class="sub-pill sub-2b">کل مغازه‌ت همیشه <span class="sub-accent">توی جیبته!</span></div>
+
+      <div class="sub-pill sub-3a">سفارش جدید که ثبت شه،</div>
+      <div class="sub-pill sub-3b">همون لحظه <span class="sub-accent">اعلان</span> می‌گیری</div>
+      <div class="sub-pill sub-3c">و با <span class="sub-accent">یک لمس</span> تاییدش می‌کنی!</div>
+
+      <div class="sub-pill sub-4a"><span class="sub-accent">محصول</span> ثبت کن،</div>
+      <div class="sub-pill sub-4b">زمان‌بندی تحویل و <span class="sub-accent">تخفیف</span> بذار،</div>
+      <div class="sub-pill sub-4c">و تسویه حسابت رو <span class="sub-accent">شفاف</span> ببین.</div>
+
+      <div class="sub-pill sub-5a"><span class="sub-accent">گلینو</span>؛</div>
+      <div class="sub-pill sub-5b">اولین مرجع تخصصی <span class="sub-accent">فروش گل و گیاه</span>.</div>
+      <div class="sub-pill sub-5c">همین حالا به جمع <span class="sub-accent">فروشنده‌های ما</span> بپیوند!</div>
+    </div>
+
+    <!-- AUDIO TRACKS -->
+    <!-- Real Human-Quality Persian Female Narration supplied by user -->
+    <audio id="vo-main" data-start="0.00" data-duration="30.04" data-track-index="1" data-volume="1.0" src="assets/audio/narration_v1.mp3"></audio>
+
+    <!-- Background Music Bed (ducked cleanly under narration) -->
+    <audio id="bg-music" data-start="0" data-duration="31.2" data-track-index="10" data-volume="0.14" src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+
+    <!-- Frame-locked low HF-risk SFX accents -->
+    <audio id="sfx-intro" data-start="0.08" data-duration="0.18" data-track-index="11" data-volume="0.45" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+    <audio id="sfx-phone" data-start="3.70" data-duration="0.11" data-track-index="12" data-volume="0.42" src="assets/sfx/interface/drop_001.ogg"></audio>
+    <audio id="sfx-push" data-start="11.05" data-duration="0.12" data-track-index="13" data-volume="0.52" src="assets/sfx/interface/bong_001.ogg"></audio>
+    <audio id="sfx-tap" data-start="13.35" data-duration="0.01" data-track-index="14" data-volume="0.58" src="assets/sfx/interface/click_003.ogg"></audio>
+    <audio id="sfx-card1" data-start="15.45" data-duration="0.22" data-track-index="15" data-volume="0.40" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+    <audio id="sfx-card2" data-start="16.87" data-duration="0.22" data-track-index="16" data-volume="0.40" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+    <audio id="sfx-card3" data-start="19.54" data-duration="0.22" data-track-index="17" data-volume="0.40" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+    <audio id="sfx-finale" data-start="22.15" data-duration="1.2" data-track-index="18" data-volume="0.48" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+  </div>
+</body>
+</html>

@@ -1,0 +1,206 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// 1. ادمین (برای ورود به پنل مدیریت)
+model AdminUser {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String   // رمز عبور
+}
+
+// 2. تنظیمات کلی (کلید API و ...)
+model GlobalSettings {
+  id          Int     @id @default(autoincrement())
+  key         String  @unique
+  value       String  @db.Text
+  description String?
+}
+
+// --- سیستم کاربران و لاگین جدید ---
+
+// 3. کاربران (متصل به وردپرس)
+model User {
+  id        Int      @id @default(autoincrement())
+  wpId      Int      @unique // شناسه کاربر در وردپرس
+  email     String   @unique
+  name      String?
+  credits   Int      @default(3)
+  creditExpiry DateTime?
+  orders    Order[]
+  transactions Transaction[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// جدول پکیج‌های اعتباری (جدید)
+model CreditPackage {
+  id           Int     @id @default(autoincrement())
+  name         String
+  credits      Int
+  durationDays Int
+  price        Int
+  isActive     Boolean @default(true)
+  transactions Transaction[]
+}
+
+// جدول جدید: تراکنش‌های مالی
+model Transaction {
+  id          String        @id @default(uuid())
+  amount      Int           // مبلغ پرداختی
+  status      String        @default("pending") // pending, success, failed
+  authority   String?       // کد پیگیری زرین‌پال
+  userId      Int
+  user        User          @relation(fields: [userId], references: [id])
+  packageId   Int
+  package     CreditPackage @relation(fields: [packageId], references: [id])
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+// --- سیستم محصولات ---
+
+// 4. دسته بندی
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  promptPart  String   @db.Text
+  image       String?
+  basePrice   Int      @default(0)
+  sendImage   Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  sizes       Size[]
+  flowers     Flower[]
+}
+
+// 5. سایز
+model Size {
+  id            Int      @id @default(autoincrement())
+  name          String
+  flowerCount   Int
+  priceModifier Int      @default(0)
+  promptPart    String   @db.Text
+  categoryId    Int
+  category      Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  shapes        Shape[]
+}
+
+// 6. شکل
+model Shape {
+  id          Int      @id @default(autoincrement())
+  name        String
+  promptPart  String   @db.Text
+  image       String?
+  sendImage   Boolean  @default(false)
+  sizeId      Int
+  size        Size     @relation(fields: [sizeId], references: [id], onDelete: Cascade)
+  styles      ContainerStyle[]
+}
+
+// 7. استایل ظرف
+model ContainerStyle {
+  id            Int     @id @default(autoincrement())
+  name          String
+  promptPart    String  @db.Text
+  colorCode     String?
+  image         String?
+  priceModifier Int     @default(0)
+  sendImage     Boolean @default(false)
+  isActive      Boolean @default(true)
+  shapeId       Int
+  shape         Shape   @relation(fields: [shapeId], references: [id], onDelete: Cascade)
+}
+
+// 8. گل ها
+model Flower {
+  id           Int      @id @default(autoincrement())
+  name         String
+  promptPart   String   @db.Text
+  image        String?
+  pricePerStem Int      @default(0)
+  isMain       Boolean  @default(true)
+  isSecondary  Boolean  @default(true)
+  sendImage    Boolean  @default(false)
+  colors       FlowerColor[]
+  categories   Category[]
+}
+
+// 9. رنگ گل
+model FlowerColor {
+  id          Int    @id @default(autoincrement())
+  name        String
+  promptPart  String @db.Text
+  hexCode     String
+  flowerId    Int
+  flower      Flower @relation(fields: [flowerId], references: [id], onDelete: Cascade)
+}
+
+// 10. پرکننده ها
+model Filler {
+  id          Int     @id @default(autoincrement())
+  name        String
+  promptPart  String  @db.Text
+  image       String?
+  price       Int     @default(0)
+  sendImage   Boolean @default(false)
+}
+
+// 11. لوازم جانبی
+model Accessory {
+  id          Int     @id @default(autoincrement())
+  name        String
+  promptPart  String  @db.Text
+  price       Int     @default(0)
+  sendImage   Boolean @default(false)
+  colors      AccessoryColor[]
+}
+
+model AccessoryColor {
+  id          Int       @id @default(autoincrement())
+  name        String
+  promptPart  String    @db.Text
+  hexCode     String
+  accessoryId Int
+  accessory   Accessory @relation(fields: [accessoryId], references: [id], onDelete: Cascade)
+}
+
+// 12. سفارشات (آپدیت شده با یوزر)
+model Order {
+  id             String   @id @default(uuid())
+  createdAt      DateTime @default(now())
+  userPrompt     String   @db.Text
+  generatedImage String?  @db.Text
+  totalPrice     Int      @default(0)
+  status         String   @default("pending_payment")
+  details        Json
+  
+  // ارتباط با کاربر (اختیاری، چون ممکن است کاربر مهمان باشد یا لاگین نکرده باشد)
+  userId         Int?
+  user           User?    @relation(fields: [userId], references: [id])
+}
+
+// 13. تاریخچه تصاویر ساخته‌شده (سقف ۳ تصویر در هر سشن با شناسه یکتا و ذخیره ابری)
+model GeneratedDesignImage {
+  id             String   @id @default(uuid())
+  sessionId      String
+  userId         Int?
+  attemptNumber  Int      // 1, 2, 3
+  prompt         String   @db.Text
+  negativePrompt String?  @db.Text
+  seed           String?
+  modelName      String?
+  storageKey     String
+  imageUrl       String   @db.Text
+  isSelected     Boolean  @default(false)
+  details        Json
+  createdAt      DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([userId])
+}

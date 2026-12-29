@@ -1,0 +1,3820 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "missing_timeline_registry",
+        "severity": "error",
+        "message": "Missing `window.__timelines` registration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Gol\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Register each composition timeline on `window.__timelines[compositionId]`."
+      },
+      {
+        "code": "missing_data_no_timeline",
+        "severity": "warning",
+        "message": "This composition has no `window.__timelines` registration but is missing `data-no-timeline`. The producer polls for timeline registration for up to 45 seconds before timing out, adding 45 s to every render.",
+        "selector": "#root",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Gol\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `data-no-timeline` to the root element to skip the poll: `<div data-composition-id=\"...\" data-no-timeline ...>`."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-intro\" is 0.18s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.18s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "golino-seller-reel",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "27.6"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-phone\" is 0.11s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.11s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "golino-seller-reel",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "27.6"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-push\" is 0.12s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.12s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "golino-seller-reel",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "27.6"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-tap\" is 0.01s but its slot (data-duration) is 0.30s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "golino-seller-reel",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "27.6"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 8,
+    "warningCount": 41,
+    "infoCount": 20,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 10.733,
+        "selector": "div.push-title",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 453.64,
+          "top": 465.57,
+          "right": 737.76,
+          "bottom": 502.65,
+          "width": 284.12,
+          "height": 37.08
+        },
+        "containerSelector": "div.p-store-title",
+        "text": "سفارش جدید #۱۴۰۸ ثبت شد!",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 453.64,
+          "y": 465.57,
+          "width": 284.12,
+          "height": 37.08
+        },
+        "firstSeen": 9.251,
+        "lastSeen": 13.723,
+        "occurrences": 31,
+        "heldMs": 4472.000000000001,
+        "times": [
+          9.251,
+          9.406,
+          9.56,
+          9.714,
+          9.868,
+          10.022,
+          10.177,
+          10.331,
+          10.485,
+          10.639,
+          10.733,
+          10.793,
+          10.947,
+          11.102,
+          11.256,
+          11.41,
+          11.564,
+          11.718,
+          11.873,
+          12.027,
+          12.181,
+          12.335,
+          12.489,
+          12.644,
+          12.798,
+          12.952,
+          13.106,
+          13.26,
+          13.415,
+          13.569,
+          13.723
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 10.733,
+        "selector": "div.push-body",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 402.3,
+          "top": 504.71,
+          "right": 737.76,
+          "bottom": 536.64,
+          "width": 335.46,
+          "height": 31.93
+        },
+        "containerSelector": "div.p-store-sub",
+        "text": "باکس رز هلندی ۲۵ شاخه • تحویل امروز",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 402.3,
+          "y": 504.71,
+          "width": 335.46,
+          "height": 31.93
+        },
+        "firstSeen": 9.406,
+        "lastSeen": 13.723,
+        "occurrences": 30,
+        "heldMs": 4317,
+        "times": [
+          9.406,
+          9.56,
+          9.714,
+          9.868,
+          10.022,
+          10.177,
+          10.331,
+          10.485,
+          10.639,
+          10.733,
+          10.793,
+          10.947,
+          11.102,
+          11.256,
+          11.41,
+          11.564,
+          11.718,
+          11.873,
+          12.027,
+          12.181,
+          12.335,
+          12.489,
+          12.644,
+          12.798,
+          12.952,
+          13.106,
+          13.26,
+          13.415,
+          13.569,
+          13.723
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 10.733,
+        "selector": "div.p-bal-label",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 596.73,
+          "top": 626.25,
+          "right": 806.77,
+          "bottom": 661.27,
+          "width": 210.04,
+          "height": 35.02
+        },
+        "containerSelector": "div.p-oc-num",
+        "text": "موجودی قابل برداشت",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 596.73,
+          "y": 626.25,
+          "width": 210.04,
+          "height": 35.02
+        },
+        "firstSeen": 9.406,
+        "lastSeen": 13.723,
+        "occurrences": 30,
+        "heldMs": 4317,
+        "times": [
+          9.406,
+          9.56,
+          9.714,
+          9.868,
+          10.022,
+          10.177,
+          10.331,
+          10.485,
+          10.639,
+          10.733,
+          10.793,
+          10.947,
+          11.102,
+          11.256,
+          11.41,
+          11.564,
+          11.718,
+          11.873,
+          12.027,
+          12.181,
+          12.335,
+          12.489,
+          12.644,
+          12.798,
+          12.952,
+          13.106,
+          13.26,
+          13.415,
+          13.569,
+          13.723
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-1 > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 710.05,
+          "top": 808.56,
+          "right": 815.01,
+          "bottom": 838.43,
+          "width": 104.96,
+          "height": 29.87
+        },
+        "containerSelector": "div.p-oc-meta",
+        "text": "امتیاز سلامت",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 710.05,
+          "y": 808.56,
+          "width": 104.96,
+          "height": 29.87
+        },
+        "firstSeen": 9.097,
+        "lastSeen": 13.723,
+        "occurrences": 32,
+        "heldMs": 4626.000000000001,
+        "times": [
+          9.097,
+          9.251,
+          9.406,
+          9.56,
+          9.714,
+          9.868,
+          10.022,
+          10.177,
+          10.331,
+          10.485,
+          10.639,
+          10.733,
+          10.793,
+          10.947,
+          11.102,
+          11.256,
+          11.41,
+          11.564,
+          11.718,
+          11.873,
+          12.027,
+          12.181,
+          12.335,
+          12.489,
+          12.644,
+          12.798,
+          12.952,
+          13.106,
+          13.26,
+          13.415,
+          13.569,
+          13.723
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-2 > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 367.2,
+          "top": 808.56,
+          "right": 512.19,
+          "bottom": 838.43,
+          "width": 144.99,
+          "height": 29.87
+        },
+        "containerSelector": "div.p-oc-meta",
+        "text": "سفارش‌های امروز",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 367.2,
+          "y": 808.56,
+          "width": 144.99,
+          "height": 29.87
+        },
+        "firstSeen": 9.097,
+        "lastSeen": 13.723,
+        "occurrences": 32,
+        "heldMs": 4626.000000000001,
+        "times": [
+          9.097,
+          9.251,
+          9.406,
+          9.56,
+          9.714,
+          9.868,
+          10.022,
+          10.177,
+          10.331,
+          10.485,
+          10.639,
+          10.733,
+          10.793,
+          10.947,
+          11.102,
+          11.256,
+          11.41,
+          11.564,
+          11.718,
+          11.873,
+          12.027,
+          12.181,
+          12.335,
+          12.489,
+          12.644,
+          12.798,
+          12.952,
+          13.106,
+          13.26,
+          13.415,
+          13.569,
+          13.723
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-4 > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 491.59,
+          "top": 1001.17,
+          "right": 512.19,
+          "bottom": 1061.94,
+          "width": 20.6,
+          "height": 60.77
+        },
+        "containerSelector": "span.btn-label-before",
+        "text": "۰",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 491.59,
+          "y": 1001.17,
+          "width": 20.6,
+          "height": 60.77
+        },
+        "firstSeen": 9.097,
+        "lastSeen": 13.723,
+        "occurrences": 32,
+        "heldMs": 4626.000000000001,
+        "times": [
+          9.097,
+          9.251,
+          9.406,
+          9.56,
+          9.714,
+          9.868,
+          10.022,
+          10.177,
+          10.331,
+          10.485,
+          10.639,
+          10.733,
+          10.793,
+          10.947,
+          11.102,
+          11.256,
+          11.41,
+          11.564,
+          11.718,
+          11.873,
+          12.027,
+          12.181,
+          12.335,
+          12.489,
+          12.644,
+          12.798,
+          12.952,
+          13.106,
+          13.26,
+          13.415,
+          13.569,
+          13.723
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 12.489,
+        "selector": "div.p-mini-sub",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 612.44,
+          "top": 1162.88,
+          "right": 810.89,
+          "bottom": 1191.72,
+          "width": 198.45,
+          "height": 28.84
+        },
+        "containerSelector": "div.p-confirmed-chip",
+        "text": "ارسال ویژه • آماده تحویل",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 612.44,
+          "y": 1162.88,
+          "width": 198.45,
+          "height": 28.84
+        },
+        "firstSeen": 12.489,
+        "lastSeen": 13.723,
+        "occurrences": 9,
+        "heldMs": 1234,
+        "times": [
+          12.489,
+          12.644,
+          12.798,
+          12.952,
+          13.106,
+          13.26,
+          13.415,
+          13.569,
+          13.723
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 12.489,
+        "selector": "div.p-mini-tag",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 287.65,
+          "top": 1143.82,
+          "right": 369.28,
+          "bottom": 1173.7,
+          "width": 81.63,
+          "height": 29.88
+        },
+        "containerSelector": "div.p-confirmed-chip",
+        "text": "تایید شده",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 287.65,
+          "y": 1143.82,
+          "width": 81.63,
+          "height": 29.88
+        },
+        "firstSeen": 12.489,
+        "lastSeen": 13.723,
+        "occurrences": 9,
+        "heldMs": 1234,
+        "times": [
+          12.489,
+          12.644,
+          12.798,
+          12.952,
+          13.106,
+          13.26,
+          13.415,
+          13.569,
+          13.723
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 4.6,
+        "selector": "div.app-arc",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -120,
+          "top": 390,
+          "right": 1200,
+          "bottom": 610,
+          "width": 1320,
+          "height": 220
+        },
+        "containerSelector": "#scene-app",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 120,
+          "right": 120
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -120,
+          "y": 390,
+          "width": 1320,
+          "height": 220
+        },
+        "firstSeen": 4.6,
+        "lastSeen": 13.8,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "warning",
+        "time": 4.6,
+        "selector": "div.app-arc",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -120,
+          "top": 390,
+          "right": 1200,
+          "bottom": 610,
+          "width": 1320,
+          "height": 220
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 120,
+          "right": 120
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -120,
+          "y": 390,
+          "width": 1320,
+          "height": 220
+        },
+        "firstSeen": 4.6,
+        "lastSeen": 13.8,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.s1-copy",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 289.91,
+          "y": 1086.19,
+          "width": 500.17,
+          "height": 50
+        },
+        "time": 1.533,
+        "rect": {
+          "left": 289.91,
+          "top": 1086.19,
+          "right": 790.08,
+          "bottom": 1136.19,
+          "width": 500.17,
+          "height": 50
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "پلتفرم تخصصی فروشندگان گل و گیاه",
+        "message": "<div> \"پلتفرم تخصصی فروشندگان گل و گیاه\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.533,
+        "lastSeen": 1.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.533
+        ]
+      },
+      {
+        "selector": "h1.s1-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 265.94,
+          "y": 1160.19,
+          "width": 548.12,
+          "height": 133
+        },
+        "time": 1.533,
+        "rect": {
+          "left": 265.94,
+          "top": 1160.19,
+          "right": 814.06,
+          "bottom": 1293.19,
+          "width": 548.12,
+          "height": 133
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "گلفروشی داری؟",
+        "message": "<h1> \"گلفروشی داری؟\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.533,
+        "lastSeen": 1.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.533
+        ]
+      },
+      {
+        "selector": "span.s1-title-accent",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 122.44,
+          "y": 1274.69,
+          "width": 835.12,
+          "height": 143
+        },
+        "time": 1.533,
+        "rect": {
+          "left": 122.44,
+          "top": 1274.69,
+          "right": 957.56,
+          "bottom": 1417.69,
+          "width": 835.12,
+          "height": 143
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "فروشت رو هوشمند کن",
+        "message": "<span> \"فروشت رو هوشمند کن\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.533,
+        "lastSeen": 1.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.533
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-1a",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 332.56,
+          "y": 1594,
+          "width": 414.89,
+          "height": 62
+        },
+        "time": 1.533,
+        "rect": {
+          "left": 332.56,
+          "top": 1594,
+          "right": 747.45,
+          "bottom": 1656,
+          "width": 414.89,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "گلفروشی داری و می‌خوای",
+        "message": "<div> \"گلفروشی داری و می‌خوای\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.533,
+        "lastSeen": 1.533,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.533
+        ]
+      },
+      {
+        "selector": "div.top-brand-pill > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 408.55,
+          "y": 91,
+          "width": 210.9,
+          "height": 43
+        },
+        "time": 4.6,
+        "rect": {
+          "left": 408.55,
+          "top": 91,
+          "right": 619.45,
+          "bottom": 134,
+          "width": 210.9,
+          "height": 43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "اپ فروشنده گلینو",
+        "message": "<span> \"اپ فروشنده گلینو\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.6,
+        "lastSeen": 19.933,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667,
+          10.733,
+          13.8,
+          16.867,
+          19.933
+        ]
+      },
+      {
+        "selector": "div.app-headline-2 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 257.58,
+          "y": 161,
+          "width": 564.83,
+          "height": 96
+        },
+        "time": 4.6,
+        "rect": {
+          "left": 257.58,
+          "top": 161,
+          "right": 822.41,
+          "bottom": 257,
+          "width": 564.83,
+          "height": 96
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "همه مغازه‌ت توی جیبته",
+        "message": "<div> \"همه مغازه‌ت توی جیبته\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.6,
+        "lastSeen": 7.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667
+        ]
+      },
+      {
+        "selector": "div.app-headline-2 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 279.28,
+          "y": 259.36,
+          "width": 521.44,
+          "height": 51
+        },
+        "time": 4.6,
+        "rect": {
+          "left": 279.28,
+          "top": 259.36,
+          "right": 800.72,
+          "bottom": 310.36,
+          "width": 521.44,
+          "height": 51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "اپلیکیشن اختصاصی فروشندگان گلینو",
+        "message": "<div> \"اپلیکیشن اختصاصی فروشندگان گلینو\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.6,
+        "lastSeen": 7.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667
+        ]
+      },
+      {
+        "selector": "div.p-nav-item.active > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 728.39,
+          "y": 1479.31,
+          "width": 70.73,
+          "height": 30.99
+        },
+        "time": 4.6,
+        "rect": {
+          "left": 728.39,
+          "top": 1479.31,
+          "right": 799.12,
+          "bottom": 1510.3,
+          "width": 70.73,
+          "height": 30.99
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "داشبورد",
+        "message": "<span> \"داشبورد\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.6,
+        "lastSeen": 13.8,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-bottom-nav > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 564.96,
+          "y": 1472.32,
+          "width": 85.87,
+          "height": 30.98
+        },
+        "time": 4.6,
+        "rect": {
+          "left": 564.96,
+          "top": 1472.32,
+          "right": 650.83,
+          "bottom": 1503.3,
+          "width": 85.87,
+          "height": 30.98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "سفارش‌ها",
+        "message": "<span> \"سفارش‌ها\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.6,
+        "lastSeen": 13.8,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-bottom-nav > div:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 424.64,
+          "y": 1472.32,
+          "width": 62.76,
+          "height": 30.98
+        },
+        "time": 4.6,
+        "rect": {
+          "left": 424.64,
+          "top": 1472.32,
+          "right": 487.4,
+          "bottom": 1503.3,
+          "width": 62.76,
+          "height": 30.98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "اعلان‌ها",
+        "message": "<span> \"اعلان‌ها\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.6,
+        "lastSeen": 13.8,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-bottom-nav > div:nth-of-type(4) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 280.91,
+          "y": 1472.32,
+          "width": 66.18,
+          "height": 30.98
+        },
+        "time": 4.6,
+        "rect": {
+          "left": 280.91,
+          "top": 1472.32,
+          "right": 347.09,
+          "bottom": 1503.3,
+          "width": 66.18,
+          "height": 30.98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "پروفایل",
+        "message": "<span> \"پروفایل\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.6,
+        "lastSeen": 13.8,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          4.6,
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-2a",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 294.73,
+          "y": 1594,
+          "width": 490.55,
+          "height": 62
+        },
+        "time": 4.6,
+        "rect": {
+          "left": 294.73,
+          "top": 1594,
+          "right": 785.28,
+          "bottom": 1656,
+          "width": 490.55,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "با اپلیکیشن فروشندگان گلینو،",
+        "message": "<div> \"با اپلیکیشن فروشندگان گلینو،\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.6,
+        "lastSeen": 4.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.6
+        ]
+      },
+      {
+        "selector": "div.p-kpi.p-kpi-1 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 705.09,
+          "y": 829,
+          "width": 101.91,
+          "height": 29
+        },
+        "time": 7.667,
+        "rect": {
+          "left": 705.09,
+          "top": 829,
+          "right": 807,
+          "bottom": 858,
+          "width": 101.91,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "امتیاز سلامت",
+        "message": "<div> \"امتیاز سلامت\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.667,
+        "lastSeen": 13.8,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          7.667,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-kpi.p-kpi-1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 736.13,
+          "y": 864,
+          "width": 70.87,
+          "height": 59
+        },
+        "time": 7.667,
+        "rect": {
+          "left": 736.13,
+          "top": 864,
+          "right": 807,
+          "bottom": 923,
+          "width": 70.87,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "۹۸٪",
+        "message": "<div> \"۹۸٪\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.667,
+        "lastSeen": 13.8,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-kpi.p-kpi-3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 648.2,
+          "y": 981,
+          "width": 158.8,
+          "height": 29
+        },
+        "time": 7.667,
+        "rect": {
+          "left": 648.2,
+          "top": 981,
+          "right": 807,
+          "bottom": 1010,
+          "width": 158.8,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "تسویه‌های در جریان",
+        "message": "<div> \"تسویه‌های در جریان\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.667,
+        "lastSeen": 13.8,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-kpi-num.gold",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 787.66,
+          "y": 1016,
+          "width": 19.34,
+          "height": 59
+        },
+        "time": 7.667,
+        "rect": {
+          "left": 787.66,
+          "top": 1016,
+          "right": 807,
+          "bottom": 1075,
+          "width": 19.34,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "۲",
+        "message": "<div> \"۲\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.667,
+        "lastSeen": 13.8,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-mini-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 530.13,
+          "y": 1137,
+          "width": 272.87,
+          "height": 34
+        },
+        "time": 7.667,
+        "rect": {
+          "left": 530.13,
+          "top": 1137,
+          "right": 803,
+          "bottom": 1171,
+          "width": 272.87,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "سفارش #۱۴۰۷ • دسته گل لاله",
+        "message": "<div> \"سفارش #۱۴۰۷ • دسته گل لاله\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.667,
+        "lastSeen": 13.8,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-mini-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 610.33,
+          "y": 1173,
+          "width": 192.67,
+          "height": 28
+        },
+        "time": 7.667,
+        "rect": {
+          "left": 610.33,
+          "top": 1173,
+          "right": 803,
+          "bottom": 1201,
+          "width": 192.67,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ارسال ویژه • آماده تحویل",
+        "message": "<div> \"ارسال ویژه • آماده تحویل\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.667,
+        "lastSeen": 13.8,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          7.667,
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-2b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 292.81,
+          "y": 1594,
+          "width": 494.38,
+          "height": 62
+        },
+        "time": 7.667,
+        "rect": {
+          "left": 292.81,
+          "top": 1594,
+          "right": 787.19,
+          "bottom": 1656,
+          "width": 494.38,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "کل مغازه‌ت همیشه توی جیبته!",
+        "message": "<div> \"کل مغازه‌ت همیشه توی جیبته!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.667,
+        "lastSeen": 7.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.667
+        ]
+      },
+      {
+        "selector": "div.app-headline-3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 217.09,
+          "y": 161,
+          "width": 645.8,
+          "height": 96
+        },
+        "time": 10.733,
+        "rect": {
+          "left": 217.09,
+          "top": 161,
+          "right": 862.89,
+          "bottom": 257,
+          "width": 645.8,
+          "height": 96
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "اعلان لحظه‌ای و تایید سریع",
+        "message": "<div> \"اعلان لحظه‌ای و تایید سریع\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.733,
+        "lastSeen": 13.8,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.app-headline-3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 341.67,
+          "y": 259.36,
+          "width": 396.64,
+          "height": 51
+        },
+        "time": 10.733,
+        "rect": {
+          "left": 341.67,
+          "top": 259.36,
+          "right": 738.31,
+          "bottom": 310.36,
+          "width": 396.64,
+          "height": 51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "هیچ سفارشی رو از دست نده",
+        "message": "<div> \"هیچ سفارشی رو از دست نده\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.733,
+        "lastSeen": 13.8,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-oc-meta",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 395.25,
+          "y": 790.02,
+          "width": 410.49,
+          "height": 74.98
+        },
+        "time": 10.733,
+        "rect": {
+          "left": 395.25,
+          "top": 790.02,
+          "right": 805.74,
+          "bottom": 865,
+          "width": 410.49,
+          "height": 74.98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "بسته‌بندی لوکس با کارت تبریک اختصاصی ارسال با پی",
+        "message": "<div> \"بسته‌بندی لوکس با کارت تبریک اختصاصی ارسال با پی\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.733,
+        "lastSeen": 13.8,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-oc-price-lbl",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 684.51,
+          "y": 919.38,
+          "width": 121.23,
+          "height": 35.02
+        },
+        "time": 10.733,
+        "rect": {
+          "left": 684.51,
+          "top": 919.38,
+          "right": 805.74,
+          "bottom": 954.4,
+          "width": 121.23,
+          "height": 35.02
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "مبلغ سفارش",
+        "message": "<div> \"مبلغ سفارش\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.733,
+        "lastSeen": 13.8,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.733,
+          13.8
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-3a",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 188.77,
+          "y": 1536,
+          "width": 702.45,
+          "height": 120
+        },
+        "time": 10.733,
+        "rect": {
+          "left": 188.77,
+          "top": 1536,
+          "right": 891.22,
+          "bottom": 1656,
+          "width": 702.45,
+          "height": 120
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "سفارش جدید که ثبت شه، همون لحظه اعلان می‌گیری",
+        "message": "<div> \"سفارش جدید که ثبت شه، همون لحظه اعلان می‌گیری\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "selector": "div.p-oc-item",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 479.24,
+          "y": 792.03,
+          "width": 310.45,
+          "height": 48.39
+        },
+        "time": 13.8,
+        "rect": {
+          "left": 479.24,
+          "top": 792.03,
+          "right": 789.69,
+          "bottom": 840.42,
+          "width": 310.45,
+          "height": 48.39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "باکس رز هلندی ۲۵ شاخه",
+        "message": "<div> \"باکس رز هلندی ۲۵ شاخه\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.8,
+        "lastSeen": 13.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.8
+        ]
+      },
+      {
+        "selector": "div.p-confirmed-chip",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 288.08,
+          "y": 1194.24,
+          "width": 503.84,
+          "height": 35.81
+        },
+        "time": 13.8,
+        "rect": {
+          "left": 288.08,
+          "top": 1194.24,
+          "right": 791.92,
+          "bottom": 1230.05,
+          "width": 503.84,
+          "height": 35.81
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓ وضعیت سفارش به «در حال آماده‌سازی» تغییر کرد",
+        "message": "<div> \"✓ وضعیت سفارش به «در حال آماده‌سازی» تغییر کرد\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.8,
+        "lastSeen": 13.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.8
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-3b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 300.97,
+          "y": 1594,
+          "width": 478.08,
+          "height": 62
+        },
+        "time": 13.8,
+        "rect": {
+          "left": 300.97,
+          "top": 1594,
+          "right": 779.05,
+          "bottom": 1656,
+          "width": 478.08,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "و با یک لمس تاییدش می‌کنی.",
+        "message": "<div> \"و با یک لمس تاییدش می‌کنی.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.8,
+        "lastSeen": 13.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.8
+        ]
+      },
+      {
+        "selector": "div.s4-header",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 407.88,
+          "y": 190,
+          "width": 264.25,
+          "height": 40
+        },
+        "time": 16.867,
+        "rect": {
+          "left": 407.88,
+          "top": 190,
+          "right": 672.13,
+          "bottom": 230,
+          "width": 264.25,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "خدمات کامل فروشندگان",
+        "message": "<div> \"خدمات کامل فروشندگان\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.867,
+        "lastSeen": 19.933,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.867,
+          19.933
+        ]
+      },
+      {
+        "selector": "h2.s4-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 98.08,
+          "y": 250,
+          "width": 883.84,
+          "height": 99
+        },
+        "time": 16.867,
+        "rect": {
+          "left": 98.08,
+          "top": 250,
+          "right": 981.92,
+          "bottom": 349,
+          "width": 883.84,
+          "height": 99
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "همه ابزارهای یک گلفروشی حرفه‌ای",
+        "message": "<h2> \"همه ابزارهای یک گلفروشی حرفه‌ای\" is outside the safe area: TikTok (left and right edges), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.867,
+        "lastSeen": 19.933,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          16.867,
+          19.933
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-4b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 294.16,
+          "y": 1594,
+          "width": 491.7,
+          "height": 62
+        },
+        "time": 16.867,
+        "rect": {
+          "left": 294.16,
+          "top": 1594,
+          "right": 785.86,
+          "bottom": 1656,
+          "width": 491.7,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "زمان‌بندی تحویل و تخفیف بذار،",
+        "message": "<div> \"زمان‌بندی تحویل و تخفیف بذار،\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.867,
+        "lastSeen": 16.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.867
+        ]
+      },
+      {
+        "selector": "div.svc-card.svc-3 > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 454.01,
+          "y": 948.42,
+          "width": 389.85,
+          "height": 62
+        },
+        "time": 19.933,
+        "rect": {
+          "left": 454.01,
+          "top": 948.42,
+          "right": 843.86,
+          "bottom": 1010.42,
+          "width": 389.85,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "کیف پول و تسویه شفاف",
+        "message": "<div> \"کیف پول و تسویه شفاف\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.933,
+        "lastSeen": 19.933,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.933
+        ]
+      },
+      {
+        "selector": "div.svc-card.svc-3 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 281.32,
+          "y": 1011.42,
+          "width": 562.54,
+          "height": 42
+        },
+        "time": 19.933,
+        "rect": {
+          "left": 281.32,
+          "top": 1011.42,
+          "right": 843.86,
+          "bottom": 1053.42,
+          "width": 562.54,
+          "height": 42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "موجودی آزاد، بلوکه‌شده و پیگیری دقیق واریزی‌ها",
+        "message": "<div> \"موجودی آزاد، بلوکه‌شده و پیگیری دقیق واریزی‌ها\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.933,
+        "lastSeen": 19.933,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.933
+        ]
+      },
+      {
+        "selector": "div.s4-bonus-pill",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 226.36,
+          "y": 1342,
+          "width": 667,
+          "height": 47
+        },
+        "time": 19.933,
+        "rect": {
+          "left": 226.36,
+          "top": 1342,
+          "right": 893.36,
+          "bottom": 1389,
+          "width": 667,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "پشتیبانی و تیکت آنلاین • پروفایل اختصاصی فروشگاه",
+        "message": "<div> \"پشتیبانی و تیکت آنلاین • پروفایل اختصاصی فروشگاه\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.933,
+        "lastSeen": 19.933,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.933
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-4c",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 287.31,
+          "y": 1594,
+          "width": 505.38,
+          "height": 62
+        },
+        "time": 19.933,
+        "rect": {
+          "left": 287.31,
+          "top": 1594,
+          "right": 792.69,
+          "bottom": 1656,
+          "width": 505.38,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "و تسویه حسابت رو شفاف ببین.",
+        "message": "<div> \"و تسویه حسابت رو شفاف ببین.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.933,
+        "lastSeen": 19.933,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.933
+        ]
+      },
+      {
+        "selector": "div.s5-tagline",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 231.36,
+          "y": 1141.19,
+          "width": 617.28,
+          "height": 62
+        },
+        "time": 23,
+        "rect": {
+          "left": 231.36,
+          "top": 1141.19,
+          "right": 848.64,
+          "bottom": 1203.19,
+          "width": 617.28,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "اولین مرجع تخصصی فروش گل و گیاه",
+        "message": "<div> \"اولین مرجع تخصصی فروش گل و گیاه\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23,
+        "lastSeen": 27.567,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23,
+          26.067,
+          27.567
+        ]
+      },
+      {
+        "selector": "div.s5-cta-btn",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 417.72,
+          "y": 1295.19,
+          "width": 244.56,
+          "height": 71
+        },
+        "time": 23,
+        "rect": {
+          "left": 417.72,
+          "top": 1295.19,
+          "right": 662.28,
+          "bottom": 1366.19,
+          "width": 244.56,
+          "height": 71
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "golino.shop",
+        "message": "<div> \"golino.shop\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23,
+        "lastSeen": 27.567,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23,
+          26.067,
+          27.567
+        ]
+      },
+      {
+        "selector": "div.s5-cta-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 267.98,
+          "y": 1418.19,
+          "width": 544.05,
+          "height": 50
+        },
+        "time": 23,
+        "rect": {
+          "left": 267.98,
+          "top": 1418.19,
+          "right": 812.03,
+          "bottom": 1468.19,
+          "width": 544.05,
+          "height": 50
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "همین حالا به جمع فروشنده‌های ما بپیوند",
+        "message": "<div> \"همین حالا به جمع فروشنده‌های ما بپیوند\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23,
+        "lastSeen": 27.567,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23,
+          26.067,
+          27.567
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-5a",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 180.81,
+          "y": 1594,
+          "width": 718.38,
+          "height": 62
+        },
+        "time": 23,
+        "rect": {
+          "left": 180.81,
+          "top": 1594,
+          "right": 899.19,
+          "bottom": 1656,
+          "width": 718.38,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "گلینو؛ اولین مرجع تخصصی فروش گل و گیاه.",
+        "message": "<div> \"گلینو؛ اولین مرجع تخصصی فروش گل و گیاه.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23,
+        "lastSeen": 23,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23
+        ]
+      },
+      {
+        "selector": "div.sub-pill.sub-5b",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 201.64,
+          "y": 1594,
+          "width": 676.74,
+          "height": 62
+        },
+        "time": 26.067,
+        "rect": {
+          "left": 201.64,
+          "top": 1594,
+          "right": 878.38,
+          "bottom": 1656,
+          "width": 676.74,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "همین حالا به جمع فروشنده‌های ما بپیوند!",
+        "message": "<div> \"همین حالا به جمع فروشنده‌های ما بپیوند!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.067,
+        "lastSeen": 26.067,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.067
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.097,
+        "selector": "div.p-kpi.p-kpi-1 > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 741.98,
+          "top": 844.7,
+          "right": 814.97,
+          "bottom": 905.46,
+          "width": 72.99,
+          "height": 60.76
+        },
+        "containerSelector": "div.p-oc-meta",
+        "text": "۹۸٪",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 741.98,
+          "y": 844.7,
+          "width": 72.99,
+          "height": 60.76
+        },
+        "firstSeen": 9.097,
+        "lastSeen": 9.097,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.097
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.097,
+        "selector": "div.p-kpi.p-kpi-2 > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 475.12,
+          "top": 844.7,
+          "right": 512.19,
+          "bottom": 905.46,
+          "width": 37.07,
+          "height": 60.76
+        },
+        "containerSelector": "div.p-oc-meta",
+        "text": "۱۴",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 475.12,
+          "y": 844.7,
+          "width": 37.07,
+          "height": 60.76
+        },
+        "firstSeen": 9.097,
+        "lastSeen": 9.097,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.097
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-store-title",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 627.41,
+          "top": 451.15,
+          "right": 828.4,
+          "bottom": 502.65,
+          "width": 200.99,
+          "height": 51.5
+        },
+        "containerSelector": "div.push-banner",
+        "text": "فروشگاه گل رز",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 627.41,
+          "y": 451.15,
+          "width": 200.99,
+          "height": 51.5
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-store-sub",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 610.75,
+          "top": 504.71,
+          "right": 828.4,
+          "bottom": 538.7,
+          "width": 217.65,
+          "height": 33.99
+        },
+        "containerSelector": "div.push-banner",
+        "text": "داشبورد فروشنده گلینو",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 610.75,
+          "y": 504.71,
+          "width": 217.65,
+          "height": 33.99
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-status-badge",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 273.23,
+          "top": 477.93,
+          "right": 320.16,
+          "bottom": 511.92,
+          "width": 46.93,
+          "height": 33.99
+        },
+        "containerSelector": "div.push-banner",
+        "text": "فعال",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 273.23,
+          "y": 477.93,
+          "width": 46.93,
+          "height": 33.99
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-bal-label",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 596.73,
+          "top": 626.25,
+          "right": 806.77,
+          "bottom": 661.27,
+          "width": 210.04,
+          "height": 35.02
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "موجودی قابل برداشت",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 596.73,
+          "y": 626.25,
+          "width": 210.04,
+          "height": 35.02
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-bal-value > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 584.89,
+          "top": 667.45,
+          "right": 806.77,
+          "bottom": 740.58,
+          "width": 221.88,
+          "height": 73.13
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "۱۲,۴۵۰,۰۰۰",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 584.89,
+          "y": 667.45,
+          "width": 221.88,
+          "height": 73.13
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "span.p-bal-unit",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 514.11,
+          "top": 690.11,
+          "right": 574.59,
+          "bottom": 728.22,
+          "width": 60.48,
+          "height": 38.11
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "تومان",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.11,
+          "y": 690.11,
+          "width": 60.48,
+          "height": 38.11
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-1 > div:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 710.05,
+          "top": 808.56,
+          "right": 815.01,
+          "bottom": 838.43,
+          "width": 104.96,
+          "height": 29.87
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "امتیاز سلامت",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 710.05,
+          "y": 808.56,
+          "width": 104.96,
+          "height": 29.87
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-1 > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 742.01,
+          "top": 844.61,
+          "right": 815.01,
+          "bottom": 905.38,
+          "width": 73,
+          "height": 60.77
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "۹۸٪",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 742.01,
+          "y": 844.61,
+          "width": 73,
+          "height": 60.77
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-2 > div:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 367.2,
+          "top": 808.56,
+          "right": 512.19,
+          "bottom": 838.43,
+          "width": 144.99,
+          "height": 29.87
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "سفارش‌های امروز",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 367.2,
+          "y": 808.56,
+          "width": 144.99,
+          "height": 29.87
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-2 > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 475.11,
+          "top": 844.61,
+          "right": 512.19,
+          "bottom": 905.38,
+          "width": 37.08,
+          "height": 60.77
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "۱۴",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 475.11,
+          "y": 844.61,
+          "width": 37.08,
+          "height": 60.77
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-3 > div:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 651.45,
+          "top": 965.12,
+          "right": 815.01,
+          "bottom": 994.99,
+          "width": 163.56,
+          "height": 29.87
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "تسویه‌های در جریان",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 651.45,
+          "y": 965.12,
+          "width": 163.56,
+          "height": 29.87
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-kpi-num.gold",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 795.09,
+          "top": 1001.17,
+          "right": 815.01,
+          "bottom": 1061.94,
+          "width": 19.92,
+          "height": 60.77
+        },
+        "containerSelector": "div.p-confirm-btn",
+        "text": "۲",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 795.09,
+          "y": 1001.17,
+          "width": 19.92,
+          "height": 60.77
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-4 > div:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 407.85,
+          "top": 965.12,
+          "right": 512.19,
+          "bottom": 994.99,
+          "width": 104.34,
+          "height": 29.87
+        },
+        "containerSelector": "div.p-order-card",
+        "text": "تیکت‌های باز",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 407.85,
+          "y": 965.12,
+          "width": 104.34,
+          "height": 29.87
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-kpi.p-kpi-4 > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 491.59,
+          "top": 1001.17,
+          "right": 512.19,
+          "bottom": 1061.94,
+          "width": 20.6,
+          "height": 60.77
+        },
+        "containerSelector": "div.p-confirm-btn",
+        "text": "۰",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 491.59,
+          "y": 1001.17,
+          "width": 20.6,
+          "height": 60.77
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-mini-title",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 529.83,
+          "top": 1125.8,
+          "right": 810.89,
+          "bottom": 1160.82,
+          "width": 281.06,
+          "height": 35.02
+        },
+        "containerSelector": "div.p-order-overlay",
+        "text": "سفارش #۱۴۰۷ • دسته گل لاله",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 529.83,
+          "y": 1125.8,
+          "width": 281.06,
+          "height": 35.02
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-mini-sub",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 612.44,
+          "top": 1162.88,
+          "right": 810.89,
+          "bottom": 1191.72,
+          "width": 198.45,
+          "height": 28.84
+        },
+        "containerSelector": "div.p-order-overlay",
+        "text": "ارسال ویژه • آماده تحویل",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 612.44,
+          "y": 1162.88,
+          "width": 198.45,
+          "height": 28.84
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 10.733,
+        "selector": "div.p-mini-tag",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 287.65,
+          "top": 1143.82,
+          "right": 369.28,
+          "bottom": 1173.7,
+          "width": 81.63,
+          "height": 29.88
+        },
+        "containerSelector": "div.p-order-overlay",
+        "text": "تایید شده",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 27.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 287.65,
+          "y": 1143.82,
+          "width": 81.63,
+          "height": 29.88
+        },
+        "firstSeen": 10.733,
+        "lastSeen": 10.733,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.733
+        ]
+      },
+      {
+        "code": "clipped_text",
+        "severity": "info",
+        "time": 23,
+        "selector": "div.s5-cta-btn",
+        "message": "Text content is clipped by its own box.",
+        "rect": {
+          "left": 351.72,
+          "top": 1267.19,
+          "right": 728.28,
+          "bottom": 1394.19,
+          "width": 376.56,
+          "height": 127
+        },
+        "text": "golino.shop",
+        "fixHint": "Text is 377px x 127px inside 377px x 127px and overflows by up to 451px; widen the text box to at least ~828px, or allow wrapping with max-width/fitTextFontSize.",
+        "overflow": {
+          "right": 451
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 351.72,
+          "y": 1267.19,
+          "width": 376.56,
+          "height": 127
+        },
+        "firstSeen": 23,
+        "lastSeen": 23,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23
+        ]
+      }
+    ],
+    "duration": 27.6,
+    "samples": [
+      1.533,
+      4.6,
+      7.667,
+      10.733,
+      13.8,
+      16.867,
+      19.933,
+      23,
+      26.067,
+      27.567
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 69,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.16:1; WCAG AA requires 4.5:1.",
+        "text": "داشبورد فروشنده گلینو",
+        "fg": "rgb(231,201,145)",
+        "bg": "rgb(222,220,211)",
+        "ratio": 1.16,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(110,95,69)",
+        "large": false,
+        "selector": "#scene-app > div:nth-of-type(4) > div > div > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 606.476318359375,
+          "y": 582.015625,
+          "width": 204.509765625,
+          "height": 31.9376220703125
+        },
+        "time": 13.8,
+        "times": [
+          7.667,
+          13.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.18:1; WCAG AA requires 3:1.",
+        "text": "سفارش جدید #۱۴۰۸ ثبت شد!",
+        "fg": "rgb(244,241,176)",
+        "bg": "rgb(222,220,211)",
+        "ratio": 1.18,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(127,126,92)",
+        "large": true,
+        "selector": "#scene-app > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 458.85540771484375,
+          "y": 545.2389526367188,
+          "width": 266.96356201171875,
+          "height": 34.84100341796875
+        },
+        "time": 13.8,
+        "times": [
+          13.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.34:1; WCAG AA requires 4.5:1.",
+        "text": "باکس رز هلندی ۲۵ شاخه • تحویل امروز",
+        "fg": "rgb(255,252,246)",
+        "bg": "rgb(222,220,211)",
+        "ratio": 1.34,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(98,97,95)",
+        "large": false,
+        "selector": "#scene-app > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 410.61627197265625,
+          "y": 582.015625,
+          "width": 315.20269775390625,
+          "height": 30.00201416015625
+        },
+        "time": 13.8,
+        "times": [
+          13.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.34:1; WCAG AA requires 3:1.",
+        "text": "فروشگاه گل رز",
+        "fg": "rgb(255,252,246)",
+        "bg": "rgb(222,220,211)",
+        "ratio": 1.34,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(125,124,121)",
+        "large": true,
+        "selector": "#scene-app > div:nth-of-type(4) > div > div > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 622.1275634765625,
+          "y": 531.6896362304688,
+          "width": 188.8585205078125,
+          "height": 48.39031982421875
+        },
+        "time": 13.8,
+        "times": [
+          13.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.18:1; WCAG AA requires 3:1.",
+        "text": "فعال",
+        "fg": "rgb(244,241,176)",
+        "bg": "rgb(222,220,211)",
+        "ratio": 1.18,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(127,126,92)",
+        "large": true,
+        "selector": "#scene-app > div:nth-of-type(4) > div > div > div:nth-of-type(3) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 289.33795166015625,
+          "y": 556.8526000976562,
+          "width": 44.095703125,
+          "height": 31.93768310546875
+        },
+        "time": 13.8,
+        "times": [
+          13.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.17:1; WCAG AA requires 3:1.",
+        "text": "تایید شد ✓",
+        "fg": "rgb(244,241,176)",
+        "bg": "rgb(220,222,208)",
+        "ratio": 1.17,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(128,127,92)",
+        "large": true,
+        "selector": "#scene-app > div:nth-of-type(4) > div > div > div:nth-of-type(4) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 470.574951171875,
+          "y": 1059.2353515625,
+          "width": 138.85009765625,
+          "height": 48.390380859375
+        },
+        "time": 13.8,
+        "times": [
+          13.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.5:1; WCAG AA requires 3:1.",
+        "text": "ثبت سریع محصول، موجودی و ساخت کد تخفیف",
+        "fg": "rgb(79,97,88)",
+        "bg": "rgb(152,162,154)",
+        "ratio": 2.5,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(69,84,77)",
+        "large": true,
+        "selector": "#scene-4 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 306.8710021972656,
+          "y": 551.421875,
+          "width": 536.984375,
+          "height": 42
+        },
+        "time": 19.933,
+        "times": [
+          19.933
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.5:1; WCAG AA requires 3:1.",
+        "text": "تنظیم بازه ارسال ویژه، فوری یا عادی فروشگاه",
+        "fg": "rgb(79,97,88)",
+        "bg": "rgb(152,162,154)",
+        "ratio": 2.5,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(69,84,77)",
+        "large": true,
+        "selector": "#scene-4 > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 326.1835021972656,
+          "y": 781.421875,
+          "width": 517.671875,
+          "height": 42
+        },
+        "time": 19.933,
+        "times": [
+          19.933
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.5:1; WCAG AA requires 3:1.",
+        "text": "موجودی آزاد، بلوکه‌شده و پیگیری دقیق واریزی‌ها",
+        "fg": "rgb(79,97,88)",
+        "bg": "rgb(152,162,154)",
+        "ratio": 2.5,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(69,84,77)",
+        "large": true,
+        "selector": "#scene-4 > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 281.3241271972656,
+          "y": 1011.421875,
+          "width": 562.53125,
+          "height": 42
+        },
+        "time": 19.933,
+        "times": [
+          19.933
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.533,
+      7.667,
+      13.8,
+      19.933,
+      26.067
+    ],
+    "checked": 84,
+    "passed": 74
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 25 text elements stay under it for 0.5 s or more, the smallest \"ارسال ویژه • آماده تحویل\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ارسال ویژه • آماده تحویل",
+        "selector": "div.p-mini-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 610.33,
+          "y": 1173,
+          "width": 192.67,
+          "height": 28
+        },
+        "time": 5.745,
+        "times": [
+          4.246,
+          4.246,
+          4.246,
+          4.246,
+          4.246,
+          4.246,
+          4.246,
+          4.246,
+          4.746,
+          4.995,
+          5.12,
+          5.37,
+          5.745,
+          5.745,
+          5.745,
+          9.117,
+          9.117,
+          9.117,
+          9.242,
+          9.242,
+          12.489,
+          14.737,
+          14.862,
+          16.235,
+          17.484
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 7.993,
+        "elements": [
+          {
+            "selector": "div.p-mini-sub",
+            "text": "ارسال ویژه • آماده تحویل",
+            "fontPx": 18,
+            "time": 5.745,
+            "seconds": 7.993
+          },
+          {
+            "selector": "div.p-kpi.p-kpi-1 > div:nth-of-type(1)",
+            "text": "امتیاز سلامت",
+            "fontPx": 19,
+            "time": 4.746,
+            "seconds": 8.992
+          },
+          {
+            "selector": "div.p-kpi.p-kpi-2 > div:nth-of-type(1)",
+            "text": "سفارش‌های امروز",
+            "fontPx": 19,
+            "time": 4.995,
+            "seconds": 8.743
+          },
+          {
+            "selector": "div.p-kpi.p-kpi-3 > div:nth-of-type(1)",
+            "text": "تسویه‌های در جریان",
+            "fontPx": 19,
+            "time": 5.12,
+            "seconds": 8.618
+          },
+          {
+            "selector": "div.p-kpi.p-kpi-4 > div:nth-of-type(1)",
+            "text": "تیکت‌های باز",
+            "fontPx": 19,
+            "time": 5.37,
+            "seconds": 8.368
+          },
+          {
+            "selector": "div.p-mini-tag",
+            "text": "تایید شده",
+            "fontPx": 19,
+            "time": 5.745,
+            "seconds": 7.993
+          },
+          {
+            "selector": "div.p-nav-item.active > span:nth-of-type(1)",
+            "text": "داشبورد",
+            "fontPx": 19.77,
+            "time": 4.246,
+            "seconds": 9.492
+          },
+          {
+            "selector": "div.p-bottom-nav > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "سفارش‌ها",
+            "fontPx": 19.77,
+            "time": 4.246,
+            "seconds": 9.492
+          },
+          {
+            "selector": "div.p-bottom-nav > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "اعلان‌ها",
+            "fontPx": 19.77,
+            "time": 4.246,
+            "seconds": 9.492
+          },
+          {
+            "selector": "div.p-bottom-nav > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "پروفایل",
+            "fontPx": 19.77,
+            "time": 4.246,
+            "seconds": 9.492
+          },
+          {
+            "selector": "div.p-oc-time",
+            "text": "تحویل امروز ۱۷ تا ۲۰",
+            "fontPx": 20.6,
+            "time": 9.117,
+            "seconds": 4.621
+          },
+          {
+            "selector": "div.push-body",
+            "text": "باکس رز هلندی ۲۵ شاخه • تحویل امروز",
+            "fontPx": 20.6,
+            "time": 9.242,
+            "seconds": 4.496
+          },
+          {
+            "selector": "div.p-store-sub",
+            "text": "داشبورد فروشنده گلینو",
+            "fontPx": 20.76,
+            "time": 4.246,
+            "seconds": 9.492
+          },
+          {
+            "selector": "div.p-status-badge",
+            "text": "فعال",
+            "fontPx": 20.76,
+            "time": 4.246,
+            "seconds": 9.492
+          },
+          {
+            "selector": "div.p-bal-label",
+            "text": "موجودی قابل برداشت",
+            "fontPx": 21.75,
+            "time": 4.246,
+            "seconds": 9.492
+          },
+          {
+            "selector": "div.p-mini-title",
+            "text": "سفارش #۱۴۰۷ • دسته گل لاله",
+            "fontPx": 22,
+            "time": 5.745,
+            "seconds": 7.993
+          },
+          {
+            "selector": "div.p-oc-price-lbl",
+            "text": "مبلغ سفارش",
+            "fontPx": 22.66,
+            "time": 9.117,
+            "seconds": 4.621
+          },
+          {
+            "selector": "div.p-oc-meta",
+            "text": "بسته‌بندی لوکس با کارت تبریک اختصاصی ارسال با پیک ویژه در بازه انتخابی مشتری",
+            "fontPx": 23.69,
+            "time": 9.117,
+            "seconds": 4.621
+          },
+          {
+            "selector": "div.push-title",
+            "text": "سفارش جدید #۱۴۰۸ ثبت شد!",
+            "fontPx": 23.69,
+            "time": 9.242,
+            "seconds": 4.496
+          },
+          {
+            "selector": "span.p-bal-unit",
+            "text": "تومان",
+            "fontPx": 23.72,
+            "time": 4.246,
+            "seconds": 9.492
+          },
+          {
+            "selector": "div.p-confirmed-chip",
+            "text": "✓ وضعیت سفارش به «در حال آماده‌سازی» تغییر کرد",
+            "fontPx": 24.72,
+            "time": 12.489,
+            "seconds": 1.249
+          },
+          {
+            "selector": "div.s4-eyebrow",
+            "text": "خدمات کامل فروشندگان",
+            "fontPx": 25.63,
+            "time": 14.737,
+            "seconds": 5.245
+          },
+          {
+            "selector": "div.svc-card.svc-3 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "موجودی آزاد، بلوکه‌شده و پیگیری دقیق واریزی‌ها",
+            "fontPx": 26.35,
+            "time": 17.484,
+            "seconds": 2.498
+          },
+          {
+            "selector": "div.svc-card.svc-1 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "ثبت سریع محصول، موجودی و ساخت کد تخفیف",
+            "fontPx": 26.62,
+            "time": 14.862,
+            "seconds": 5.12
+          },
+          {
+            "selector": "div.svc-card.svc-2 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "تنظیم بازه ارسال ویژه، فوری یا عادی فروشگاه",
+            "fontPx": 26.83,
+            "time": 16.235,
+            "seconds": 3.747
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"سفارش جدید که ثبت شه، همون لحظه اعلان می‌گیری\" (10 words) is on screen 2.37 s (±0.01 s), under its 2.63 s floor: hold it about 0.5 s + 0.3 s a word (3.50 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "سفارش جدید که ثبت شه، همون لحظه اعلان می‌گیری",
+        "selector": "div.sub-pill.sub-3a",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 192.64,
+          "y": 1541.81,
+          "width": 694.7099999999999,
+          "height": 118.67000000000007
+        },
+        "time": 9.101,
+        "words": 10,
+        "seconds": 2.373,
+        "floorSeconds": 2.625,
+        "measured": [
+          {
+            "time": 8.742,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.867,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.992,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.117,
+            "opacity": 0.63,
+            "heightPx": 119
+          },
+          {
+            "time": 9.242,
+            "opacity": 1,
+            "heightPx": 120
+          },
+          {
+            "time": 9.367,
+            "opacity": 1,
+            "heightPx": 120
+          },
+          {
+            "time": 9.491,
+            "opacity": 1,
+            "heightPx": 120
+          },
+          {
+            "time": 10.99,
+            "opacity": 1,
+            "heightPx": 120
+          },
+          {
+            "time": 11.115,
+            "opacity": 1,
+            "heightPx": 120
+          },
+          {
+            "time": 11.24,
+            "opacity": 1,
+            "heightPx": 120
+          },
+          {
+            "time": 11.365,
+            "opacity": 1,
+            "heightPx": 120
+          },
+          {
+            "time": 11.49,
+            "opacity": 0.45,
+            "heightPx": 119
+          },
+          {
+            "time": 11.614,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.739,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"✓ وضعیت سفارش به «در حال آماده‌سازی» تغییر کرد\" (9 words) is on screen 1.30 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "✓ وضعیت سفارش به «در حال آماده‌سازی» تغییر کرد",
+        "selector": "div.p-confirmed-chip",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 271.89,
+          "y": 1158.97,
+          "width": 536.22,
+          "height": 38.1099999999999
+        },
+        "time": 12.403,
+        "words": 9,
+        "seconds": 1.304,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 12.114,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.239,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.364,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.489,
+            "opacity": 0.84,
+            "heightPx": 38
+          },
+          {
+            "time": 12.614,
+            "opacity": 0.98,
+            "heightPx": 38
+          },
+          {
+            "time": 12.738,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 12.863,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.238,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.363,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.488,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.613,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.738,
+            "opacity": 0.28,
+            "heightPx": 36
+          },
+          {
+            "time": 13.862,
+            "opacity": 0.07,
+            "heightPx": 36
+          },
+          {
+            "time": 13.987,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"پشتیبانی و تیکت آنلاین • پروفایل اختصاصی فروشگاه\" (7 words) is on screen 1.50 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "پشتیبانی و تیکت آنلاین • پروفایل اختصاصی فروشگاه",
+        "selector": "div.s4-bonus-pill",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 206.5,
+          "y": 1347.69,
+          "width": 667,
+          "height": 47
+        },
+        "time": 18.436,
+        "words": 7,
+        "seconds": 1.499,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 18.109,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.233,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.358,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.483,
+            "opacity": 0.77,
+            "heightPx": 47
+          },
+          {
+            "time": 18.608,
+            "opacity": 0.96,
+            "heightPx": 47
+          },
+          {
+            "time": 18.733,
+            "opacity": 0.99,
+            "heightPx": 47
+          },
+          {
+            "time": 18.858,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 19.482,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 19.607,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 19.732,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 19.857,
+            "opacity": 0.78,
+            "heightPx": 47
+          },
+          {
+            "time": 19.982,
+            "opacity": 0.32,
+            "heightPx": 47
+          },
+          {
+            "time": 20.107,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.232,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 221
+  },
+  "audio": {
+    "ok": false,
+    "errorCount": 14,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo_s1.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo-s1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0.15,
+        "timeRange": [
+          0.15,
+          3.6999999999999997
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo_s2.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo-s2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 4,
+        "timeRange": [
+          4,
+          8.66
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo_s3.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo-s3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 8.98,
+        "timeRange": [
+          8.98,
+          14.16
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo_s4.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo-s4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 14.48,
+        "timeRange": [
+          14.48,
+          20
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/audio/vo_s5.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#vo-s5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 20.33,
+        "timeRange": [
+          20.33,
+          27.29
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3 cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#bg-music",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "timeRange": [
+          0,
+          27.6
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/impact/impactSoft_medium_001.ogg cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-intro",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0.12,
+        "timeRange": [
+          0.12,
+          0.52
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/interface/drop_001.ogg cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-phone",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 3.95,
+        "timeRange": [
+          3.95,
+          4.3500000000000005
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/interface/bong_001.ogg cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-push",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 9.05,
+        "timeRange": [
+          9.05,
+          9.450000000000001
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/interface/click_003.ogg cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-tap",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 11.98,
+        "timeRange": [
+          11.98,
+          12.280000000000001
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/casino/card-slide-1.ogg cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-card1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 14.7,
+        "timeRange": [
+          14.7,
+          15.049999999999999
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/casino/card-slide-1.ogg cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-card2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 16.05,
+        "timeRange": [
+          16.05,
+          16.400000000000002
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/casino/card-slide-1.ogg cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-card3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 17.4,
+        "timeRange": [
+          17.4,
+          17.75
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      },
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/sfx/impact/impactBell_heavy_000.ogg cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#sfx-finale",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 20.3,
+        "timeRange": [
+          20.3,
+          21.5
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
