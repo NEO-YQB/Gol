@@ -61,7 +61,10 @@ export function AppShell({
                 <span>
                   <strong>{item.label}</strong>
                 </span>
-                {item.badge ? <Pill>{item.badge}</Pill> : null}
+                <span className="fm-nav-item__end">
+                  {item.badge ? <Pill>{item.badge}</Pill> : null}
+                  <span className="fm-nav-chevron" aria-hidden="true">‹</span>
+                </span>
               </button>
             ))}
           </div>
