@@ -9,7 +9,8 @@ const prisma = new PrismaClient();
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session || !session.user) {
+    const isAdmin = req.cookies.get("admin_session")?.value === "active";
+    if (!session?.user && !isAdmin) {
       return NextResponse.json(
         { success: false, error: "لطفاً وارد حساب کاربری شوید." },
         { status: 401 }
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
     }
 
     // @ts-ignore
-    const userId = Number(session.user.id);
+    const userId = session?.user?.id ? Number(session.user.id) : null;
     const { imageId, sessionId } = await req.json();
 
     if (!imageId || !sessionId) {
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
     }
 
     const target = await prisma.generatedDesignImage.findFirst({
-      where: { id: String(imageId), sessionId: String(sessionId), userId },
+      where: { id: String(imageId), sessionId: String(sessionId), ...(userId ? { userId } : {}) },
     });
 
     if (!target) {
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest) {
 
     await prisma.$transaction([
       prisma.generatedDesignImage.updateMany({
-        where: { sessionId: String(sessionId), userId },
+        where: { sessionId: String(sessionId), ...(userId ? { userId } : {}) },
         data: { isSelected: false },
       }),
       prisma.generatedDesignImage.update({

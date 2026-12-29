@@ -15,7 +15,8 @@ const MAX_ATTEMPTS_PER_SESSION = 3;
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session || !session.user) {
+    const isAdmin = req.cookies.get("admin_session")?.value === "active";
+    if (!session?.user && !isAdmin) {
       return NextResponse.json(
         { success: false, error: "لطفاً وارد حساب کاربری شوید." },
         { status: 401 }
@@ -23,13 +24,15 @@ export async function POST(req: NextRequest) {
     }
 
     // @ts-ignore
-    const userId = Number(session.user.id);
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user) {
-      return NextResponse.json(
-        { success: false, error: "کاربر یافت نشد." },
-        { status: 404 }
-      );
+    const userId = session?.user?.id ? Number(session.user.id) : null;
+    if (userId) {
+      const user = await prisma.user.findUnique({ where: { id: userId } });
+      if (!user) {
+        return NextResponse.json(
+          { success: false, error: "کاربر یافت نشد." },
+          { status: 404 }
+        );
+      }
     }
 
     const body = await req.json();
@@ -56,7 +59,7 @@ export async function POST(req: NextRequest) {
 
     // بررسی سقف ۳ تصویر برای این سشن طراحی
     const existingImages = await prisma.generatedDesignImage.findMany({
-      where: { sessionId, userId },
+      where: { sessionId, ...(userId ? { userId } : {}) },
       orderBy: { attemptNumber: "asc" },
       select: {
         id: true,
