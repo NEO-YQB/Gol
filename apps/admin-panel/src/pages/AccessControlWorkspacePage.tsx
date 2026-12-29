@@ -154,7 +154,7 @@ export function AccessControlWorkspacePage({ session, onBack }: AccessControlWor
         await loadLists()
       } catch (requestError) {
         if (!active) return
-        setError(requestError instanceof Error ? requestError.message : 'خطا در بارگذاری workspace دسترسی')
+        setError(requestError instanceof Error ? requestError.message : 'خطا در بارگذاری میزکار دسترسی')
       } finally {
         if (active) setLoading(false)
       }

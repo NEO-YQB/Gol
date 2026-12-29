@@ -156,7 +156,7 @@ export function OrdersPage({
       {
         label: 'کل سفارش‌ها',
         value: formatFaNumber(orders.length),
-        delta: `${formatFaNumber(filteredOrders.length)} در view فعلی`,
+        delta: `${formatFaNumber(filteredOrders.length)} مورد نمایش‌داده‌شده`,
         detail: '',
         tone: 'primary' as const,
       },

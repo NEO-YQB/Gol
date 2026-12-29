@@ -73,8 +73,8 @@ export function makeFeed(items: Record<string, unknown>[], fallbackTitle: string
   return items.slice(0, 8).map((item, index) => ({
     id: readText(item, ['id'], String(index + 1)),
     title: readText(item, ['summary', 'topic', 'title', 'aggregateType', 'status'], fallbackTitle),
-    meta: readText(item, ['createdAt', 'updatedAt', 'status'], 'vendor event'),
-    description: readText(item, ['description', 'note', 'message', 'reason'], 'جزئیات بیشتر این آیتم بعدا در detail view نمایش داده می‌شود.'),
+    meta: readText(item, ['createdAt', 'updatedAt', 'status'], 'رویداد فروشگاه'),
+    description: readText(item, ['description', 'note', 'message', 'reason'], 'جزئیات بیشتری برای این مورد ثبت نشده است.'),
     tone: index % 3 === 0 ? 'success' : index % 3 === 1 ? 'warning' : 'danger',
   }))
 }

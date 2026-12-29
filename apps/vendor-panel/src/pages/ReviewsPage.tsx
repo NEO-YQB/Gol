@@ -7,6 +7,21 @@ import type { AuthSession } from '../lib/session'
 
 type SummaryRecord = Record<string, unknown>
 
+const healthStatusMap: Record<string, string> = {
+  HEALTHY: 'سالم',
+  GOOD: 'مطلوب',
+  WARNING: 'نیازمند توجه',
+  AT_RISK: 'در معرض ریسک',
+  CRITICAL: 'بحرانی',
+  RESTRICTED: 'محدودشده',
+  SUSPENDED: 'تعلیق‌شده',
+  UNKNOWN: 'نامشخص',
+}
+
+function translateHealthStatus(status: string) {
+  return healthStatusMap[status.toUpperCase()] ?? status
+}
+
 export function ReviewsPage({ session }: { session: AuthSession }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -46,7 +61,7 @@ export function ReviewsPage({ session }: { session: AuthSession }) {
             {
               label: 'امتیاز سلامت',
               value: formatFaNumber(Number(storeRecord.vendorHealthScore ?? 0)),
-              delta: readText(storeRecord, ['vendorHealthStatus'], 'UNKNOWN'),
+              delta: translateHealthStatus(readText(storeRecord, ['vendorHealthStatus'], 'UNKNOWN')),
               detail: 'خروجی خلاصه سلامت فروشگاه',
               tone: 'warning',
             },
@@ -62,7 +77,7 @@ export function ReviewsPage({ session }: { session: AuthSession }) {
         setStore(storeRecord)
         setRestrictions(restrictionsRecord)
         setExplanation(explanationRecord)
-        setPolicyText(readText(explanationRecord, ['note'], 'فعلا توضیح اضافه‌ای برای policy موثر ثبت نشده است.'))
+        setPolicyText(readText(explanationRecord, ['note'], 'فعلاً توضیح اضافه‌ای برای قوانین و محدودیت‌های فعال ثبت نشده است.'))
       } catch (loadError) {
         if (!active) return
         setError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری کیفیت و سلامت فروشگاه')
@@ -80,7 +95,7 @@ export function ReviewsPage({ session }: { session: AuthSession }) {
   const healthSnapshot = useMemo(
     () => [
       { label: 'امتیاز سلامت', value: formatFaNumber(Number(store.vendorHealthScore ?? 0)) },
-      { label: 'وضعیت سلامت', value: readText(store, ['vendorHealthStatus'], 'UNKNOWN') },
+      { label: 'وضعیت سلامت', value: translateHealthStatus(readText(store, ['vendorHealthStatus'], 'UNKNOWN')) },
       { label: 'میانگین امتیاز مشتری', value: formatFaNumber(Number(store.customerRatingAverage ?? 0)) },
       { label: 'تعداد نظرها', value: formatFaNumber(Number(store.customerRatingCount ?? 0)) },
     ],
@@ -98,11 +113,11 @@ export function ReviewsPage({ session }: { session: AuthSession }) {
         value: restrictions.blockNewDiscounts ? 'محدود شده' : 'آزاد',
       },
       {
-        label: 'پرداخت / release',
+        label: 'پرداخت / آزادسازی',
         value: restrictions.blockPayouts ? 'مسدود' : 'فعال',
       },
       {
-        label: 'نوع policy',
+        label: 'نوع سیاست فعال',
         value: readText(explanation, ['policyName', 'policyType', 'title'], '—'),
       },
     ],
@@ -120,9 +135,9 @@ export function ReviewsPage({ session }: { session: AuthSession }) {
 
         <SectionCard
           eyebrow="بینش سلامت"
-          title="جمع‌بندی وضعیت کیفیت و policy"
-          description="در این بخش فروشنده باید بفهمد چه چیزی روی سلامت فروشگاهش اثر گذاشته و چه محدودیتی فعال شده است."
-          actions={<Pill tone="warning">دید policy</Pill>}
+          title="جمع‌بندی وضعیت کیفیت و قوانین"
+          description="در این بخش می‌توانید ببینید چه مواردی روی امتیاز سلامت فروشگاه اثر گذاشته‌اند و چه محدودیتی فعال است."
+          actions={<Pill tone="warning">نمای قوانین</Pill>}
         >
           <div className="vendor-review-layout">
             <div className="vendor-review-column">
@@ -149,8 +164,8 @@ export function ReviewsPage({ session }: { session: AuthSession }) {
               </div>
 
               <div className="vendor-next-step">
-                <strong>مرحله بعدی این کارتابل</strong>
-                <p>در گام بعدی می‌شود reasonهای افت health score، روند زمانی policy و breakdown شفاف‌تر محدودیت‌ها را روی همین ساختار سوار کرد.</p>
+                <strong>راهنمای امتیاز سلامت</strong>
+                <p>با پاسخ سریع به سفارش‌ها و تیکت‌ها، امتیاز سلامت فروشگاه بالا می‌ماند و محدودیتی روی تخفیف یا تسویه اعمال نمی‌شود.</p>
               </div>
             </div>
           </div>

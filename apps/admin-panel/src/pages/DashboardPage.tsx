@@ -200,7 +200,7 @@ async function buildDashboardPayload(session: AuthSession): Promise<DashboardPay
     stats: [
       { label: 'نشست فعال', value: '1', delta: 'کاربر احراز شده', detail: '', tone: 'primary' },
       { label: 'نقش های نشست', value: String(session.user.roles.length), delta: 'نقش ثبت شده', detail: '', tone: 'warning' },
-      { label: 'دسترسی های موثر', value: String(session.bootstrap?.effectivePermissions.length ?? 0), delta: 'bootstrap شده', detail: '', tone: 'success' },
+      { label: 'دسترسی های موثر', value: String(session.bootstrap?.effectivePermissions.length ?? 0), delta: 'فعال', detail: '', tone: 'success' },
       { label: 'وضعیت پنل', value: 'آماده', delta: 'قابل استفاده', detail: '', tone: 'danger' },
     ],
     feed: [],

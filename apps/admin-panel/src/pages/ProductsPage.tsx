@@ -205,7 +205,7 @@ export function ProductsPage({ session, onCreateProduct, onEditProduct, onOpenCa
       {
         label: 'سئو آماده',
         value: formatPersianNumber(products.filter((item) => getProductSeoReadinessLabel(item) === 'آماده').length),
-        delta: 'metadata کامل',
+        delta: 'متادیتای کامل',
         detail: '',
         tone: 'success' as const,
       },

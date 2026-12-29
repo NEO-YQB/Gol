@@ -253,7 +253,7 @@ export function SupportPage({ session }: { session: AuthSession }) {
       {
         label: 'کل تیکت‌ها',
         value: formatFaNumber(tickets.length),
-        delta: `${formatFaNumber(filteredTickets.length)} در view فعلی`,
+        delta: `${formatFaNumber(filteredTickets.length)} مورد نمایش‌داده‌شده`,
         detail: 'نمای سریع از صف پشتیبانی فروشگاه',
         tone: 'primary' as const,
       },
@@ -275,7 +275,7 @@ export function SupportPage({ session }: { session: AuthSession }) {
         label: 'وضعیت‌های فعال',
         value: formatFaNumber(statusOptions(tickets).length - 1),
         delta: statusFilter === 'ALL' ? 'همه وضعیت‌ها' : translateStatus(statusFilter),
-        detail: 'برای ساخت viewهای پیگیری و پاسخ',
+        detail: 'برای پیگیری و پاسخ‌گویی سریع‌تر',
         tone: 'success' as const,
       },
     ],
@@ -369,7 +369,7 @@ export function SupportPage({ session }: { session: AuthSession }) {
           eyebrow="کارتابل پشتیبانی"
           title="صف تیکت‌ها و پیگیری‌های فروشگاه"
           description="در این view فروشنده تیکت‌ها را غربال می‌کند، context سریع می‌گیرد و بعد برای پاسخ یا پیگیری کامل وارد workspace جدا می‌شود."
-          actions={<Pill tone="warning">پشتیبانی v3</Pill>}
+          actions={<Pill tone="warning">پشتیبانی</Pill>}
         >
           <div className="vendor-support-toolbar">
             <div className="fm-field vendor-support-search">
@@ -463,7 +463,7 @@ export function SupportPage({ session }: { session: AuthSession }) {
 
         {editorOpen ? (
           <SectionCard
-            eyebrow="workspace تیکت"
+            eyebrow="جزئیات تیکت"
             title={selectedTicket ? `پیگیری تیکت #${readText(selectedTicket, ['id'], '—')}` : 'در حال بارگذاری تیکت'}
             description="این workspace برای دیدن timeline، context سفارش، flagهای عملیاتی و ثبت پاسخ فروشنده ساخته شده تا support domain هم مثل products و store profile منظم و focused بماند."
             actions={

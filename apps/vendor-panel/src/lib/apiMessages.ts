@@ -161,7 +161,7 @@ const partialMessageMap: Array<[RegExp, string]> = [
   [/\bhold\b/gi, 'نگه‌داری'],
   [/\brelease\b/gi, 'آزادسازی'],
   [/\breversal\b/gi, 'برگشت'],
-  [/\bearing\b/gi, 'درآمد'],
+  [/\bearning\b/gi, 'درآمد'],
   [/\brule\b/gi, 'قانون'],
   [/\bcommission\b/gi, 'کمیسیون'],
   [/\bsnoozeUntil\b/gi, 'زمان تعویق'],

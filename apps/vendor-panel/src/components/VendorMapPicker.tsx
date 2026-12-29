@@ -239,7 +239,7 @@ export function VendorMapPicker({
           <p>
             {disabled
               ? 'این لوکیشن پس از ثبت برای حفظ منطق فروشنده نزدیک قفل می‌شود و فقط توسط تیم پشتیبانی قابل‌تغییر است.'
-              : 'روی نقشه کلیک کن یا marker را جابه‌جا کن تا مختصات دقیق فروشگاه ثبت شود.'}
+              : 'روی نقشه کلیک کنید یا نشانگر را جابه‌جا کنید تا مختصات دقیق فروشگاه ثبت شود.'}
           </p>
         </div>
         <span className="vendor-map-picker__coords">{`${value.lat.toFixed(5)} , ${value.lng.toFixed(5)}`}</span>

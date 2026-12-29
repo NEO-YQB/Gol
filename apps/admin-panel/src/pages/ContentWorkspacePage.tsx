@@ -1224,7 +1224,7 @@ export function ContentWorkspacePage({ session, mode, articleId, onBack }: Conte
                     </div>
                     {getImagePreview(articleForm.coverImage) ? (
                       <div className="admin-products-image-preview">
-                        <img alt="Preview article cover" src={articleForm.coverImage} />
+                        <img alt="پیش‌نمایش کاور مقاله" src={articleForm.coverImage} />
                       </div>
                     ) : null}
                   </div>
@@ -1473,7 +1473,7 @@ export function ContentWorkspacePage({ session, mode, articleId, onBack }: Conte
                     </div>
                     {getImagePreview(articleForm.ogImage) ? (
                       <div className="admin-products-image-preview">
-                        <img alt="Preview article og image" src={articleForm.ogImage} />
+                        <img alt="پیش‌نمایش تصویر اشتراک‌گذاری مقاله" src={articleForm.ogImage} />
                       </div>
                     ) : null}
                   </div>
@@ -1501,7 +1501,7 @@ export function ContentWorkspacePage({ session, mode, articleId, onBack }: Conte
 
               <SectionCard
                 eyebrow="پیش‌نمایش سئو"
-                title="Snippet"
+                title="پیش‌نمایش در نتایج جستجو"
                 actions={
                   <div className="content-accordion-actions">
                     <button

@@ -33,7 +33,8 @@ export function SmsSettingsWorkspacePage({ session, onBack }: Props) {
   const [testing, setTesting] = useState(false)
 
   useEffect(() => {
-    adminApi.getSmsSettings(session)
+    adminApi
+      .getSmsSettings(session)
       .then((payload) => {
         const nextState = {
           apiKey: String(payload.apiKey ?? ''),
@@ -44,7 +45,11 @@ export function SmsSettingsWorkspacePage({ session, onBack }: Props) {
         setForm(nextState)
         setSavedSnapshot(nextState)
       })
-      .catch((requestError) => setError(requestError instanceof Error ? requestError.message : 'دریافت تنظیمات با خطا مواجه شد'))
+      .catch((requestError) =>
+        setError(
+          requestError instanceof Error ? requestError.message : 'دریافت تنظیمات با خطا مواجه شد',
+        ),
+      )
       .finally(() => setLoading(false))
   }, [session])
 
@@ -67,9 +72,11 @@ export function SmsSettingsWorkspacePage({ session, onBack }: Props) {
       }
       setForm(nextState)
       setSavedSnapshot(nextState)
-      setMessage('تنظیمات پیامکی ذخیره شد')
+      setMessage('تنظیمات پیامکی ذخیره شد.')
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'ذخیره تنظیمات با خطا مواجه شد')
+      setError(
+        requestError instanceof Error ? requestError.message : 'ذخیره تنظیمات با خطا مواجه شد',
+      )
     } finally {
       setSaving(false)
     }
@@ -81,49 +88,125 @@ export function SmsSettingsWorkspacePage({ session, onBack }: Props) {
       setError('')
       setMessage('')
       await adminApi.testSmsSettings(session, testPhoneNumber)
-      setMessage('پیامک تستی با موفقیت ارسال شد')
+      setMessage('پیامک آزمایشی با موفقیت ارسال شد.')
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'ارسال پیامک تستی با خطا مواجه شد')
+      setError(
+        requestError instanceof Error ? requestError.message : 'ارسال پیامک آزمایشی با خطا مواجه شد',
+      )
     } finally {
       setTesting(false)
     }
   }
 
   return (
-    <div className="space-y-6">
-      <SectionCard eyebrow="workspace" title="میزکار تنظیمات پیامکی" description="کلید API، template و تست OTP را اینجا مدیریت کن." actions={<button className="fm-button fm-button--secondary" onClick={onBack} type="button">بازگشت</button>}>
-        <div className="flex flex-wrap gap-2">
-          <Pill>{form.hasApiKey ? 'API Key ثبت شده' : 'API Key ثبت نشده'}</Pill>
-          <Pill>{savedSnapshot?.templateId ? `Template: ${savedSnapshot.templateId}` : 'Template ثبت نشده'}</Pill>
-          <Pill>{savedSnapshot?.lineNumber ? 'خط ارسال ثبت شده' : 'خط ارسال ثبت نشده'}</Pill>
+    <div className="fm-stack">
+      <SectionCard
+        eyebrow="تنظیمات پیامک"
+        title="مدیریت سامانه پیامکی"
+        description="کلید دسترسی، شناسه قالب و ارسال پیامک آزمایشی را اینجا مدیریت کنید."
+        actions={
+          <button className="fm-button fm-button--ghost" onClick={onBack} type="button">
+            بازگشت
+          </button>
+        }
+      >
+        <div className="fm-chip-bar">
+          <Pill tone={form.hasApiKey ? 'success' : 'neutral'}>
+            {form.hasApiKey ? 'کلید دسترسی ثبت شده' : 'کلید دسترسی ثبت نشده'}
+          </Pill>
+          <Pill tone={savedSnapshot?.templateId ? 'success' : 'neutral'}>
+            {savedSnapshot?.templateId ? `شناسه قالب: ${savedSnapshot.templateId}` : 'قالب ثبت نشده'}
+          </Pill>
+          <Pill tone={savedSnapshot?.lineNumber ? 'success' : 'neutral'}>
+            {savedSnapshot?.lineNumber ? 'خط ارسال ثبت شده' : 'خط ارسال ثبت نشده'}
+          </Pill>
         </div>
       </SectionCard>
-      <SectionCard eyebrow="sms.ir" title="پیکربندی SMS.IR" description="مقادیر سرویس پیامک را اینجا وارد و ذخیره کن.">
-        {loading ? <p>در حال بارگذاری تنظیمات...</p> : null}
-        <div className="fm-grid">
-          <label className="fm-field"><span>API Key</span><input onChange={(event) => setForm((current) => ({ ...current, apiKey: event.target.value }))} type="text" value={form.apiKey} /></label>
-          <label className="fm-field"><span>Template ID</span><input onChange={(event) => setForm((current) => ({ ...current, templateId: event.target.value }))} type="text" value={form.templateId} /></label>
-          <label className="fm-field"><span>Line Number</span><input onChange={(event) => setForm((current) => ({ ...current, lineNumber: event.target.value }))} type="text" value={form.lineNumber} /></label>
+
+      <SectionCard
+        eyebrow="سرویس پیامک"
+        title="پیکربندی سامانه پیامک"
+        description="اطلاعات اتصال به سرویس پیامک را وارد و ذخیره کنید."
+      >
+        {loading ? <p className="fm-favicon-row__muted">در حال بارگذاری تنظیمات...</p> : null}
+        <div className="fm-settings-grid">
+          <label className="fm-field">
+            <span>کلید دسترسی (API Key)</span>
+            <input
+              dir="ltr"
+              onChange={(event) => setForm((current) => ({ ...current, apiKey: event.target.value }))}
+              type="text"
+              value={form.apiKey}
+            />
+          </label>
+          <label className="fm-field">
+            <span>شناسه قالب پیامک</span>
+            <input
+              dir="ltr"
+              onChange={(event) => setForm((current) => ({ ...current, templateId: event.target.value }))}
+              type="text"
+              value={form.templateId}
+            />
+          </label>
+          <label className="fm-field">
+            <span>شماره خط ارسال</span>
+            <input
+              dir="ltr"
+              onChange={(event) => setForm((current) => ({ ...current, lineNumber: event.target.value }))}
+              type="text"
+              value={form.lineNumber}
+            />
+          </label>
         </div>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <button className="fm-button" disabled={saving} onClick={handleSave} type="button">{saving ? 'در حال ذخیره...' : 'ذخیره تنظیمات'}</button>
-        </div>
-        <div className="mt-5 rounded-[24px] border border-[#e7dccb] bg-white/80 px-4 py-4 text-sm">
-          <strong className="block">API Key</strong>
-          <span dir="ltr">{maskSecret(savedSnapshot?.apiKey || '')}</span>
-        </div>
-      </SectionCard>
-      <SectionCard eyebrow="test" title="تست ارسال پیامک" description="برای بررسی صحت تنظیمات، OTP تستی بفرست.">
-        <div className="fm-grid">
-          <label className="fm-field"><span>شماره تست</span><input onChange={(event) => setTestPhoneNumber(event.target.value)} placeholder="09121234567" type="text" value={testPhoneNumber} /></label>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <button className="fm-button fm-button--secondary" disabled={testing || testPhoneNumber.trim().length < 10} onClick={handleTest} type="button">
-            {testing ? 'در حال ارسال...' : 'ارسال پیامک تستی'}
+        <div className="fm-chip-bar" style={{ marginTop: 14 }}>
+          <button
+            className="fm-button fm-button--primary"
+            disabled={saving}
+            onClick={handleSave}
+            type="button"
+          >
+            {saving ? 'در حال ذخیره...' : 'ذخیره تنظیمات'}
           </button>
         </div>
-        {message ? <p className="mt-4 rounded-2xl bg-[#edf8f2] px-4 py-3 text-sm font-medium text-[#1f6a52]">{message}</p> : null}
-        {error ? <p className="mt-4 rounded-2xl bg-[#fff1ee] px-4 py-3 text-sm font-medium text-[#b64b36]">{error}</p> : null}
+        <div className="fm-favicon-row" style={{ marginTop: 14 }}>
+          <div className="fm-favicon-row__meta">
+            <span className="fm-favicon-row__label">کلید ذخیره‌شده فعلی</span>
+            <span className="fm-favicon-row__muted" dir="ltr">
+              {maskSecret(savedSnapshot?.apiKey || '')}
+            </span>
+          </div>
+        </div>
+      </SectionCard>
+
+      <SectionCard
+        eyebrow="آزمایش اتصال"
+        title="ارسال پیامک آزمایشی"
+        description="برای بررسی صحت تنظیمات، یک کد تایید آزمایشی ارسال کنید."
+      >
+        <div className="fm-grid fm-grid--2">
+          <label className="fm-field">
+            <span>شماره موبایل آزمایشی</span>
+            <input
+              dir="ltr"
+              onChange={(event) => setTestPhoneNumber(event.target.value)}
+              placeholder="09121234567"
+              type="text"
+              value={testPhoneNumber}
+            />
+          </label>
+        </div>
+        <div className="fm-chip-bar" style={{ marginTop: 14 }}>
+          <button
+            className="fm-button fm-button--secondary"
+            disabled={testing || testPhoneNumber.trim().length < 10}
+            onClick={handleTest}
+            type="button"
+          >
+            {testing ? 'در حال ارسال...' : 'ارسال پیامک آزمایشی'}
+          </button>
+        </div>
+        {message ? <p className="fm-notice fm-notice--success" style={{ marginTop: 12 }}>{message}</p> : null}
+        {error ? <p className="fm-notice fm-notice--danger" style={{ marginTop: 12 }}>{error}</p> : null}
       </SectionCard>
     </div>
   )

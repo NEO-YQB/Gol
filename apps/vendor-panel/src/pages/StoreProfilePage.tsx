@@ -217,7 +217,7 @@ export function StoreProfilePage({ session }: { session: AuthSession }) {
       {
         label: 'محصول‌ها',
         value: formatFaNumber(getStoreProductCount(store)),
-        delta: 'coverage فعلی فروشگاه',
+        delta: 'پوشش فعلی فروشگاه',
         detail: 'تعداد محصول‌های متصل به این پروفایل', 
         tone: 'primary' as const,
       },
@@ -231,8 +231,8 @@ export function StoreProfilePage({ session }: { session: AuthSession }) {
       {
         label: 'ارسال فوری',
         value: form.hasExpressDelivery ? 'فعال' : 'غیرفعال',
-        delta: form.expressDeliveryHours.trim() ? `${formatFaNumber(form.expressDeliveryHours)} ساعت` : 'بدون SLA',
-        detail: 'وضعیت سرویس express برای فروشگاه',
+        delta: form.expressDeliveryHours.trim() ? `${formatFaNumber(form.expressDeliveryHours)} ساعت` : 'بدون محدودیت زمانی',
+        detail: 'وضعیت ارسال فوری فروشگاه',
         tone: form.hasExpressDelivery ? 'warning' as const : 'primary' as const,
       },
       {
@@ -386,7 +386,7 @@ export function StoreProfilePage({ session }: { session: AuthSession }) {
               eyebrow="خلاصه عملیاتی"
               title="هویت، زمان ارسال و کیفیت اطلاعات"
               description="این summary برای quick review است تا فروشنده قبل از ورود به edit بداند کدام بخش نیاز به تکمیل یا اصلاح دارد."
-              actions={<Pill tone="warning">store profile workspace</Pill>}
+              actions={<Pill tone="warning">پروفایل فروشگاه</Pill>}
             >
               <div className="vendor-products-summary-grid">
                 {summary.map((item) => (

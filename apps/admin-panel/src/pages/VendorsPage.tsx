@@ -282,7 +282,7 @@ export function VendorsPage({
         setSelectedStoreDetail(toObject(payload))
       } catch (loadError) {
         if (!active) return
-        setTimelineError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری timeline فروشنده')
+        setTimelineError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری تاریخچه وضعیت فروشنده')
       } finally {
         if (active) setTimelineLoading(false)
       }

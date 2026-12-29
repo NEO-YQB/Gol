@@ -296,7 +296,7 @@ export function VendorOnboardingWorkspacePage({
           <div className="vendor-lightbox__backdrop" onClick={() => setSelectedImage(null)} />
           <div className="vendor-lightbox__panel">
             <button className="vendor-lightbox__close" type="button" onClick={() => setSelectedImage(null)}>×</button>
-            <img src={selectedImage} alt="preview" />
+            <img src={selectedImage} alt="پیش‌نمایش" />
             <div className="vendor-lightbox__actions">
               <button className="fm-button fm-button--ghost" type="button" onClick={() => setSelectedImage(null)}>بستن</button>
               <button className="fm-button fm-button--primary" type="button" onClick={() => void handleSavePreview(selectedImage)}>ذخیره</button>

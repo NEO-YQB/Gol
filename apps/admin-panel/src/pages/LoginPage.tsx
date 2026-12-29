@@ -33,7 +33,7 @@ export function LoginPage({
           <div className="auth-mark">
             <Pill tone="primary">پنل ادمین</Pill>
             <span className="auth-mark__dot" aria-hidden="true" />
-            <span className="auth-mark__label">Flower Marketplace</span>
+            <span className="auth-mark__label">گلینو</span>
           </div>
 
           <div className="auth-card__header auth-card__header--compact">

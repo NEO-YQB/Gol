@@ -429,7 +429,7 @@ export function SupportWorkspacePage({
       await loadTicket()
       setActionMessage(successMessage)
     } catch (requestError) {
-      setActionError(requestError instanceof Error ? requestError.message : 'اجرای action با خطا مواجه شد')
+      setActionError(requestError instanceof Error ? requestError.message : 'اجرای عملیات با خطا مواجه شد')
     } finally {
       setActionBusy(null)
     }

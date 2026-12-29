@@ -124,7 +124,7 @@ export function AlertsPage({
         }
       } catch (loadError) {
         if (!active) return
-        setError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری alerts و notifications')
+        setError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری هشدارها و اعلان‌ها')
       } finally {
         if (active) setLoading(false)
       }
@@ -232,14 +232,14 @@ export function AlertsPage({
 
       setDispatchState({
         loadingId: null,
-        message: `ارسال مجدد push برای اعلان #${notificationId} انجام شد.`,
+        message: `ارسال مجدد اعلان موبایل برای اعلان #${notificationId} انجام شد.`,
         error: null,
       })
     } catch (dispatchError) {
       setDispatchState({
         loadingId: null,
         message: null,
-        error: dispatchError instanceof Error ? dispatchError.message : 'ارسال مجدد push ناموفق بود.',
+        error: dispatchError instanceof Error ? dispatchError.message : 'ارسال مجدد اعلان موبایل ناموفق بود.',
       })
     }
   }
@@ -328,7 +328,7 @@ export function AlertsPage({
               eyebrow="اعلان‌ها"
               title="اعلان‌های ارسالی"
               actions={
-                <div className="flex flex-wrap gap-2">
+                <div className="fm-chip-bar">
                   <Pill tone="success">{`${notifications.length} اعلان`}</Pill>
                   <button className="fm-button fm-button--primary" onClick={onOpenPushNotificationWorkspace} type="button">
                     اعلان جدید

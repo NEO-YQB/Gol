@@ -510,7 +510,7 @@ export function CategoryWorkspacePage({ session, onBack }: CategoryWorkspacePage
                   </div>
                   <div>
                     <strong>{form.isCampaign ? 'کمپینی' : 'استاندارد'}</strong>
-                    <span>{form.isIndexed ? 'قابل ایندکس' : 'No-index'}</span>
+                    <span>{form.isIndexed ? 'قابل ایندکس' : 'عدم ایندکس'}</span>
                   </div>
                 </div>
 
@@ -553,7 +553,7 @@ export function CategoryWorkspacePage({ session, onBack }: CategoryWorkspacePage
                   </div>
                   {form.image.trim() ? (
                     <div className="admin-products-image-preview">
-                      <img alt={form.imageAlt || 'Preview category'} src={form.image} />
+                      <img alt={form.imageAlt || 'پیش‌نمایش دسته‌بندی'} src={form.image} />
                     </div>
                   ) : null}
                 </div>
@@ -606,7 +606,7 @@ export function CategoryWorkspacePage({ session, onBack }: CategoryWorkspacePage
 
         <SectionCard
           eyebrow="سئو"
-          title="metadata و preview"
+          title="متادیتا و پیش‌نمایش"
           actions={
             <button className={`content-accordion-trigger${openSections.seo ? ' is-open' : ''}`} onClick={() => toggleSection('seo')} type="button">
               {openSections.seo ? 'بستن تنظیمات سئو' : 'باز کردن تنظیمات سئو'}

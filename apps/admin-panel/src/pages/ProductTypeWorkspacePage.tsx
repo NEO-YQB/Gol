@@ -472,7 +472,7 @@ export function ProductTypeWorkspacePage({ session, onBack }: ProductTypeWorkspa
               </div>
               {form.image.trim() ? (
                 <div className="admin-products-image-preview">
-                  <img alt={form.imageAlt || 'Preview product type'} src={form.image} />
+                  <img alt={form.imageAlt || 'پیش‌نمایش نوع محصول'} src={form.image} />
                 </div>
               ) : null}
             </div>
@@ -488,11 +488,11 @@ export function ProductTypeWorkspacePage({ session, onBack }: ProductTypeWorkspa
             </label>
 
             <label className="fm-field">
-              <span>Meta title</span>
+              <span>عنوان متا (سئو)</span>
               <input onChange={(event) => updateForm('metaTitle', event.target.value)} type="text" value={form.metaTitle} />
             </label>
             <label className="fm-field">
-              <span>Meta description</span>
+              <span>توضیحات متا (سئو)</span>
               <textarea
                 onChange={(event) => updateForm('metaDescription', event.target.value)}
                 rows={3}

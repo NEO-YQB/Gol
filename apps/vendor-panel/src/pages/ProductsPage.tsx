@@ -688,7 +688,7 @@ export function ProductsPage({ session }: { session: AuthSession }) {
       {
         label: 'کل محصولات',
         value: formatFaNumber(products.length),
-        delta: `${formatFaNumber(filteredProducts.length)} در view فعلی`,
+        delta: `${formatFaNumber(filteredProducts.length)} مورد نمایش‌داده‌شده`,
         detail: 'فهرست فعلی محصولات فروشگاه',
         tone: 'primary' as const,
       },
@@ -696,20 +696,20 @@ export function ProductsPage({ session }: { session: AuthSession }) {
         label: 'کم‌موجودی',
         value: formatFaNumber(products.filter((item) => getProductQuantity(item) > 0 && getProductQuantity(item) <= 5).length),
         delta: 'نیازمند تامین سریع',
-        detail: 'محصول‌هایی که refill می‌خواهند',
+        detail: 'محصول‌هایی که نیاز به شارژ موجودی دارند',
         tone: 'warning' as const,
       },
       {
         label: 'ناموجود',
         value: formatFaNumber(products.filter((item) => getProductQuantity(item) <= 0).length),
         delta: 'خارج از چرخه فروش',
-        detail: 'محصول‌هایی که فعلاً روی vitrine نباید بمانند',
+        detail: 'محصول‌هایی که فعلاً نباید در ویترین نمایش داده شوند',
         tone: 'danger' as const,
       },
       {
         label: 'دارای تخفیف',
         value: formatFaNumber(products.filter((item) => getDiscountPrice(item) !== null).length),
-        delta: 'آماده promotion',
+        delta: 'آماده تخفیف',
         detail: 'محصول‌هایی که تخفیف مؤثر دارند',
         tone: 'success' as const,
       },
@@ -915,7 +915,7 @@ export function ProductsPage({ session }: { session: AuthSession }) {
               <button className="fm-button fm-button--primary" onClick={openCreateEditor} type="button">
                 افزودن محصول جدید
               </button>
-              <Pill tone="primary">products workspace v3</Pill>
+              <Pill tone="primary">مدیریت محصولات</Pill>
             </div>
           }
         >
@@ -1143,7 +1143,7 @@ export function ProductsPage({ session }: { session: AuthSession }) {
 
                   <article className="vendor-product-editor-panel">
                     <div className="vendor-product-editor-panel-head">
-                      <strong>رسانه و assetها</strong>
+                      <strong>رسانه و تصاویر</strong>
                       <span>آپلود مستقیم برای تصویرها و لینک برای ویدیو</span>
                     </div>
 
@@ -1270,7 +1270,7 @@ export function ProductsPage({ session }: { session: AuthSession }) {
                         <RichTextEditor
                           id="product-short-description"
                           onChange={(nextValue) => setForm((current) => ({ ...current, shortDescription: nextValue }))}
-                          placeholder="خلاصه کوتاه برای vitrine یا کارت محصول"
+                          placeholder="خلاصه کوتاه برای کارت محصول و ویترین"
                           rows={6}
                           value={form.shortDescription}
                         />
@@ -1297,7 +1297,7 @@ export function ProductsPage({ session }: { session: AuthSession }) {
 
                     <div className="vendor-product-editor-fields">
                       <div className="fm-field">
-                        <label htmlFor="product-meta-title">meta title</label>
+                        <label htmlFor="product-meta-title">عنوان متا (سئو)</label>
                         <input
                           id="product-meta-title"
                           onChange={(event) => setForm((current) => ({ ...current, metaTitle: event.target.value }))}
@@ -1307,7 +1307,7 @@ export function ProductsPage({ session }: { session: AuthSession }) {
                       </div>
 
                       <div className="fm-field vendor-product-editor-wide">
-                        <label htmlFor="product-meta-description">meta description</label>
+                        <label htmlFor="product-meta-description">توضیحات متا (سئو)</label>
                         <textarea
                           id="product-meta-description"
                           onChange={(event) => setForm((current) => ({ ...current, metaDescription: event.target.value }))}

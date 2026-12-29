@@ -314,7 +314,7 @@ export function OrderWorkspacePage({
       setActionMessage(successMessage)
       setActionNote('')
     } catch (requestError) {
-      setActionError(requestError instanceof Error ? requestError.message : 'اجرای action سفارش ناموفق بود')
+      setActionError(requestError instanceof Error ? requestError.message : 'اجرای عملیات سفارش ناموفق بود')
     } finally {
       setActionBusy(null)
     }

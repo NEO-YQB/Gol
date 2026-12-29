@@ -208,14 +208,14 @@ export function DiscountsPage({ session }: { session: AuthSession }) {
       {
         label: 'کل تخفیف‌ها',
         value: formatFaNumber(discounts.length),
-        delta: `${formatFaNumber(filteredDiscounts.length)} در view فعلی`,
-        detail: 'فهرست vendor discountهای فروشگاه',
+        delta: `${formatFaNumber(filteredDiscounts.length)} مورد نمایش‌داده‌شده`,
+        detail: 'فهرست تخفیف‌های فروشگاه',
         tone: 'primary' as const,
       },
       {
         label: 'تخفیف‌های فعال',
         value: formatFaNumber(discounts.filter((item) => item.isActive).length),
-        delta: 'روی vitrine فروش',
+        delta: 'روی ویترین فروش',
         detail: 'تخفیف‌هایی که فعلا قابل اعمال‌اند',
         tone: 'success' as const,
       },
@@ -229,8 +229,8 @@ export function DiscountsPage({ session }: { session: AuthSession }) {
       {
         label: 'محصول‌های دارای تخفیف',
         value: formatFaNumber(new Set(discounts.map((item) => readText(item, ['productId'], ''))).size),
-        delta: 'پایه promotion بعدی',
-        detail: 'coverage فعلی تخفیف روی محصولات',
+        delta: 'آماده کمپین',
+        detail: 'پوشش فعلی تخفیف روی محصولات',
         tone: 'danger' as const,
       },
     ],
@@ -379,9 +379,9 @@ const selectedSummary = selectedDiscount
 
         <SectionCard
           eyebrow="کارتابل تخفیف‌ها"
-          title="workspace تخفیف‌ها و promotion readiness"
+          title="مدیریت تخفیف‌ها"
           description="این route هم visibility می‌دهد و هم حالا سطح اولیه create/edit را برای vendor discountها باز می‌کند."
-          actions={<Pill tone="primary">تخفیف‌ها v2</Pill>}
+          actions={<Pill tone="primary">تخفیف‌ها</Pill>}
         >
           <div className="vendor-discounts-filters">
             {stateOptions(discounts).map((status) => (

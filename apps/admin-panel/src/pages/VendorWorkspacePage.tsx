@@ -335,7 +335,7 @@ export function VendorWorkspacePage({
     {
       label: 'فروشگاه',
       value: readText(store ?? {}, ['storeName'], '—'),
-      delta: readText(store ?? {}, ['storeSlug'], 'بدون slug'),
+      delta: readText(store ?? {}, ['storeSlug'], 'بدون نشانی اختصاصی'),
       detail: '',
       tone: 'primary' as const,
     },
@@ -590,7 +590,7 @@ export function VendorWorkspacePage({
       await loadWorkspaceData()
       setActionMessage(successMessage)
     } catch (requestError) {
-      setActionError(requestError instanceof Error ? requestError.message : 'اجرای action با خطا مواجه شد')
+      setActionError(requestError instanceof Error ? requestError.message : 'اجرای عملیات با خطا مواجه شد')
     } finally {
       setActionBusy(null)
     }
@@ -732,7 +732,7 @@ export function VendorWorkspacePage({
                 {!isStoreVerified
                   ? 'این عملیات فروشگاه را تأیید و برای فروش فعال می‌کند.'
                   : isStoreActive
-                    ? 'غیرفعال‌سازی، فروشگاه و محصولات را از storefront حذف می‌کند.'
+                    ? 'غیرفعال‌سازی، فروشگاه و محصولات را از ویترین فروشگاه حذف می‌کند.'
                     : 'فعال‌سازی مجدد، محصولات را خودکار قابل‌خرید نمی‌کند.'}
               </small>
               <button
@@ -849,7 +849,7 @@ export function VendorWorkspacePage({
                   {!isStoreVerified
                     ? 'این عملیات فروشگاه را تأیید و برای فروش فعال می‌کند.'
                     : isStoreActive
-                    ? 'غیرفعال‌سازی، فروشگاه و محصولات را از storefront حذف می‌کند.'
+                    ? 'غیرفعال‌سازی، فروشگاه و محصولات را از ویترین فروشگاه حذف می‌کند.'
                     : 'فعال‌سازی مجدد، محصولات را خودکار قابل‌خرید نمی‌کند.'}
                 </small>
                 <button

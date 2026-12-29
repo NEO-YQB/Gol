@@ -102,7 +102,7 @@ export function PageBuilderPage({ session, onCreatePage, onEditPage }: PageBuild
   return (
     <div className="fm-stack">
       <SectionCard
-        eyebrow="storefront cms"
+        eyebrow="مدیریت صفحات"
         title="مدیریت صفحه‌های فرانت‌استور"
         description="این بخش برای ساخت، انتشار و نگهداری صفحه اصلی، لندینگ‌ها و کمپین‌های صفحه‌ساز طراحی شده است."
         actions={
@@ -126,13 +126,13 @@ export function PageBuilderPage({ session, onCreatePage, onEditPage }: PageBuild
           </div>
           <div className="page-builder-stat">
             <strong>{stats.homeCount}</strong>
-            <span>homepage</span>
+            <span>صفحه اصلی</span>
           </div>
         </div>
       </SectionCard>
 
       <SectionCard
-        eyebrow="page index"
+        eyebrow="فهرست صفحات"
         title="فهرست صفحه‌ها"
         description="لیست زیر چیدمان فعلی صفحات قابل‌مدیریت storefront را نشان می‌دهد. برای ویرایش یا حذف، از actionهای هر کارت استفاده کن."
       >

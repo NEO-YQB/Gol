@@ -15,7 +15,7 @@ const faSections: PolicySection[] = [
   {
     title: 'مقدمه',
     body: [
-      'سیاست حفظ حریم خصوصی توضیح می‌دهد که چگونه اطلاعات شخصی شما را در برنامه فروشنده Golino جمع‌آوری، استفاده و محافظت می‌کنیم. با استفاده از این برنامه، شما با شرایط این سیاست موافقت می‌کنید.',
+      'سیاست حفظ حریم خصوصی توضیح می‌دهد که چگونه اطلاعات شخصی شما را در برنامه فروشنده گلینو جمع‌آوری، استفاده و محافظت می‌کنیم. با استفاده از این برنامه، شما با شرایط این سیاست موافقت می‌کنید.',
     ],
   },
   {
@@ -175,7 +175,7 @@ const content = {
   fa: {
     lang: 'fa',
     dir: 'rtl' as const,
-    badge: 'Vendor Panel',
+    badge: 'پنل فروشندگان',
     title: 'سیاست حفظ حریم خصوصی',
     subtitle: 'نسخه قابل انتشار برای فروشندگان گلینو',
     brand: 'فروشندگان گلینو',
@@ -194,7 +194,7 @@ const content = {
   en: {
     lang: 'en',
     dir: 'ltr' as const,
-    badge: 'Vendor Panel',
+    badge: 'پنل فروشندگان',
     title: 'Privacy Policy',
     subtitle: 'Release-ready policy page for Golino vendors',
     brand: 'Golino Vendors',

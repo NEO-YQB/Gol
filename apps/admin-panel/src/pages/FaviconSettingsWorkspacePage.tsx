@@ -21,16 +21,28 @@ const EMPTY_FORM: FaviconFormState = {
 }
 
 function FaviconPreview({ url, label }: { url: string; label: string }) {
-  if (!url) return <span className="text-xs text-[#8a7e72]">تعریف نشده</span>
+  if (!url) return <span className="fm-favicon-row__muted">تعریف نشده</span>
   return (
-    <span className="flex items-center gap-2 text-xs">
-      <img alt={label} className="h-5 w-5 rounded" src={url} onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
-      <span className="truncate max-w-[180px] text-[#5f6f66]" dir="ltr">{url}</span>
+    <span className="fm-favicon-preview">
+      <img
+        alt={label}
+        src={url}
+        onError={(e) => {
+          ;(e.target as HTMLImageElement).style.display = 'none'
+        }}
+      />
+      <span dir="ltr">{url}</span>
     </span>
   )
 }
 
-function UploadButton({ session, accept, label, onUploaded, disabled }: {
+function UploadButton({
+  session,
+  accept,
+  label,
+  onUploaded,
+  disabled,
+}: {
   session: AuthSession
   accept: string
   label: string
@@ -48,7 +60,7 @@ function UploadButton({ session, accept, label, onUploaded, disabled }: {
       const result = await adminApi.uploadFavicon(session, file)
       onUploaded(result.url)
     } catch {
-      // error handled by parent
+      // خطا توسط والد مدیریت می‌شود
     } finally {
       setUploading(false)
       if (inputRef.current) inputRef.current.value = ''
@@ -57,20 +69,32 @@ function UploadButton({ session, accept, label, onUploaded, disabled }: {
 
   return (
     <>
-      <input ref={inputRef} accept={accept} className="hidden" onChange={handleChange} type="file" />
+      <input
+        ref={inputRef}
+        accept={accept}
+        style={{ display: 'none' }}
+        onChange={handleChange}
+        type="file"
+      />
       <button
-        className="fm-button fm-button--secondary text-xs"
+        className="fm-button fm-button--secondary fm-button--small"
         disabled={uploading || disabled}
         onClick={() => inputRef.current?.click()}
         type="button"
       >
-        {uploading ? 'در حال آپلود...' : label}
+        {uploading ? 'در حال بارگذاری...' : label}
       </button>
     </>
   )
 }
 
-function FaviconField({ session, url, label, accept, onUrlChange }: {
+function FaviconField({
+  session,
+  url,
+  label,
+  accept,
+  onUrlChange,
+}: {
   session: AuthSession
   url: string
   label: string
@@ -78,14 +102,32 @@ function FaviconField({ session, url, label, accept, onUrlChange }: {
   onUrlChange: (url: string) => void
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-[#e7dccb] bg-white/80 px-4 py-3">
-      <div className="min-w-0 flex-1">
-        <span className="mb-1 block text-xs font-medium text-[#5f6f66]">{label}</span>
-        {url ? <FaviconPreview label={label} url={url} /> : <span className="text-xs text-[#8a7e72]">فایلی بارگذاری نشده</span>}
+    <div className="fm-favicon-row">
+      <div className="fm-favicon-row__meta">
+        <span className="fm-favicon-row__label">{label}</span>
+        {url ? (
+          <FaviconPreview label={label} url={url} />
+        ) : (
+          <span className="fm-favicon-row__muted">فایلی بارگذاری نشده</span>
+        )}
       </div>
-      <div className="flex shrink-0 gap-2">
-        <UploadButton accept={accept} label={url ? 'جایگزینی' : 'بارگذاری'} onUploaded={onUrlChange} session={session} />
-        {url && <button className="fm-button fm-button--secondary text-xs text-[#b44949]" onClick={() => onUrlChange('')} type="button">حذف</button>}
+      <div className="fm-favicon-actions">
+        <UploadButton
+          accept={accept}
+          label={url ? 'جایگزینی' : 'بارگذاری'}
+          onUploaded={onUrlChange}
+          session={session}
+        />
+        {url ? (
+          <button
+            className="fm-button fm-button--ghost fm-button--small"
+            style={{ color: 'var(--fm-danger)' }}
+            onClick={() => onUrlChange('')}
+            type="button"
+          >
+            حذف
+          </button>
+        ) : null}
       </div>
     </div>
   )
@@ -100,7 +142,8 @@ export function FaviconSettingsWorkspacePage({ session, onBack }: Props) {
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    adminApi.getFaviconSettings(session)
+    adminApi
+      .getFaviconSettings(session)
       .then((payload) => {
         const nextState: FaviconFormState = {
           storefront: {
@@ -120,7 +163,13 @@ export function FaviconSettingsWorkspacePage({ session, onBack }: Props) {
         setForm(nextState)
         setSavedSnapshot(nextState)
       })
-      .catch((requestError) => setError(requestError instanceof Error ? requestError.message : 'دریافت تنظیمات با خطا مواجه شد'))
+      .catch((requestError) =>
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : 'دریافت تنظیمات با خطا مواجه شد',
+        ),
+      )
       .finally(() => setLoading(false))
   }, [session])
 
@@ -148,15 +197,23 @@ export function FaviconSettingsWorkspacePage({ session, onBack }: Props) {
       }
       setForm(nextState)
       setSavedSnapshot(nextState)
-      setMessage('تنظیمات فاوایکون ذخیره شد')
+      setMessage('تنظیمات فاوایکون ذخیره شد.')
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'ذخیره تنظیمات با خطا مواجه شد')
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : 'ذخیره تنظیمات با خطا مواجه شد',
+      )
     } finally {
       setSaving(false)
     }
   }
 
-  function updateField(section: 'storefront' | 'adminPanel' | 'vendorPanel', field: string, value: string) {
+  function updateField(
+    section: 'storefront' | 'adminPanel' | 'vendorPanel',
+    field: string,
+    value: string,
+  ) {
     setForm((current) => ({
       ...current,
       [section]: { ...current[section], [field]: value },
@@ -166,56 +223,120 @@ export function FaviconSettingsWorkspacePage({ session, onBack }: Props) {
   const hasChanges = JSON.stringify(form) !== JSON.stringify(savedSnapshot)
 
   return (
-    <div className="space-y-6">
+    <div className="fm-stack">
       <SectionCard
-        eyebrow="workspace"
-        title="میزکار تنظیمات فاوایکون"
-        description="فاوایکون استورفرونت، پنل ادمین و پنل فروشنده را اینجا مدیریت کن."
-        actions={<button className="fm-button fm-button--secondary" onClick={onBack} type="button">بازگشت</button>}
+        eyebrow="تنظیمات ظاهری"
+        title="مدیریت فاوایکون‌ها"
+        description="آیکون مرورگر فروشگاه، پنل مدیریت و پنل فروشنده را از این بخش مدیریت کنید."
+        actions={
+          <button className="fm-button fm-button--ghost" onClick={onBack} type="button">
+            بازگشت
+          </button>
+        }
       >
-        <div className="flex flex-wrap gap-2">
-          <Pill>{savedSnapshot?.storefront.faviconIco || savedSnapshot?.storefront.faviconPng ? 'استورفرونت: ثبت شده' : 'استورفرونت: ثبت نشده'}</Pill>
-          <Pill>{savedSnapshot?.adminPanel.faviconIco || savedSnapshot?.adminPanel.faviconPng ? 'ادمین: ثبت شده' : 'ادمین: ثبت نشده'}</Pill>
-          <Pill>{savedSnapshot?.vendorPanel.faviconIco || savedSnapshot?.vendorPanel.faviconPng ? 'فروشنده: ثبت شده' : 'فروشنده: ثبت نشده'}</Pill>
+        <div className="fm-chip-bar">
+          <Pill tone={savedSnapshot?.storefront.faviconIco || savedSnapshot?.storefront.faviconPng ? 'success' : 'neutral'}>
+            {savedSnapshot?.storefront.faviconIco || savedSnapshot?.storefront.faviconPng
+              ? 'فروشگاه: ثبت شده'
+              : 'فروشگاه: ثبت نشده'}
+          </Pill>
+          <Pill tone={savedSnapshot?.adminPanel.faviconIco || savedSnapshot?.adminPanel.faviconPng ? 'success' : 'neutral'}>
+            {savedSnapshot?.adminPanel.faviconIco || savedSnapshot?.adminPanel.faviconPng
+              ? 'ادمین: ثبت شده'
+              : 'ادمین: ثبت نشده'}
+          </Pill>
+          <Pill tone={savedSnapshot?.vendorPanel.faviconIco || savedSnapshot?.vendorPanel.faviconPng ? 'success' : 'neutral'}>
+            {savedSnapshot?.vendorPanel.faviconIco || savedSnapshot?.vendorPanel.faviconPng
+              ? 'فروشنده: ثبت شده'
+              : 'فروشنده: ثبت نشده'}
+          </Pill>
         </div>
       </SectionCard>
 
-      {loading ? <p>در حال بارگذاری تنظیمات...</p> : null}
+      {loading ? <p className="fm-favicon-row__muted">در حال بارگذاری تنظیمات...</p> : null}
 
-      {/* Storefront */}
-      <SectionCard eyebrow="storefront" title="استورفرونت" description="فاوایکون صفحه اصلی فروشگاه و صفحات عمومی">
-        <div className="space-y-3">
-          <FaviconField accept=".ico" label="favicon (.ico)" onUrlChange={(url) => updateField('storefront', 'faviconIco', url)} session={session} url={form.storefront.faviconIco} />
-          <FaviconField accept=".png" label="favicon (.png)" onUrlChange={(url) => updateField('storefront', 'faviconPng', url)} session={session} url={form.storefront.faviconPng} />
-          <FaviconField accept=".png" label="Apple Touch Icon (.png)" onUrlChange={(url) => updateField('storefront', 'appleTouchIcon', url)} session={session} url={form.storefront.appleTouchIcon} />
+      <SectionCard
+        eyebrow="فروشگاه"
+        title="فاوایکون فروشگاه"
+        description="نمایش در تب مرورگر برای صفحات عمومی سایت"
+      >
+        <div className="fm-stack">
+          <FaviconField
+            accept=".ico"
+            label="آیکون ICO (.ico)"
+            onUrlChange={(url) => updateField('storefront', 'faviconIco', url)}
+            session={session}
+            url={form.storefront.faviconIco}
+          />
+          <FaviconField
+            accept=".png"
+            label="آیکون PNG (.png)"
+            onUrlChange={(url) => updateField('storefront', 'faviconPng', url)}
+            session={session}
+            url={form.storefront.faviconPng}
+          />
+          <FaviconField
+            accept=".png"
+            label="آیکون اپل تاچ (.png)"
+            onUrlChange={(url) => updateField('storefront', 'appleTouchIcon', url)}
+            session={session}
+            url={form.storefront.appleTouchIcon}
+          />
         </div>
       </SectionCard>
 
-      {/* Admin Panel */}
-      <SectionCard eyebrow="admin panel" title="پنل ادمین" description="فاوایکون پنل مدیریت">
-        <div className="space-y-3">
-          <FaviconField accept=".ico" label="favicon (.ico)" onUrlChange={(url) => updateField('adminPanel', 'faviconIco', url)} session={session} url={form.adminPanel.faviconIco} />
-          <FaviconField accept=".png" label="favicon (.png)" onUrlChange={(url) => updateField('adminPanel', 'faviconPng', url)} session={session} url={form.adminPanel.faviconPng} />
+      <SectionCard eyebrow="پنل مدیریت" title="فاوایکون پنل ادمین" description="نمایش در تب مرورگر پنل مدیریت">
+        <div className="fm-stack">
+          <FaviconField
+            accept=".ico"
+            label="آیکون ICO (.ico)"
+            onUrlChange={(url) => updateField('adminPanel', 'faviconIco', url)}
+            session={session}
+            url={form.adminPanel.faviconIco}
+          />
+          <FaviconField
+            accept=".png"
+            label="آیکون PNG (.png)"
+            onUrlChange={(url) => updateField('adminPanel', 'faviconPng', url)}
+            session={session}
+            url={form.adminPanel.faviconPng}
+          />
         </div>
       </SectionCard>
 
-      {/* Vendor Panel */}
-      <SectionCard eyebrow="vendor panel" title="پنل فروشنده" description="فاوایکون پنل فروشنده">
-        <div className="space-y-3">
-          <FaviconField accept=".ico" label="favicon (.ico)" onUrlChange={(url) => updateField('vendorPanel', 'faviconIco', url)} session={session} url={form.vendorPanel.faviconIco} />
-          <FaviconField accept=".png" label="favicon (.png)" onUrlChange={(url) => updateField('vendorPanel', 'faviconPng', url)} session={session} url={form.vendorPanel.faviconPng} />
+      <SectionCard eyebrow="پنل فروشندگان" title="فاوایکون پنل فروشنده" description="نمایش در تب مرورگر پنل فروشنده">
+        <div className="fm-stack">
+          <FaviconField
+            accept=".ico"
+            label="آیکون ICO (.ico)"
+            onUrlChange={(url) => updateField('vendorPanel', 'faviconIco', url)}
+            session={session}
+            url={form.vendorPanel.faviconIco}
+          />
+          <FaviconField
+            accept=".png"
+            label="آیکون PNG (.png)"
+            onUrlChange={(url) => updateField('vendorPanel', 'faviconPng', url)}
+            session={session}
+            url={form.vendorPanel.faviconPng}
+          />
         </div>
       </SectionCard>
 
-      <div className="flex flex-wrap gap-3">
-        <button className="fm-button" disabled={saving || !hasChanges} onClick={handleSave} type="button">
+      <div className="fm-chip-bar">
+        <button
+          className="fm-button fm-button--primary"
+          disabled={saving || !hasChanges}
+          onClick={handleSave}
+          type="button"
+        >
           {saving ? 'در حال ذخیره...' : 'ذخیره تنظیمات'}
         </button>
-        {hasChanges && <Pill tone="warning">تغییر ذخیره نشده</Pill>}
+        {hasChanges ? <Pill tone="warning">تغییر ذخیره نشده</Pill> : null}
       </div>
 
-      {message ? <p className="rounded-2xl bg-[#edf8f2] px-4 py-3 text-sm font-medium text-[#1f6a52]">{message}</p> : null}
-      {error ? <p className="rounded-2xl bg-[#fff1ee] px-4 py-3 text-sm font-medium text-[#b64b36]">{error}</p> : null}
+      {message ? <p className="fm-notice fm-notice--success">{message}</p> : null}
+      {error ? <p className="fm-notice fm-notice--danger">{error}</p> : null}
     </div>
   )
 }

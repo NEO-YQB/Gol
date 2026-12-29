@@ -66,31 +66,45 @@ export function PaymentGatewayWorkspacePage({ session, onBack }: Props) {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    adminApi.getPaymentGateways(session)
+    adminApi
+      .getPaymentGateways(session)
       .then((payload) => {
         setGateways(payload)
         const zarinpalGateways = payload.filter((item) => item.driver === 'zarinpal')
-        const existing = zarinpalGateways.find((item) => item.isActive && item.isDefault)
-          || zarinpalGateways.find((item) => item.isActive && !item.sandboxMode)
-          || zarinpalGateways[0]
+        const existing =
+          zarinpalGateways.find((item) => item.isActive && item.isDefault) ||
+          zarinpalGateways.find((item) => item.isActive && !item.sandboxMode) ||
+          zarinpalGateways[0]
         if (existing) {
           setForm(toGatewayForm(existing))
         }
       })
-      .catch((requestError) => setError(requestError instanceof Error ? requestError.message : 'دریافت تنظیمات درگاه با خطا مواجه شد'))
+      .catch((requestError) =>
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : 'دریافت تنظیمات درگاه با خطا مواجه شد',
+        ),
+      )
       .finally(() => setLoading(false))
   }, [session])
 
   const activeGatewayLabel = useMemo(() => {
-    const active = gateways.find((item) => item.isActive && item.isDefault) || gateways.find((item) => item.isActive)
-    return active ? `${active.displayName} (${active.key}) — ${active.sandboxMode ? 'آزمایشی' : 'واقعی'}` : 'ثبت نشده'
+    const active =
+      gateways.find((item) => item.isActive && item.isDefault) ||
+      gateways.find((item) => item.isActive)
+    return active
+      ? `${active.displayName} (${active.key}) — ${active.sandboxMode ? 'آزمایشی' : 'واقعی'}`
+      : 'ثبت نشده'
   }, [gateways])
 
   async function handleSave() {
     const apiBaseUrl = form.apiBaseUrl.trim().replace(/\/+$/, '')
-    const expectedBaseUrl = form.sandboxMode ? 'https://sandbox.zarinpal.com' : 'https://payment.zarinpal.com'
+    const expectedBaseUrl = form.sandboxMode
+      ? 'https://sandbox.zarinpal.com'
+      : 'https://payment.zarinpal.com'
     if (apiBaseUrl && apiBaseUrl !== expectedBaseUrl) {
-      setError('آدرس API با حالت واقعی/آزمایشی انتخاب‌شده سازگار نیست؛ برای انتخاب خودکار آن را خالی کنید.')
+      setError('آدرس API با حالت واقعی/آزمایشی انتخاب‌شده سازگار نیست؛ برای انتخاب خودکار آن را خالی بگذارید.')
       return
     }
     try {
@@ -105,8 +119,14 @@ export function PaymentGatewayWorkspacePage({ session, onBack }: Props) {
         isActive: form.isActive,
         isDefault: form.isDefault,
         priority: Number(form.priority || 1),
-        merchantConfig: { ...gateways.find((item) => item.id === form.id)?.merchantConfig, merchantId: form.merchantId.trim() },
-        technicalConfig: { ...gateways.find((item) => item.id === form.id)?.technicalConfig, baseUrl: apiBaseUrl },
+        merchantConfig: {
+          ...gateways.find((item) => item.id === form.id)?.merchantConfig,
+          merchantId: form.merchantId.trim(),
+        },
+        technicalConfig: {
+          ...gateways.find((item) => item.id === form.id)?.technicalConfig,
+          baseUrl: apiBaseUrl,
+        },
         callbackUrl: form.callbackUrl.trim(),
         returnUrl: form.returnUrl.trim(),
         notes: form.notes,
@@ -119,58 +139,142 @@ export function PaymentGatewayWorkspacePage({ session, onBack }: Props) {
 
       const payload = await adminApi.getPaymentGateways(session)
       setGateways(payload)
-      setMessage('تنظیمات درگاه پرداخت ذخیره شد')
+      setMessage('تنظیمات درگاه پرداخت ذخیره شد.')
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'ذخیره تنظیمات درگاه با خطا مواجه شد')
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : 'ذخیره تنظیمات درگاه با خطا مواجه شد',
+      )
     } finally {
       setSaving(false)
     }
   }
 
   return (
-    <div className="space-y-6">
-      <SectionCard eyebrow="workspace" title="میزکار درگاه پرداخت" description="درگاه واقعی و آزمایشی زرین‌پال را از اینجا مدیریت کن؛ فروشگاه از درگاه فعال پیش‌فرض استفاده می‌کند." actions={<button className="fm-button fm-button--secondary" onClick={onBack} type="button">بازگشت</button>}>
-        <p className="text-sm text-[#6f604e]">{`درگاه فعال فعلی: ${activeGatewayLabel}`}</p>
+    <div className="fm-stack">
+      <SectionCard
+        eyebrow="تنظیمات مالی"
+        title="مدیریت درگاه پرداخت"
+        description="درگاه واقعی و آزمایشی زرین‌پال را از این بخش مدیریت کنید."
+        actions={
+          <button className="fm-button fm-button--ghost" onClick={onBack} type="button">
+            بازگشت
+          </button>
+        }
+      >
+        <p className="fm-favicon-row__muted" style={{ margin: 0 }}>
+          درگاه فعال فعلی: <strong>{activeGatewayLabel}</strong>
+        </p>
       </SectionCard>
-      <SectionCard eyebrow="gateway" title="پیکربندی زرین‌پال" description="برای مرچنت واقعی، حالت آزمایشی را خاموش و گزینه فعال و پیش‌فرض را روشن کن. کلید درگاه موجود را هنگام داشتن پرداخت در انتظار تغییر نده.">
-        {loading ? <p>در حال بارگذاری درگاه‌ها...</p> : null}
-        <label className="fm-field">
+
+      <SectionCard
+        eyebrow="پیکربندی درگاه"
+        title="تنظیمات زرین‌پال"
+        description="برای مرچنت واقعی، حالت آزمایشی را خاموش و گزینه‌های فعال و پیش‌فرض را روشن کنید."
+      >
+        {loading ? <p className="fm-favicon-row__muted">در حال بارگذاری درگاه‌ها...</p> : null}
+
+        <label className="fm-field" style={{ marginBottom: 14 }}>
           <span>انتخاب درگاه برای ویرایش</span>
-          <select disabled={loading || saving} value={form.id ?? ''} onChange={(event) => {
-            const selected = gateways.find((item) => item.id === Number(event.target.value))
-            setForm(selected ? toGatewayForm(selected) : { ...DEFAULT_FORM })
-            setError('')
-            setMessage('')
-          }}>
+          <select
+            disabled={loading || saving}
+            value={form.id ?? ''}
+            onChange={(event) => {
+              const selected = gateways.find((item) => item.id === Number(event.target.value))
+              setForm(selected ? toGatewayForm(selected) : { ...DEFAULT_FORM })
+              setError('')
+              setMessage('')
+            }}
+          >
             <option value="">درگاه جدید</option>
-            {gateways.filter((item) => item.driver === 'zarinpal').map((item) => <option key={item.id} value={item.id}>{item.displayName} ({item.key}) — {item.sandboxMode ? 'آزمایشی' : 'واقعی'}</option>)}
+            {gateways
+              .filter((item) => item.driver === 'zarinpal')
+              .map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.displayName} ({item.key}) — {item.sandboxMode ? 'آزمایشی' : 'واقعی'}
+                </option>
+              ))}
           </select>
         </label>
-        <div className="fm-grid">
-          <label className="fm-field"><span>Key</span><input onChange={(event) => setForm((current) => ({ ...current, key: event.target.value }))} type="text" value={form.key} /></label>
-          <label className="fm-field"><span>نام نمایشی</span><input onChange={(event) => setForm((current) => ({ ...current, displayName: event.target.value }))} type="text" value={form.displayName} /></label>
-          <label className="fm-field"><span>Driver</span><input onChange={(event) => setForm((current) => ({ ...current, driver: event.target.value }))} type="text" value={form.driver} /></label>
-          <label className="fm-field"><span>Merchant ID</span><input autoComplete="off" onChange={(event) => setForm((current) => ({ ...current, merchantId: event.target.value }))} type="password" value={form.merchantId} /></label>
-          <label className="fm-field"><span>آدرس API (اختیاری)</span><input placeholder="خالی: انتخاب خودکار براساس حالت واقعی/آزمایشی" onChange={(event) => setForm((current) => ({ ...current, apiBaseUrl: event.target.value }))} type="url" value={form.apiBaseUrl} /></label>
-          <label className="fm-field"><span>Callback URL</span><input onChange={(event) => setForm((current) => ({ ...current, callbackUrl: event.target.value }))} type="text" value={form.callbackUrl} /></label>
-          <label className="fm-field"><span>Return URL</span><input onChange={(event) => setForm((current) => ({ ...current, returnUrl: event.target.value }))} type="text" value={form.returnUrl} /></label>
-          <label className="fm-field"><span>Priority</span><input onChange={(event) => setForm((current) => ({ ...current, priority: event.target.value }))} type="number" value={form.priority} /></label>
-          <label className="fm-field"><span>Notes</span><input onChange={(event) => setForm((current) => ({ ...current, notes: event.target.value }))} type="text" value={form.notes} /></label>
+
+        <div className="fm-settings-grid">
+          <label className="fm-field">
+            <span>کلید درگاه</span>
+            <input dir="ltr" onChange={(e) => setForm((c) => ({ ...c, key: e.target.value }))} type="text" value={form.key} />
+          </label>
+          <label className="fm-field">
+            <span>نام نمایشی</span>
+            <input onChange={(e) => setForm((c) => ({ ...c, displayName: e.target.value }))} type="text" value={form.displayName} />
+          </label>
+          <label className="fm-field">
+            <span>نوع درگاه (درایور)</span>
+            <input dir="ltr" onChange={(e) => setForm((c) => ({ ...c, driver: e.target.value }))} type="text" value={form.driver} />
+          </label>
+          <label className="fm-field">
+            <span>کد مرچنت</span>
+            <input dir="ltr" autoComplete="off" onChange={(e) => setForm((c) => ({ ...c, merchantId: e.target.value }))} type="password" value={form.merchantId} />
+          </label>
+          <label className="fm-field">
+            <span>نشانی API (اختیاری)</span>
+            <input dir="ltr" placeholder="خالی: انتخاب خودکار" onChange={(e) => setForm((c) => ({ ...c, apiBaseUrl: e.target.value }))} type="url" value={form.apiBaseUrl} />
+          </label>
+          <label className="fm-field">
+            <span>نشانی بازگشت سرور (Callback)</span>
+            <input dir="ltr" onChange={(e) => setForm((c) => ({ ...c, callbackUrl: e.target.value }))} type="text" value={form.callbackUrl} />
+          </label>
+          <label className="fm-field">
+            <span>نشانی صفحه نتیجه (Return)</span>
+            <input dir="ltr" onChange={(e) => setForm((c) => ({ ...c, returnUrl: e.target.value }))} type="text" value={form.returnUrl} />
+          </label>
+          <label className="fm-field">
+            <span>اولویت</span>
+            <input dir="ltr" onChange={(e) => setForm((c) => ({ ...c, priority: e.target.value }))} type="number" value={form.priority} />
+          </label>
+          <label className="fm-field">
+            <span>یادداشت</span>
+            <input onChange={(e) => setForm((c) => ({ ...c, notes: e.target.value }))} type="text" value={form.notes} />
+          </label>
         </div>
-        <p className="mt-4 text-sm leading-7">Callback URL باید آدرس کامل backend با مسیر <code dir="ltr">/v1/payments/callback/{form.key || '{key}'}</code> باشد. Return URL آدرس صفحه نتیجه در فروشگاه با مسیر <code dir="ltr">/payment/thank-you</code> است.</p>
-        {form.sandboxMode ? <p className="mt-3 text-sm font-bold text-[#b64b36]">حالت آزمایشی روشن است؛ برای استفاده از مرچنت واقعی آن را خاموش کنید.</p> : null}
-        <div className="mt-4 flex flex-wrap gap-4 text-sm">
-          <label><input checked={form.sandboxMode} onChange={(event) => setForm((current) => ({ ...current, sandboxMode: event.target.checked }))} type="checkbox" /> حالت آزمایشی (بدون پرداخت واقعی)</label>
-          <label><input checked={form.isActive} onChange={(event) => setForm((current) => ({ ...current, isActive: event.target.checked }))} type="checkbox" /> active</label>
-          <label><input checked={form.isDefault} onChange={(event) => setForm((current) => ({ ...current, isDefault: event.target.checked }))} type="checkbox" /> default</label>
+
+        <p className="fm-favicon-row__muted" style={{ marginTop: 12 }}>
+          نشانی بازگشت باید با مسیر <code dir="ltr">/v1/payments/callback/{form.key || '{key}'}</code> و نشانی صفحه نتیجه با <code dir="ltr">/payment/thank-you</code> تنظیم شود.
+        </p>
+
+        {form.sandboxMode ? (
+          <p className="fm-notice fm-notice--danger" style={{ marginTop: 10 }}>
+            حالت آزمایشی روشن است؛ برای دریافت پرداخت واقعی آن را خاموش کنید.
+          </p>
+        ) : null}
+
+        <div className="fm-chip-bar" style={{ marginTop: 14, fontSize: '0.88rem' }}>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <input checked={form.sandboxMode} onChange={(e) => setForm((c) => ({ ...c, sandboxMode: e.target.checked }))} type="checkbox" />
+            حالت آزمایشی (بدون پرداخت واقعی)
+          </label>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <input checked={form.isActive} onChange={(e) => setForm((c) => ({ ...c, isActive: e.target.checked }))} type="checkbox" />
+            فعال
+          </label>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <input checked={form.isDefault} onChange={(e) => setForm((c) => ({ ...c, isDefault: e.target.checked }))} type="checkbox" />
+            درگاه پیش‌فرض
+          </label>
         </div>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <button className="fm-button" disabled={loading || saving || !form.key.trim() || !form.merchantId.trim() || !form.callbackUrl.trim() || !form.returnUrl.trim()} onClick={handleSave} type="button">
+
+        <div className="fm-chip-bar" style={{ marginTop: 16 }}>
+          <button
+            className="fm-button fm-button--primary"
+            disabled={loading || saving || !form.key.trim() || !form.merchantId.trim() || !form.callbackUrl.trim() || !form.returnUrl.trim()}
+            onClick={handleSave}
+            type="button"
+          >
             {saving ? 'در حال ذخیره...' : 'ذخیره تنظیمات درگاه'}
           </button>
         </div>
-        {message ? <p className="mt-4 rounded-2xl bg-[#edf8f2] px-4 py-3 text-sm font-medium text-[#1f6a52]">{message}</p> : null}
-        {error ? <p className="mt-4 rounded-2xl bg-[#fff1ee] px-4 py-3 text-sm font-medium text-[#b64b36]">{error}</p> : null}
+
+        {message ? <p className="fm-notice fm-notice--success" style={{ marginTop: 12 }}>{message}</p> : null}
+        {error ? <p className="fm-notice fm-notice--danger" style={{ marginTop: 12 }}>{error}</p> : null}
       </SectionCard>
     </div>
   )

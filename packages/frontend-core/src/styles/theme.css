@@ -71,6 +71,122 @@
   --fm-radius-panel: 20px;
   --fm-font-ui: 'Yekan Bakh', 'Segoe UI', sans-serif;
   --fm-font-mono: 'Roboto Mono', 'SFMono-Regular', Consolas, monospace;
+  /* سازگاری با توکن‌های قدیمی‌تر در صفحات */
+  --fm-color-primary: var(--fm-brand-primary);
+  --fm-color-border: var(--fm-border-soft);
+  --fm-color-surface-sunken: var(--fm-bg-muted);
+  --fm-color-text-muted: var(--fm-text-secondary);
+  --text-muted: var(--fm-text-secondary);
+}
+
+.fm-button--small {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 0.78rem;
+  border-radius: 9px;
+}
+
+.fm-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fm-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .fm-settings-grid,
+  .fm-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fm-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fm-notice {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--fm-border-soft);
+}
+
+.fm-notice--success {
+  background: #edf7f1;
+  border-color: rgba(34, 130, 88, 0.25);
+  color: var(--fm-success);
+}
+
+.fm-notice--danger {
+  background: #fdf0f0;
+  border-color: rgba(192, 74, 74, 0.25);
+  color: var(--fm-danger);
+}
+
+.fm-favicon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--fm-border-soft);
+  background: #f8faf9;
+}
+
+.fm-favicon-row__meta {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+
+.fm-favicon-row__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--fm-text-primary);
+}
+
+.fm-favicon-row__muted {
+  font-size: 0.78rem;
+  color: var(--fm-text-secondary);
+}
+
+.fm-favicon-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--fm-text-secondary);
+}
+
+.fm-favicon-preview img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.fm-favicon-preview span {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-favicon-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 * {

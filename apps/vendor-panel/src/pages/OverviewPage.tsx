@@ -1,9 +1,24 @@
 import { SectionCard, Spotlight, StatCard } from '@flower-marketplace/frontend-core'
 import { useEffect, useState } from 'react'
 import { LoadableState } from '../components/LoadableState'
-import { apiConfig, vendorApi } from '../lib/api'
+import { vendorApi } from '../lib/api'
 import { formatFaNumber, makeStats, readNestedCount, readText } from '../lib/normalize'
 import type { AuthSession } from '../lib/session'
+
+const healthStatusMap: Record<string, string> = {
+  HEALTHY: 'سالم',
+  GOOD: 'مطلوب',
+  WARNING: 'نیازمند توجه',
+  AT_RISK: 'در معرض ریسک',
+  CRITICAL: 'بحرانی',
+  RESTRICTED: 'محدودشده',
+  SUSPENDED: 'تعلیق‌شده',
+  UNKNOWN: 'نامشخص',
+}
+
+function translateHealthStatus(status: string) {
+  return healthStatusMap[status.toUpperCase()] ?? status
+}
 
 export function OverviewPage({ session }: { session: AuthSession }) {
   const [loading, setLoading] = useState(true)
@@ -54,7 +69,7 @@ export function OverviewPage({ session }: { session: AuthSession }) {
             {
               label: 'تسویه‌های در جریان',
               value: formatFaNumber(readNestedCount(counts, ['processing']) + readNestedCount(counts, ['pending'])),
-              delta: `${formatFaNumber(readNestedCount(counts, ['onHold']))} مورد hold`,
+              delta: `${formatFaNumber(readNestedCount(counts, ['onHold']))} مورد معلق`,
               detail: '',
               tone: 'warning',
             },
@@ -68,7 +83,7 @@ export function OverviewPage({ session }: { session: AuthSession }) {
             {
               label: 'امتیاز سلامت',
               value: formatFaNumber(Number(store.vendorHealthScore ?? 0)),
-              delta: readText(store, ['vendorHealthStatus'], 'UNKNOWN'),
+              delta: translateHealthStatus(readText(store, ['vendorHealthStatus'], 'UNKNOWN')),
               detail: '',
               tone: 'success',
             },
@@ -109,11 +124,11 @@ export function OverviewPage({ session }: { session: AuthSession }) {
           { label: 'نشست', value: 'فعال' },
           { label: 'کارتابل', value: 'فروشنده' },
           { label: 'کاربر', value: session.user.fullName || session.user.phoneNumber },
-          { label: 'API', value: apiConfig.baseUrl },
+          { label: 'وضعیت', value: policyNote },
         ]}
       />
 
-      <SectionCard eyebrow="Policy" title="وضعیت محدودیت‌ها" description="">
+      <SectionCard eyebrow="سیاست‌ها" title="وضعیت محدودیت‌ها" description="">
         <div className="vendor-note-card">{policyNote}</div>
       </SectionCard>
     </div>

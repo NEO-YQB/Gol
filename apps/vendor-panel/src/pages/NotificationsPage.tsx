@@ -15,6 +15,33 @@ const notificationColumns = [
   { key: 'updatedAt', label: 'زمان' },
 ]
 
+const notificationStatusMap: Record<string, string> = {
+  PENDING: 'در انتظار ارسال',
+  QUEUED: 'در صف ارسال',
+  SENT: 'ارسال‌شده',
+  DELIVERED: 'تحویل‌شده',
+  READ: 'خوانده‌شده',
+  FAILED: 'ناموفق',
+  SKIPPED: 'ردشده',
+  UNKNOWN: 'نامشخص',
+}
+
+const notificationChannelMap: Record<string, string> = {
+  IN_APP: 'درون‌برنامه',
+  SMS: 'پیامک',
+  EMAIL: 'ایمیل',
+  PUSH: 'اعلان موبایل',
+  WEBHOOK: 'وب‌هوک',
+}
+
+function translateNotificationStatus(status: string) {
+  return notificationStatusMap[status.toUpperCase()] ?? status
+}
+
+function translateNotificationChannel(channel: string) {
+  return notificationChannelMap[channel.toUpperCase()] ?? channel
+}
+
 function getNotificationStatus(record: NotificationRecord) {
   return readText(record, ['status'], 'UNKNOWN')
 }
@@ -63,7 +90,7 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
         }
       } catch (loadError) {
         if (!active) return
-        setError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری اعلان‌ها و timeline فروشنده')
+        setError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری اعلان‌ها و تاریخچه وضعیت فروشنده')
       } finally {
         if (active) setLoading(false)
       }
@@ -103,11 +130,15 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
         { key: 'status', source: ['status'] },
         { key: 'channel', source: ['channel', 'targetChannel'] },
         { key: 'updatedAt', source: ['updatedAt', 'sentAt'] },
-      ]),
+      ]).map((row) => ({
+        ...row,
+        status: translateNotificationStatus(String(row.status ?? 'UNKNOWN')),
+        channel: translateNotificationChannel(String(row.channel ?? '—')),
+      })),
     [filteredNotifications],
   )
 
-  const feed = useMemo(() => makeFeed(timeline, 'policy timeline'), [timeline])
+  const feed = useMemo(() => makeFeed(timeline, 'رویداد فروشگاه'), [timeline])
 
   const stats = useMemo(
     () =>
@@ -115,22 +146,22 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
         {
           label: 'کل اعلان‌ها',
           value: formatFaNumber(notifications.length),
-          delta: `${formatFaNumber(filteredNotifications.length)} در view فعلی`,
+          delta: `${formatFaNumber(filteredNotifications.length)} مورد نمایش‌داده‌شده`,
           detail: 'تاریخچه اعلان‌های فروشنده',
           tone: 'primary',
         },
         {
           label: 'وضعیت‌های فعال',
           value: formatFaNumber(statusOptions(notifications).length - 1),
-          delta: statusFilter === 'ALL' ? 'همه وضعیت‌ها' : statusFilter,
-          detail: 'برای اسکن سریع وضعیت‌ها',
+          delta: statusFilter === 'ALL' ? 'همه وضعیت‌ها' : translateNotificationStatus(statusFilter),
+          detail: 'برای بررسی سریع وضعیت‌ها',
           tone: 'warning',
         },
         {
-          label: 'رویدادهای timeline',
+          label: 'رویدادهای تاریخچه',
           value: formatFaNumber(timeline.length),
-          delta: 'دید policy',
-          detail: 'رخدادهای موثر روی وضعیت فروشگاه',
+          delta: 'نمای قوانین',
+          detail: 'رخدادهای مؤثر روی وضعیت فروشگاه',
           tone: 'success',
         },
       ]),
@@ -146,8 +177,8 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
     ? [
         { label: 'شناسه', value: readText(selectedNotification, ['id'], '—') },
         { label: 'موضوع', value: getNotificationTopic(selectedNotification) },
-        { label: 'وضعیت', value: getNotificationStatus(selectedNotification) },
-        { label: 'کانال', value: getNotificationChannel(selectedNotification) },
+        { label: 'وضعیت', value: translateNotificationStatus(getNotificationStatus(selectedNotification)) },
+        { label: 'کانال', value: translateNotificationChannel(getNotificationChannel(selectedNotification)) },
         { label: 'زمان', value: readText(selectedNotification, ['updatedAt', 'sentAt', 'createdAt'], '—') },
         { label: 'پیام', value: readText(selectedNotification, ['message', 'description', 'note'], '—') },
       ]
@@ -164,9 +195,9 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
 
         <SectionCard
           eyebrow="کارتابل اعلان‌ها"
-          title="workspace اعلان‌ها و timeline فروشنده"
-          description="این بخش تاریخچه اعلان‌ها را با selection و policy timeline در یک surface قابل‌استفاده جمع می‌کند."
-          actions={<Pill tone="primary">اعلان‌ها v2</Pill>}
+          title="اعلان‌ها و تاریخچه وضعیت فروشنده"
+          description="تاریخچه اعلان‌های ارسال‌شده و رویدادهای مهم فروشگاه در این بخش قابل مشاهده است."
+          actions={<Pill tone="primary">تاریخچه</Pill>}
         >
           <div className="vendor-notifications-filters">
             {statusOptions(notifications).map((status) => (
@@ -176,7 +207,7 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
                 onClick={() => setStatusFilter(status)}
                 type="button"
               >
-                {status === 'ALL' ? 'همه وضعیت‌ها' : status}
+                {status === 'ALL' ? 'همه وضعیت‌ها' : translateNotificationStatus(status)}
               </button>
             ))}
           </div>
@@ -205,8 +236,8 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
                       type="button"
                     >
                       <strong>{getNotificationTopic(item)}</strong>
-                      <span>{getNotificationChannel(item)}</span>
-                      <small>{getNotificationStatus(item)}</small>
+                      <span>{translateNotificationChannel(getNotificationChannel(item))}</span>
+                      <small>{translateNotificationStatus(getNotificationStatus(item))}</small>
                     </button>
                   )
                 })}
@@ -218,8 +249,8 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
             <SectionCard
               eyebrow="اعلان انتخاب‌شده"
               title={selectedNotification ? `اعلان #${readText(selectedNotification, ['id'], '—')}` : 'اعلانی انتخاب نشده'}
-              description="خلاصه اعلان انتخاب‌شده برای ساخت detail drawer و actionهای بعدی آماده شده است."
-              actions={<Pill tone="warning">{selectedNotification ? getNotificationStatus(selectedNotification) : 'بدون انتخاب'}</Pill>}
+              description="جزئیات کامل اعلان انتخاب‌شده را اینجا مشاهده کنید."
+              actions={<Pill tone="warning">{selectedNotification ? translateNotificationStatus(getNotificationStatus(selectedNotification)) : 'بدون انتخاب'}</Pill>}
             >
               {selectedSummary.length ? (
                 <div className="vendor-notifications-detail-grid">
@@ -236,10 +267,10 @@ export function NotificationsPage({ session }: { session: AuthSession }) {
             </SectionCard>
 
             <SectionCard
-              eyebrow="timeline policy"
-              title="timeline policy و هشدار"
-              description="فروشنده باید بداند چه رخدادهایی روی policy و وضعیت فروشگاهش اثر گذاشته‌اند."
-              actions={<Pill tone="danger">timeline</Pill>}
+              eyebrow="تاریخچه وضعیت"
+              title="رویدادها و هشدارهای فروشگاه"
+              description="رخدادهایی که روی وضعیت یا محدودیت‌های فروشگاه اثر گذاشته‌اند."
+              actions={<Pill tone="danger">هشدارها</Pill>}
             >
               <ActivityFeed items={feed} />
             </SectionCard>

@@ -289,7 +289,7 @@ export function ProductWorkspacePage({ session, mode, productSlug, onBack }: Pro
         }
       } catch (requestError) {
         if (!active) return
-        setError(requestError instanceof Error ? requestError.message : 'خطا در بارگذاری workspace محصول')
+        setError(requestError instanceof Error ? requestError.message : 'خطا در بارگذاری میزکار محصول')
       } finally {
         if (active) setLoading(false)
       }
@@ -1002,7 +1002,7 @@ export function ProductWorkspacePage({ session, mode, productSlug, onBack }: Pro
         </SectionCard>
 
         {productDetail ? (
-          <SectionCard eyebrow="seo redirect" title="ریدایرکت بعد از حذف">
+          <SectionCard eyebrow="تغییر مسیر سئو" title="ریدایرکت بعد از حذف">
             <div className="content-editor-grid">
               <label className="content-select-field">
                 <span>آدرس مقصد ریدایرکت</span>
@@ -1228,7 +1228,7 @@ export function ProductWorkspacePage({ session, mode, productSlug, onBack }: Pro
 
           <SectionCard
             eyebrow="سئو"
-            title="metadata و preview"
+            title="متادیتا و پیش‌نمایش"
             actions={
               <button className={`content-accordion-trigger${openSections.seo ? ' is-open' : ''}`} onClick={() => toggleSection('seo')} type="button">
                 {openSections.seo ? 'بستن تنظیمات سئو' : 'باز کردن تنظیمات سئو'}
@@ -1320,7 +1320,7 @@ export function ProductWorkspacePage({ session, mode, productSlug, onBack }: Pro
             title="اجزای محصول"
             actions={
               <button className={`content-accordion-trigger${openSections.composition ? ' is-open' : ''}`} onClick={() => toggleSection('composition')} type="button">
-                {openSections.composition ? 'بستن composition' : 'باز کردن composition'}
+                {openSections.composition ? 'بستن ترکیبات محصول' : 'باز کردن ترکیبات محصول'}
               </button>
             }
           >
@@ -1332,7 +1332,7 @@ export function ProductWorkspacePage({ session, mode, productSlug, onBack }: Pro
                     <strong>{formatPersianNumber((productForm.mainImage.trim() ? 1 : 0) + galleryImages.length)}</strong>
                   </article>
                   <article className="content-workspace-check-item">
-                    <span>تعداد composition فعلی</span>
+                    <span>تعداد ترکیبات فعلی</span>
                     <strong>{formatPersianNumber(productForm.compositions.length)}</strong>
                   </article>
                   <article className="content-workspace-check-item">
@@ -1456,7 +1456,7 @@ export function ProductWorkspacePage({ session, mode, productSlug, onBack }: Pro
                 }}
                 >
                 <img
-                  alt="Crop preview"
+                  alt="پیش‌نمایش برش تصویر"
                   className="product-image-cropper__image"
                   draggable={false}
                   onDragStart={(event) => event.preventDefault()}

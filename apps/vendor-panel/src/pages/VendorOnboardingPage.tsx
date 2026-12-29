@@ -218,7 +218,7 @@ export function VendorOnboardingPage({
         }
       } catch (loadError) {
         if (!active) return
-        setError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری onboarding')
+        setError(loadError instanceof Error ? loadError.message : 'خطا در بارگذاری اطلاعات ثبت‌نام فروشنده')
       } finally {
         if (active) setLoading(false)
       }
@@ -286,7 +286,7 @@ export function VendorOnboardingPage({
   }, [cropState, processingCrop])
 
   const stats = useMemo(() => [
-    { label: 'مرحله فعال', value: stepLabel(activeStep), delta: 'wizard فروشنده', detail: 'فقط همین مرحله نمایش داده می‌شود', tone: 'primary' as const },
+    { label: 'مرحله فعال', value: stepLabel(activeStep), delta: 'مراحل ثبت‌نام', detail: 'فقط همین مرحله نمایش داده می‌شود', tone: 'primary' as const },
     { label: 'وضعیت درخواست', value: applicationState === 'approved' ? 'تایید شده' : applicationState === 'under_review' ? 'در بررسی' : applicationState === 'submitted' ? 'ارسال شده' : 'پیش‌نویس', delta: storeName, detail: 'نمایش وضعیت فعلی فروشنده', tone: 'warning' as const },
     { label: 'مدارک', value: formatFaNumber(documents.length), delta: 'فایل‌های بارگذاری شده', detail: 'مدارک هویتی و کسب‌وکار', tone: 'success' as const },
     { label: 'محصول نمونه', value: hasApprovedProduct ? 'ثبت شده' : 'منتظر ثبت', delta: productState === 'approved' ? 'تایید شده' : productState === 'submitted' ? 'در بررسی' : 'در انتظار', detail: 'نمونه محصول با تصویر اصلی و گالری', tone: hasApprovedProduct ? 'success' as const : 'danger' as const },

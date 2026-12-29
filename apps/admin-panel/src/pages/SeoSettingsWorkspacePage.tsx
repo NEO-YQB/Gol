@@ -20,10 +20,18 @@ const DEFAULT_FORM: SeoSettingsResponse = {
   sitemapPriority: '0.7',
 }
 
-function FieldCard({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
+function FieldCard({
+  title,
+  description,
+  children,
+}: {
+  title: string
+  description: string
+  children: React.ReactNode
+}) {
   return (
-    <SectionCard eyebrow="setting" title={title} description={description}>
-      <div className="grid gap-4">{children}</div>
+    <SectionCard eyebrow="تنظیمات سئو" title={title} description={description}>
+      {children}
     </SectionCard>
   )
 }
@@ -36,13 +44,21 @@ export function SeoSettingsWorkspacePage({ session, onBack }: Props) {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    adminApi.getSeoSettings(session)
+    adminApi
+      .getSeoSettings(session)
       .then((payload) => setForm({ ...DEFAULT_FORM, ...payload }))
-      .catch((requestError) => setError(requestError instanceof Error ? requestError.message : 'دریافت تنظیمات سئو ناموفق بود'))
+      .catch((requestError) =>
+        setError(
+          requestError instanceof Error ? requestError.message : 'دریافت تنظیمات سئو ناموفق بود',
+        ),
+      )
       .finally(() => setLoading(false))
   }, [session])
 
-  const previewSiteUrl = useMemo(() => form.siteUrl.trim() || DEFAULT_FORM.siteUrl, [form.siteUrl])
+  const previewSiteUrl = useMemo(
+    () => form.siteUrl.trim() || DEFAULT_FORM.siteUrl,
+    [form.siteUrl],
+  )
 
   async function handleSave() {
     try {
@@ -51,89 +67,169 @@ export function SeoSettingsWorkspacePage({ session, onBack }: Props) {
       setMessage('')
       const payload = await adminApi.updateSeoSettings(session, form)
       setForm({ ...DEFAULT_FORM, ...payload })
-      setMessage('تنظیمات سئو ذخیره شد')
+      setMessage('تنظیمات سئو ذخیره شد.')
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'ذخیره تنظیمات سئو ناموفق بود')
+      setError(
+        requestError instanceof Error ? requestError.message : 'ذخیره تنظیمات سئو ناموفق بود',
+      )
     } finally {
       setSaving(false)
     }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="fm-stack">
       <SectionCard
-        eyebrow="seo workspace"
+        eyebrow="سئو و خزنده‌ها"
         title="تنظیمات سئو"
-        description="همه تنظیمات SEO، تگ‌ها و crawler directiveها در یک workspace مرتب مدیریت می‌شوند."
-        actions={<button className="fm-button fm-button--secondary" onClick={onBack} type="button">بازگشت</button>}
+        description="تنظیمات کلیدی سئو، تگ‌های تأیید و نقشه سایت را در این بخش مدیریت کنید."
+        actions={
+          <button className="fm-button fm-button--ghost" onClick={onBack} type="button">
+            بازگشت
+          </button>
+        }
       >
-        <div className="grid gap-3 md:grid-cols-3">
-          <div className="rounded-2xl border border-[#e6dac9] bg-white/70 px-4 py-3">
-            <p className="text-xs text-[#8b7358]">Site URL</p>
-            <p className="mt-1 break-all text-sm font-bold text-[#173126]">{previewSiteUrl}</p>
+        <div className="fm-settings-grid">
+          <div className="fm-favicon-row">
+            <div className="fm-favicon-row__meta">
+              <span className="fm-favicon-row__muted">نشانی اصلی سایت</span>
+              <strong dir="ltr">{previewSiteUrl}</strong>
+            </div>
           </div>
-          <div className="rounded-2xl border border-[#e6dac9] bg-white/70 px-4 py-3">
-            <p className="text-xs text-[#8b7358]">Sitemap</p>
-            <p className="mt-1 text-sm font-bold text-[#173126]">{form.sitemapEnabled ? 'فعال' : 'غیرفعال'}</p>
+          <div className="fm-favicon-row">
+            <div className="fm-favicon-row__meta">
+              <span className="fm-favicon-row__muted">نقشه سایت (Sitemap)</span>
+              <strong>{form.sitemapEnabled ? 'فعال' : 'غیرفعال'}</strong>
+            </div>
           </div>
-          <div className="rounded-2xl border border-[#e6dac9] bg-white/70 px-4 py-3">
-            <p className="text-xs text-[#8b7358]">Verification</p>
-            <p className="mt-1 text-sm font-bold text-[#173126]">{form.googleSearchConsoleVerification ? 'ثبت شده' : 'خالی'}</p>
+          <div className="fm-favicon-row">
+            <div className="fm-favicon-row__meta">
+              <span className="fm-favicon-row__muted">تأیید سرچ کنسول</span>
+              <strong>{form.googleSearchConsoleVerification ? 'ثبت شده' : 'ثبت نشده'}</strong>
+            </div>
           </div>
         </div>
-        <p className="text-sm text-[#6d5b46]">این مقادیر مبنای canonical، og:url، robots.txt و sitemap.xml storefront هستند.</p>
       </SectionCard>
 
-      <FieldCard title="هویت سایت" description="دامنه و نام سایت را برای لینک‌های مطلق و metadata تنظیم کن.">
-        <div className="fm-grid">
-          <label className="fm-field"><span>Site URL</span><input value={form.siteUrl} onChange={(e) => setForm((c) => ({ ...c, siteUrl: e.target.value }))} /></label>
-          <label className="fm-field"><span>Site Name</span><input value={form.siteName} onChange={(e) => setForm((c) => ({ ...c, siteName: e.target.value }))} /></label>
+      <FieldCard title="هویت سایت" description="دامنه و نام نمایشی سایت را تنظیم کنید.">
+        <div className="fm-grid fm-grid--2">
+          <label className="fm-field">
+            <span>نشانی سایت</span>
+            <input
+              dir="ltr"
+              value={form.siteUrl}
+              onChange={(e) => setForm((c) => ({ ...c, siteUrl: e.target.value }))}
+            />
+          </label>
+          <label className="fm-field">
+            <span>نام سایت</span>
+            <input
+              value={form.siteName}
+              onChange={(e) => setForm((c) => ({ ...c, siteName: e.target.value }))}
+            />
+          </label>
         </div>
       </FieldCard>
 
-      <FieldCard title="تأیید و آنالیتیکس" description="تگ‌های سرچ کنسول، تگ منیجر و گوگل آنالیتیکس را اینجا نگه دار.">
-        <div className="fm-grid">
-          <label className="fm-field"><span>Google Search Console Verification</span><input value={form.googleSearchConsoleVerification} onChange={(e) => setForm((c) => ({ ...c, googleSearchConsoleVerification: e.target.value }))} /></label>
-          <label className="fm-field"><span>Google Tag Manager ID</span><input value={form.googleTagManagerId} onChange={(e) => setForm((c) => ({ ...c, googleTagManagerId: e.target.value }))} /></label>
-          <label className="fm-field"><span>Google Analytics ID</span><input value={form.googleAnalyticsId} onChange={(e) => setForm((c) => ({ ...c, googleAnalyticsId: e.target.value }))} /></label>
+      <FieldCard
+        title="تأیید و آمارگیرها"
+        description="کد تأیید گوگل سرچ کنسول، تگ‌منیجر و آنالیتیکس را وارد کنید."
+      >
+        <div className="fm-settings-grid">
+          <label className="fm-field">
+            <span>کد تأیید سرچ کنسول</span>
+            <input
+              dir="ltr"
+              value={form.googleSearchConsoleVerification}
+              onChange={(e) =>
+                setForm((c) => ({ ...c, googleSearchConsoleVerification: e.target.value }))
+              }
+            />
+          </label>
+          <label className="fm-field">
+            <span>شناسه تگ‌منیجر (GTM)</span>
+            <input
+              dir="ltr"
+              value={form.googleTagManagerId}
+              onChange={(e) => setForm((c) => ({ ...c, googleTagManagerId: e.target.value }))}
+            />
+          </label>
+          <label className="fm-field">
+            <span>شناسه گوگل آنالیتیکس (GA)</span>
+            <input
+              dir="ltr"
+              value={form.googleAnalyticsId}
+              onChange={(e) => setForm((c) => ({ ...c, googleAnalyticsId: e.target.value }))}
+            />
+          </label>
         </div>
       </FieldCard>
 
-      <FieldCard title="robots.txt" description="دستورهای crawl را واضح و مستقیم از این بخش مدیریت کن.">
+      <FieldCard title="فایل robots.txt" description="دستورالعمل دسترسی خزنده‌های جستجوگر.">
         <label className="fm-field">
-          <span>robots.txt</span>
-          <textarea rows={12} value={form.robotsTxt} onChange={(e) => setForm((c) => ({ ...c, robotsTxt: e.target.value }))} />
+          <span>محتوای robots.txt</span>
+          <textarea
+            dir="ltr"
+            rows={10}
+            value={form.robotsTxt}
+            onChange={(e) => setForm((c) => ({ ...c, robotsTxt: e.target.value }))}
+          />
         </label>
       </FieldCard>
 
-      <FieldCard title="sitemap.xml" description="فعال‌سازی و اولویت پیش‌فرض نقشه سایت را اینجا کنترل کن.">
-        <div className="fm-grid">
+      <FieldCard title="نقشه سایت (sitemap.xml)" description="وضعیت و اولویت پیش‌فرض نقشه سایت.">
+        <div className="fm-settings-grid">
           <label className="fm-field">
-            <span>Sitemap status</span>
-            <select value={String(form.sitemapEnabled)} onChange={(e) => setForm((c) => ({ ...c, sitemapEnabled: e.target.value === 'true' }))}>
+            <span>وضعیت نقشه سایت</span>
+            <select
+              value={String(form.sitemapEnabled)}
+              onChange={(e) => setForm((c) => ({ ...c, sitemapEnabled: e.target.value === 'true' }))}
+            >
               <option value="true">فعال</option>
               <option value="false">غیرفعال</option>
             </select>
           </label>
           <label className="fm-field">
-            <span>Change frequency</span>
-            <select value={form.sitemapChangeFrequency} onChange={(e) => setForm((c) => ({ ...c, sitemapChangeFrequency: e.target.value as SeoSettingsResponse['sitemapChangeFrequency'] }))}>
-              <option value="daily">daily</option>
-              <option value="weekly">weekly</option>
-              <option value="monthly">monthly</option>
+            <span>بازه به‌روزرسانی</span>
+            <select
+              value={form.sitemapChangeFrequency}
+              onChange={(e) =>
+                setForm((c) => ({
+                  ...c,
+                  sitemapChangeFrequency: e.target.value as SeoSettingsResponse['sitemapChangeFrequency'],
+                }))
+              }
+            >
+              <option value="daily">روزانه</option>
+              <option value="weekly">هفتگی</option>
+              <option value="monthly">ماهانه</option>
             </select>
           </label>
-          <label className="fm-field"><span>Priority</span><input value={form.sitemapPriority} onChange={(e) => setForm((c) => ({ ...c, sitemapPriority: e.target.value }))} /></label>
+          <label className="fm-field">
+            <span>اولویت پیش‌فرض</span>
+            <input
+              dir="ltr"
+              value={form.sitemapPriority}
+              onChange={(e) => setForm((c) => ({ ...c, sitemapPriority: e.target.value }))}
+            />
+          </label>
         </div>
       </FieldCard>
 
-      <SectionCard eyebrow="actions" title="ذخیره نهایی" description="بعد از ذخیره، storefront این تنظیمات را مصرف می‌کند.">
-        <div className="flex flex-wrap gap-3">
-          <button className="fm-button" disabled={saving} onClick={handleSave} type="button">{saving ? 'در حال ذخیره...' : 'ذخیره تنظیمات'}</button>
+      <SectionCard eyebrow="ذخیره" title="ثبت تغییرات" description="پس از ذخیره، تنظیمات روی سایت اعمال می‌شود.">
+        <div className="fm-chip-bar">
+          <button
+            className="fm-button fm-button--primary"
+            disabled={saving}
+            onClick={handleSave}
+            type="button"
+          >
+            {saving ? 'در حال ذخیره...' : 'ذخیره تنظیمات'}
+          </button>
         </div>
-        {loading ? <p className="mt-4 text-sm text-[#6d5b46]">در حال بارگذاری...</p> : null}
-        {message ? <p className="mt-4 rounded-2xl bg-[#edf8f2] px-4 py-3 text-sm font-medium text-[#1f6a52]">{message}</p> : null}
-        {error ? <p className="mt-4 rounded-2xl bg-[#fff1ee] px-4 py-3 text-sm font-medium text-[#b64b36]">{error}</p> : null}
+        {loading ? <p className="fm-favicon-row__muted" style={{ marginTop: 10 }}>در حال بارگذاری...</p> : null}
+        {message ? <p className="fm-notice fm-notice--success" style={{ marginTop: 12 }}>{message}</p> : null}
+        {error ? <p className="fm-notice fm-notice--danger" style={{ marginTop: 12 }}>{error}</p> : null}
       </SectionCard>
     </div>
   )

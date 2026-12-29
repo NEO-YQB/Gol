@@ -72,8 +72,8 @@ export function makeFeed(items: Record<string, unknown>[], fallbackTitle: string
   return items.slice(0, 6).map((item, index) => ({
     id: readText(item, ['id', 'key'], String(index + 1)),
     title: readText(item, ['title', 'topic', 'status', 'type'], fallbackTitle),
-    meta: readText(item, ['createdAt', 'updatedAt', 'status'], 'backend event'),
-    description: readText(item, ['message', 'description', 'note', 'reason'], 'جزئیات این رخداد بعد از اتصال کامل UI detail view نمایش داده می‌شود.'),
+    meta: readText(item, ['createdAt', 'updatedAt', 'status'], 'رویداد سیستم'),
+    description: readText(item, ['message', 'description', 'note', 'reason'], 'جزئیات بیشتری برای این رویداد ثبت نشده است.'),
     tone: index % 3 === 0 ? 'warning' : index % 3 === 1 ? 'success' : 'danger',
   }))
 }
@@ -82,7 +82,7 @@ export function makeStats(entries: Array<{ label: string; value: unknown; detail
   return entries.map((entry) => ({
     label: entry.label,
     value: String(readCount(entry.value)),
-    delta: 'live backend',
+    delta: 'به‌روز',
     detail: entry.detail,
     tone: entry.tone,
   }))

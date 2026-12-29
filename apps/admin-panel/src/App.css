@@ -2295,7 +2295,7 @@
   grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
   gap: 12px;
   align-items: start;
-  direction: ltr;
+  direction: rtl;
 }
 
 .content-detail-column {

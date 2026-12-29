@@ -252,11 +252,11 @@ export function WalletPage({ session }: { session: AuthSession }) {
         label: 'جمع آزادشده',
         value: formatAmount(settlementMeta.releasedTotal),
         delta: `${formatAmount(settlementMeta.reversedTotal)} برگشتی`,
-        detail: 'آزادسازی‌ها و reversalهای ثبت‌شده',
+        detail: 'آزادسازی‌ها و برگشتی‌های ثبت‌شده',
         tone: 'success' as const,
       },
       {
-        label: 'برآورد قابل release',
+        label: 'برآورد قابل آزادسازی',
         value: formatAmount(settlementMeta.releasableEstimate),
         delta: `${formatFaNumber(Number(activityMeta.transactionCount ?? 0))} تراکنش در بازه`,
         detail: 'برآوردی برای دید مالی سریع فروشنده',
@@ -559,7 +559,7 @@ export function WalletPage({ session }: { session: AuthSession }) {
 
         {workspaceOpen ? (
           <SectionCard
-            eyebrow="workspace مالی"
+            eyebrow="امور مالی"
             title={selectedSettlement ? `جمع‌بندی سفارش #${readText(selectedSettlement, ['id'], '—')}` : 'کارتابل مالی'}
             description="این workspace برای توضیح وضعیت تسویه، ledger context و thread مالی سفارش انتخاب‌شده ساخته شده تا domain مالی هم detail-first و translation-first باشد."
             actions={
