@@ -143,12 +143,13 @@ export async function POST(req: NextRequest) {
     const imageId = crypto.randomUUID();
     const buffer = Buffer.from(generation.imageBase64, "base64");
 
-    // ذخیره ابری (S3) یا محلی با شناسه یکتا
+    // ذخیره ابری (S3) یا محلی با شناسه یکتا و پوشه‌بندی سال/ماه شمسی
+    const ext = generation.mimeType === "image/webp" ? "webp" : "png";
     const stored = await storeGeneratedImage(buffer, {
       imageId,
       sessionId,
       attemptNumber,
-      ext: "png",
+      ext,
     });
 
     const savedRecord = await prisma.generatedDesignImage.create({

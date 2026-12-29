@@ -119,29 +119,42 @@ async function uploadToS3(
   };
 }
 
+function getJalaliYearMonth(date = new Date()): { year: string; month: string } {
+  const formatter = new Intl.DateTimeFormat("en-US-u-ca-persian", {
+    year: "numeric",
+    month: "2-digit",
+    timeZone: "Asia/Tehran",
+  });
+  const parts = formatter.formatToParts(date);
+  const year = parts.find((p) => p.type === "year")?.value || String(date.getFullYear());
+  const month = (parts.find((p) => p.type === "month")?.value || "01").padStart(2, "0");
+  return { year, month };
+}
+
 /**
- * ذخیره تصویر ساخته‌شده در فضای ابری S3 (در صورت تنظیم متغیرهای S3_*)
+ * ذخیره تصویر ساخته‌شده در فضای ابری S3 (با پوشه‌بندی سال/ماه شمسی: ai-designs/1405/01/...)
  * و در غیر این صورت ذخیره محلی روی public/uploads/orders برای محیط توسعه/تست.
  */
 export async function storeGeneratedImage(
   buffer: Buffer,
   options: { imageId: string; sessionId: string; attemptNumber: number; ext?: string }
 ): Promise<StoredImageResult> {
-  const ext = options.ext || "png";
+  const ext = options.ext || "webp";
+  const { year, month } = getJalaliYearMonth();
   const safeSession = options.sessionId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32) || "session";
   const filename = `${options.imageId}-try${options.attemptNumber}.${ext}`;
-  const storageKey = `ai-designs/${safeSession}/${filename}`;
+  const storageKey = `ai-designs/${year}/${month}/${safeSession}/${filename}`;
 
   const s3Result = await uploadToS3(buffer, storageKey, `image/${ext}`);
   if (s3Result) return s3Result;
 
-  const uploadDir = path.join(process.cwd(), "public", "uploads", "orders", safeSession);
+  const uploadDir = path.join(process.cwd(), "public", "uploads", "orders", year, month, safeSession);
   await mkdir(uploadDir, { recursive: true });
   await writeFile(path.join(uploadDir, filename), buffer);
 
   return {
     storageKey,
-    imageUrl: `/api/uploads/orders/${safeSession}/${filename}`,
+    imageUrl: `/api/uploads/orders/${year}/${month}/${safeSession}/${filename}`,
     driver: "local",
   };
 }

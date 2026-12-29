@@ -71,7 +71,7 @@ export class ColabImageGeneratorProvider implements ImageGeneratorProvider {
 
       return {
         imageBase64: data.image_base64,
-        mimeType: "image/png",
+        mimeType: data.mime_type || "image/png",
         seed: data.seed ? String(data.seed) : null,
         modelName: data.model || this.defaultModel,
         generationTimeSec: data.generation_time_sec,

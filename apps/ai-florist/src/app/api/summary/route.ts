@@ -5,14 +5,16 @@ export const dynamic = "force-dynamic";
 const prisma = new PrismaClient();
 
 const DEFAULT_NEGATIVE_PROMPT =
+  "full body portrait, woman standing, fashion model, floppy hat, giant pillar, tall pedestal column, " +
+  "floor stand, marble hall, columns, busy background, face in focus, looking at camera, " +
   "cartoon, anime, illustration, painting, 3d render, cgi, plastic flowers, fake flowers, " +
   "deformed hands, extra fingers, missing fingers, mutated hands, bad anatomy, " +
   "blurry, low quality, lowres, watermark, text, logo, signature, oversaturated, harsh flash";
 
 const DEFAULT_STUDIO_STYLE =
-  "editorial studio photography, soft diffused natural daylight, clean warm nude cream backdrop, " +
-  "sharp crisp petal textures, natural realistic flower proportions, strong color contrast between flowers and outfit, " +
-  "primary focus on the flowers, shallow depth of field, photorealistic, high detail, shot on 85mm lens";
+  "minimalist luxury studio product photography, clean plain warm nude cream seamless backdrop, " +
+  "soft diffused natural side daylight, subtle gentle contact shadow, " +
+  "sharp crisp petal textures, rich natural colors, photorealistic, high detail, shot on 85mm lens";
 
 export async function POST(req: NextRequest) {
   try {
@@ -74,44 +76,55 @@ export async function POST(req: NextRequest) {
       catName.includes("عروس");
     const isBouquet =
       catSlug.includes("bouquet") || catName.includes("دسته");
+    const isStand =
+      catSlug.includes("stand") || catName.includes("استند") || catName.includes("تاج");
 
     const promptParts: string[] = [];
 
-    // اسلات ۱ و ۲: نوع محصول + سایز + تراکم + صحنه
-    const productEn = category?.promptPart?.trim() || "a luxury floral arrangement";
-    const sizeEn = size?.promptPart?.trim() || "medium size";
+    // اسلات ۱: نوع محصول + فرم + ابعاد واقعی (محصول محور اصلی عکس!)
+    const productEn = category?.promptPart?.trim() || "luxury floral arrangement";
+    const sizeRaw = (size?.promptPart || "").trim().toLowerCase();
+    const sizeLabel = sizeRaw.includes("huge") || sizeRaw.includes("grand")
+      ? "generous full tabletop"
+      : sizeRaw || "medium";
     const shapeEn = shape?.promptPart?.trim() || "";
     const styleEn = style?.promptPart?.trim() || "";
 
     if (isBridal) {
       promptParts.push(
-        `close-up photograph of a ${sizeEn} bridal bouquet (${productEn}) gently held in a bride's hands, wearing a delicate white lace wedding dress, soft romantic vibe, focus strictly on the flowers`
+        `tight close-up product photograph of a ${sizeLabel} bridal bouquet (${productEn}) filling 70% of the frame, gently held in cropped bride's hands only (no face visible), delicate white lace wedding dress softly blurred behind`
       );
     } else if (isBouquet) {
       promptParts.push(
-        `a ${sizeEn} ${productEn} neatly wrapped and held gracefully in the hands of a stylish woman wearing a floppy hat and matching neutral long dress, focus primarily on the flowers`
+        `close-up product photograph of a ${sizeLabel} ${productEn} filling 70% of the frame, neatly wrapped in luxury paper, gently held by cropped hands only (no face visible) against a clean neutral dress`
+      );
+    } else if (isStand) {
+      const standDesc = [styleEn, shapeEn, productEn].filter(Boolean).join(", ");
+      promptParts.push(
+        `centered product photograph of a luxury tall floor floral stand arrangement (${standDesc}) filling 75% of the frame, no people, clean studio backdrop`
       );
     } else {
-      const containerDesc = [styleEn, shapeEn, productEn].filter(Boolean).join(", ");
+      // باکس گل یا سبد گل: نمای محصول‌محور روی میز (بدون آدم و بدون ستون بلند!)
+      const boxDesc = [styleEn, shapeEn, "tabletop floral hatbox"].filter(Boolean).join(", ");
       promptParts.push(
-        `a ${sizeEn} ${containerDesc} placed on a minimalist pedestal stand next to a stylish woman wearing a floppy hat and matching neutral long dress, focus primarily on the flowers`
+        `centered hero product photograph of a ${sizeLabel} ${boxDesc} filling 70% of the frame, realistic compact box height about 25 to 35 cm, resting directly on a clean matte warm beige tabletop, no people, no stand, no pillar`
       );
     }
 
-    promptParts.push("compact, full, densely packed fresh blooms with crisp petals");
+    promptParts.push("arranged with a rounded dome of compact, fresh, densely packed blooms");
 
-    // اسلات ۳: گل اصلی (تأکید بر سهم غالب)
+    // اسلات ۲: گل اصلی (تأکید قوی)
     let mainFlowerDisplay = "";
     if (mainFlower) {
       mainFlowerDisplay = mainFlower.name + (mainColor ? ` (${mainColor.name})` : "");
       const mainColorEn = mainColor?.promptPart?.trim() || "";
       const mainFlowerEn = mainFlower.promptPart?.trim() || mainFlower.name;
       promptParts.push(
-        `dominated by ${[mainColorEn, mainFlowerEn].filter(Boolean).join(" ")} (about 65% of the arrangement)`
+        `filled predominantly with lush ${[mainColorEn, mainFlowerEn].filter(Boolean).join(" ")}, visible fresh green leaves tucked neatly around the rim`
       );
     }
 
-    // اسلات ۴: گل‌های فرعی (تأکید بر سهم کمتر)
+    // اسلات ۳: گل‌های فرعی
     const secFlowerNames: string[] = [];
     const secFlowerEnParts: string[] = [];
     if (secColors && typeof secColors === "string") {
@@ -136,11 +149,11 @@ export async function POST(req: NextRequest) {
     }
     if (secFlowerEnParts.length > 0) {
       promptParts.push(
-        `accented with smaller clusters of ${secFlowerEnParts.join(" and ")} (about 25% of the arrangement)`
+        `accented with smaller clusters of ${secFlowerEnParts.join(" and ")}`
       );
     }
 
-    // اسلات ۵: فیلر و برگ‌آرایی
+    // اسلات ۴: فیلر و برگ‌آرایی
     const fillerNames: string[] = [];
     const fillerEnParts: string[] = [];
     if (fillers && typeof fillers === "string") {
@@ -156,10 +169,10 @@ export async function POST(req: NextRequest) {
       }
     }
     if (fillerEnParts.length > 0) {
-      promptParts.push(`softly filled with ${fillerEnParts.join(" and ")} as fresh foliage filler`);
+      promptParts.push(`with delicate ${fillerEnParts.join(" and ")} filler foliage`);
     }
 
-    // اسلات ۶: اکسسوری
+    // اسلات ۵: اکسسوری (تأکید صریح تا روبان حتماً دیده شود!)
     let accName: string | null = null;
     if (isValidId(accId)) {
       const acc = await prisma.accessory.findUnique({ where: { id: Number(accId) } });
@@ -168,14 +181,15 @@ export async function POST(req: NextRequest) {
         : null;
       if (acc) {
         accName = acc.name + (accColor ? ` (${accColor.name})` : "");
-        const accEn = [accColor?.promptPart?.trim(), acc.promptPart?.trim() || acc.name]
-          .filter(Boolean)
-          .join(" ");
-        promptParts.push(`finished with ${accEn}`);
+        const accColorEn = accColor?.promptPart?.trim() || "";
+        const accEn = acc.promptPart?.trim() || acc.name;
+        promptParts.push(
+          `clearly featuring a ${[accColorEn, accEn].filter(Boolean).join(" ")} wrapped around the front of the box in a neat visible bow`
+        );
       }
     }
 
-    // اسلات ۷: نورپردازی و استایل دوربین
+    // اسلات ۶: نورپردازی و استایل استودیویی تمیز
     promptParts.push(studioStyle);
 
     const finalPrompt = promptParts.filter(Boolean).join(", ");
@@ -202,7 +216,7 @@ export async function POST(req: NextRequest) {
         fillers: fillerNames,
         accessory: accName,
       },
-      sceneType: isBridal ? "bridal" : isBouquet ? "bouquet" : "container",
+      sceneType: isBridal ? "bridal" : isBouquet ? "bouquet" : isStand ? "stand" : "container",
       finalPrompt,
       negativePrompt,
     });
