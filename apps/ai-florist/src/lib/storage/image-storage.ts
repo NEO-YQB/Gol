@@ -141,7 +141,7 @@ export async function storeGeneratedImage(
 
   return {
     storageKey,
-    imageUrl: `/uploads/orders/${safeSession}/${filename}`,
+    imageUrl: `/api/uploads/orders/${safeSession}/${filename}`,
     driver: "local",
   };
 }
