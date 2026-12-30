@@ -5,16 +5,14 @@ export const dynamic = "force-dynamic";
 const prisma = new PrismaClient();
 
 const DEFAULT_NEGATIVE_PROMPT =
-  "full body portrait, woman standing, fashion model, floppy hat, giant pillar, tall pedestal column, " +
-  "floor stand, marble hall, columns, busy background, face in focus, looking at camera, " +
+  "closed box, box lid, lid on box, covered box, gift box lid, empty box, sparse flowers, few flowers, " +
+  "loose stems on table, wrong flower color, full body portrait, woman standing, fashion model, " +
+  "floppy hat, giant pillar, tall pedestal column, marble hall, columns, busy background, face in focus, " +
   "cartoon, anime, illustration, painting, 3d render, cgi, plastic flowers, fake flowers, " +
-  "deformed hands, extra fingers, missing fingers, mutated hands, bad anatomy, " +
-  "blurry, low quality, lowres, watermark, text, logo, signature, oversaturated, harsh flash";
+  "deformed hands, extra fingers, missing fingers, bad anatomy, blurry, lowres, watermark, text, logo";
 
 const DEFAULT_STUDIO_STYLE =
-  "minimalist luxury studio product photography, clean plain warm nude cream seamless backdrop, " +
-  "soft diffused natural side daylight, subtle gentle contact shadow, " +
-  "sharp crisp petal textures, rich natural colors, photorealistic, high detail, shot on 85mm lens";
+  "clean warm cream studio backdrop, soft natural daylight, crisp petals, photorealistic product photo, 85mm";
 
 export async function POST(req: NextRequest) {
   try {
@@ -35,7 +33,7 @@ export async function POST(req: NextRequest) {
     const isValidId = (id: unknown) =>
       id !== undefined && id !== null && id !== "null" && Number(id) > 0;
 
-    // 1. خواندن تنظیمات پایه (در صورت وجود)
+    // 1. تنظیمات پایه
     const settings = await prisma.globalSettings.findMany({
       where: { key: { in: ["base_prompt_en", "negative_prompt"] } },
     });
@@ -67,69 +65,33 @@ export async function POST(req: NextRequest) {
       ? await prisma.flowerColor.findUnique({ where: { id: Number(colorId) } })
       : null;
 
-    // 3. تشخیص قالب صحنه (دسته گل عروس / دسته گل / باکس یا سبد)
     const catSlug = (category?.slug || "").toLowerCase();
     const catName = category?.name || "";
     const isBridal =
-      catSlug.includes("bridal") ||
-      catSlug.includes("bride") ||
-      catName.includes("عروس");
-    const isBouquet =
-      catSlug.includes("bouquet") || catName.includes("دسته");
+      catSlug.includes("bridal") || catSlug.includes("bride") || catName.includes("عروس");
+    const isBouquet = catSlug.includes("bouquet") || catName.includes("دسته");
     const isStand =
       catSlug.includes("stand") || catName.includes("استند") || catName.includes("تاج");
 
-    const promptParts: string[] = [];
-
-    // اسلات ۱: نوع محصول + فرم + ابعاد واقعی (محصول محور اصلی عکس!)
-    const productEn = category?.promptPart?.trim() || "luxury floral arrangement";
-    const sizeRaw = (size?.promptPart || "").trim().toLowerCase();
-    const sizeLabel = sizeRaw.includes("huge") || sizeRaw.includes("grand")
-      ? "generous full tabletop"
-      : sizeRaw || "medium";
-    const shapeEn = shape?.promptPart?.trim() || "";
-    const styleEn = style?.promptPart?.trim() || "";
-
-    if (isBridal) {
-      promptParts.push(
-        `tight close-up product photograph of a ${sizeLabel} bridal bouquet (${productEn}) filling 70% of the frame, gently held in cropped bride's hands only (no face visible), delicate white lace wedding dress softly blurred behind`
-      );
-    } else if (isBouquet) {
-      promptParts.push(
-        `close-up product photograph of a ${sizeLabel} ${productEn} filling 70% of the frame, neatly wrapped in luxury paper, gently held by cropped hands only (no face visible) against a clean neutral dress`
-      );
-    } else if (isStand) {
-      const standDesc = [styleEn, shapeEn, productEn].filter(Boolean).join(", ");
-      promptParts.push(
-        `centered product photograph of a luxury tall floor floral stand arrangement (${standDesc}) filling 75% of the frame, no people, clean studio backdrop`
-      );
-    } else {
-      // باکس گل یا سبد گل: نمای محصول‌محور روی میز (بدون آدم و بدون ستون بلند!)
-      const boxDesc = [styleEn, shapeEn, "tabletop floral hatbox"].filter(Boolean).join(", ");
-      promptParts.push(
-        `centered hero product photograph of a ${sizeLabel} ${boxDesc} filling 70% of the frame, realistic compact box height about 25 to 35 cm, resting directly on a clean matte warm beige tabletop, no people, no stand, no pillar`
-      );
-    }
-
-    promptParts.push("arranged with a rounded dome of compact, fresh, densely packed blooms");
-
-    // اسلات ۲: گل اصلی (تأکید قوی)
+    // 3. گل اصلی + رنگ (در اولویت اول پرامپت تا رنگ ظرف با رنگ گل قاطی نشود!)
     let mainFlowerDisplay = "";
+    let mainFlowerShort = "fresh flowers";
     if (mainFlower) {
       mainFlowerDisplay = mainFlower.name + (mainColor ? ` (${mainColor.name})` : "");
       const mainColorEn = mainColor?.promptPart?.trim() || "";
       const mainFlowerEn = mainFlower.promptPart?.trim() || mainFlower.name;
-      promptParts.push(
-        `filled predominantly with lush ${[mainColorEn, mainFlowerEn].filter(Boolean).join(" ")}, visible fresh green leaves tucked neatly around the rim`
-      );
+      mainFlowerShort = [mainColorEn, mainFlowerEn].filter(Boolean).join(" ");
     }
 
-    // اسلات ۳: گل‌های فرعی
+    const stemCount = size?.flowerCount && size.flowerCount > 0 ? size.flowerCount : 30;
+    const shapeEn = (shape?.promptPart?.trim() || "round").replace(/\bbox\b/gi, "").trim();
+    const styleEn = (style?.promptPart?.trim() || "").replace(/\btexture\b/gi, "").trim();
+
+    // 4. گل‌های فرعی
     const secFlowerNames: string[] = [];
     const secFlowerEnParts: string[] = [];
     if (secColors && typeof secColors === "string") {
-      const secPairs = secColors.split(",");
-      for (const pair of secPairs) {
+      for (const pair of secColors.split(",")) {
         const [fid, cid] = pair.split("-");
         if (isValidId(fid)) {
           const f = await prisma.flower.findUnique({ where: { id: Number(fid) } });
@@ -147,13 +109,8 @@ export async function POST(req: NextRequest) {
         }
       }
     }
-    if (secFlowerEnParts.length > 0) {
-      promptParts.push(
-        `accented with smaller clusters of ${secFlowerEnParts.join(" and ")}`
-      );
-    }
 
-    // اسلات ۴: فیلر و برگ‌آرایی
+    // 5. فیلرها
     const fillerNames: string[] = [];
     const fillerEnParts: string[] = [];
     if (fillers && typeof fillers === "string") {
@@ -168,12 +125,10 @@ export async function POST(req: NextRequest) {
         }
       }
     }
-    if (fillerEnParts.length > 0) {
-      promptParts.push(`with delicate ${fillerEnParts.join(" and ")} filler foliage`);
-    }
 
-    // اسلات ۵: اکسسوری (تأکید صریح تا روبان حتماً دیده شود!)
+    // 6. اکسسوری (کوتاه و پرقدرت!)
     let accName: string | null = null;
+    let accShort = "";
     if (isValidId(accId)) {
       const acc = await prisma.accessory.findUnique({ where: { id: Number(accId) } });
       const accColor = isValidId(accColorId)
@@ -183,16 +138,53 @@ export async function POST(req: NextRequest) {
         accName = acc.name + (accColor ? ` (${accColor.name})` : "");
         const accColorEn = accColor?.promptPart?.trim() || "";
         const accEn = acc.promptPart?.trim() || acc.name;
-        promptParts.push(
-          `clearly featuring a ${[accColorEn, accEn].filter(Boolean).join(" ")} wrapped around the front of the box in a neat visible bow`
-        );
+        accShort = [accColorEn, accEn].filter(Boolean).join(" ");
       }
     }
 
-    // اسلات ۶: نورپردازی و استایل استودیویی تمیز
-    promptParts.push(studioStyle);
+    // 7. پرامپت فشرده (< ۶۰ کلمه) — بهینه برای سقف ۷۷ توکن SDXL!
+    const parts: string[] = [];
 
-    const finalPrompt = promptParts.filter(Boolean).join(", ");
+    if (isBridal) {
+      parts.push(
+        `close-up photo of a dense bridal bouquet of ${stemCount} ${mainFlowerShort}`
+      );
+      if (secFlowerEnParts.length > 0) parts.push(`with ${secFlowerEnParts.join(" and ")}`);
+      if (fillerEnParts.length > 0) parts.push(`and ${fillerEnParts.join(", ")}`);
+      parts.push("held in cropped bride hands wearing white lace dress, no face");
+      if (accShort) parts.push(`wrapped with a ${accShort}`);
+    } else if (isBouquet) {
+      parts.push(
+        `close-up photo of a lush hand-tied bouquet of ${stemCount} ${mainFlowerShort}`
+      );
+      if (secFlowerEnParts.length > 0) parts.push(`with ${secFlowerEnParts.join(" and ")}`);
+      if (fillerEnParts.length > 0) parts.push(`and ${fillerEnParts.join(", ")}`);
+      if (styleEn) parts.push(`wrapped in ${styleEn}`);
+      if (accShort) parts.push(`tied with a ${accShort}`);
+      parts.push("held in cropped hands, no face");
+    } else if (isStand) {
+      parts.push(
+        `full product photo of a tall luxury floral stand overflowing with ${stemCount} ${mainFlowerShort}`
+      );
+      if (secFlowerEnParts.length > 0) parts.push(`and ${secFlowerEnParts.join(", ")}`);
+      if (fillerEnParts.length > 0) parts.push(`with ${fillerEnParts.join(", ")}`);
+      parts.push(`on a ${[styleEn, shapeEn].filter(Boolean).join(" ")} stand, no people`);
+      if (accShort) parts.push(`with a ${accShort}`);
+    } else {
+      // باکس یا سبد: حتماً open-top (بدون در!) + رنگ و تعداد گل در ابتدای جمله!
+      const isBasket = catSlug.includes("basket") || catName.includes("سبد");
+      const containerNoun = isBasket ? "woven basket" : "open-top flower box";
+      parts.push(
+        `lush dense dome of ${stemCount} ${mainFlowerShort} overflowing from a ${shapeEn} ${styleEn} ${containerNoun} (no lid)`
+      );
+      if (secFlowerEnParts.length > 0) parts.push(`mixed with ${secFlowerEnParts.join(" and ")}`);
+      if (fillerEnParts.length > 0) parts.push(`with ${fillerEnParts.join(", ")}`);
+      if (accShort) parts.push(`with a prominent ${accShort} bow tied around the front of the box`);
+      parts.push("on a plain warm beige table, no people, no stand");
+    }
+
+    parts.push(studioStyle);
+    const finalPrompt = parts.filter(Boolean).join(", ");
 
     // ذخیره آخرین پرامپت برای دیباگ در پنل ادمین
     await prisma.globalSettings.upsert({
